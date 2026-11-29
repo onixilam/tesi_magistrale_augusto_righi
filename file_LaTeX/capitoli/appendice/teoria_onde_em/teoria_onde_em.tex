@@ -2,7 +2,7 @@
 % \addcontentsline{toc}{chapter}{Teoria delle onde elettromagnetiche}
 \paragraph{Come ottenere un'equazione delle onde a partire dalle equazioni di Maxwell}
 Per una trattazione più completa si rimanda alla visione del libro di testo "Fisica elettromagnetismo ed Ottica" (Mencuccini, Silvestrini) \cite{mencuccini2016fisII}.\\
-Le equazioni di maxwell nel vuoto sono le seguenti :
+Le equazioni di Maxwell nel vuoto sono le seguenti:
 
 \begin{subequations}\label{eq:maxwell}
 \begin{align}
@@ -20,14 +20,14 @@ L'equazione di d'Alembert è un'equazione differenziale parziale del secondo ord
     \nabla^2 f(\vec{r},t) - \frac{1}{v^2}\frac{\partial^2 f(\vec{r},t)}{\partial t^2} = 0
 \end{equation}
 
-per dimostrare che le onde elettromagnetiche soddisfano questa equazione, dobbiamo manipolare le equazioni di Maxwell per ottenere un'equazione simile per i campi elettrici e magnetici.\\
+Per dimostrare che le onde elettromagnetiche soddisfano questa equazione, dobbiamo manipolare le equazioni di Maxwell per ottenere un'equazione simile per i campi elettrici e magnetici.\\
 Iniziamo prendendo il rotore di \eqref{eq:maxwell-faraday}:
 
 \begin{equation}\label{eq:maxwellxrotor}
 \vec{\nabla} \times (\vec{\nabla} \times \vec{E}) = -\frac{\partial}{\partial t} (\vec{\nabla} \times \vec{B})
 \end{equation}
 
-per risolvere il membro di sinistra, possiamo usare l'identità vettoriale:
+Per risolvere il membro di sinistra, possiamo usare l'identità vettoriale:
 \begin{equation}    
     \vec{A} \times (\vec{B} \times \vec{C}) = \vec{B} (\vec{A} \cdot \vec{C}) - \vec{C} (\vec{A} \cdot \vec{B})
 \end{equation}
@@ -36,16 +36,16 @@ che applicata al nostro caso diventa:
 \begin{equation}
     \vec{\nabla} \times (\vec{\nabla} \times \vec{E}) = \vec{\nabla} (\vec{\nabla} \cdot \vec{E}) - \vec{\nabla}^2 \vec{E}
 \end{equation}
-ora, dalla \eqref{eq:maxwell-gauss-e} sappiamo che $\vec{\nabla} \cdot \vec{E} = 0$, quindi il primo termine del membro di 
+Ora, dalla \eqref{eq:maxwell-gauss-e} sappiamo che $\vec{\nabla} \cdot \vec{E} = 0$, quindi il primo termine del membro di 
 sinistra si annulla e rimane:  
 \begin{equation}
     \vec{\nabla} \times (\vec{\nabla} \times \vec{E}) = - \vec{\nabla}^2 \vec{E}
 \end{equation}
-quindi il membro di sinistra della \eqref{eq:maxwellxrotor} diventa:
+Quindi il membro di sinistra della \eqref{eq:maxwellxrotor} diventa:
 \begin{equation}
     - \vec{\nabla}^2 \vec{E} = -\frac{\partial}{\partial t} (\vec{\nabla} \times \vec{B})   
 \end{equation}
-ora, sostituendo il membro di destra della \eqref{eq:maxwellxrotor} con la \eqref{eq:maxwell-ampere}, otteniamo:
+Ora, sostituendo il membro di destra della \eqref{eq:maxwellxrotor} con la \eqref{eq:maxwell-ampere}, otteniamo:
 \begin{equation}
     - \vec{\nabla}^2 \vec{E} = -\mu_0 \varepsilon_0 \frac{\partial^2 \vec{E}}{\partial t^2}
 \end{equation}
@@ -53,10 +53,52 @@ che può essere riscritta come:
 \begin{equation}
     \vec{\nabla}^2 \vec{E} - \mu_0 \varepsilon_0 \frac{\partial^2 \vec{E}}{\partial t^2} = 0
 \end{equation}
-questa è l'equazione di d'Alembert per il campo elettrico.\\ 
+Questa è l'equazione di d'Alembert per il campo elettrico.\\ 
 Ponendo $c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}}$, otteniamo:
 \begin{equation}
     \vec{\nabla}^2 \vec{E} - \frac{1}{c^2} \frac{\partial^2 \vec{E}}{\partial t^2} = 0  
 \end{equation}
 
-Un ragionamento analogo può essere condotto per il campo magnetico, ottenendo un risultato speculare.
+Per il campo magnetico si procede in modo del tutto analogo, partendo però dalla \eqref{eq:maxwell-ampere}.\\
+Prendiamo il rotore di entrambi i membri della \eqref{eq:maxwell-ampere}:
+
+\begin{equation}\label{eq:maxwellxrotorB}
+\vec{\nabla} \times (\vec{\nabla} \times \vec{B}) = \mu_0 \varepsilon_0 \frac{\partial}{\partial t} (\vec{\nabla} \times \vec{E})
+\end{equation}
+
+dove abbiamo scambiato l'ordine tra la derivata temporale e il rotore, poiché operano su variabili indipendenti.\\
+Applicando al membro di sinistra la stessa identità vettoriale usata in precedenza, otteniamo:
+\begin{equation}
+    \vec{\nabla} \times (\vec{\nabla} \times \vec{B}) = \vec{\nabla} (\vec{\nabla} \cdot \vec{B}) - \vec{\nabla}^2 \vec{B}
+\end{equation}
+Ora, dalla \eqref{eq:maxwell-gauss-b} sappiamo che $\vec{\nabla} \cdot \vec{B} = 0$, quindi il primo termine si annulla e rimane:
+\begin{equation}
+    \vec{\nabla} \times (\vec{\nabla} \times \vec{B}) = - \vec{\nabla}^2 \vec{B}
+\end{equation}
+Quindi la \eqref{eq:maxwellxrotorB} diventa:
+\begin{equation}
+    - \vec{\nabla}^2 \vec{B} = \mu_0 \varepsilon_0 \frac{\partial}{\partial t} (\vec{\nabla} \times \vec{E})
+\end{equation}
+Ora, sostituendo $\vec{\nabla} \times \vec{E}$ con l'espressione data dalla \eqref{eq:maxwell-faraday}, otteniamo:
+\begin{equation}
+    - \vec{\nabla}^2 \vec{B} = -\mu_0 \varepsilon_0 \frac{\partial^2 \vec{B}}{\partial t^2}
+\end{equation}
+che può essere riscritta come:
+\begin{equation}
+    \vec{\nabla}^2 \vec{B} - \mu_0 \varepsilon_0 \frac{\partial^2 \vec{B}}{\partial t^2} = 0
+\end{equation}
+Questa è l'equazione di d'Alembert per il campo magnetico.\\
+Ponendo di nuovo $c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}}$, otteniamo:
+\begin{equation}
+    \vec{\nabla}^2 \vec{B} - \frac{1}{c^2} \frac{\partial^2 \vec{B}}{\partial t^2} = 0
+\end{equation}
+
+I campi $\vec{E}$ e $\vec{B}$ soddisfano dunque la stessa equazione delle onde, con velocità di propagazione
+\begin{equation}
+    c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}} \simeq 3 \times 10^{8}\ \text{m/s}
+\end{equation}
+che coincide con la velocità della luce nel vuoto.\\
+È proprio questa coincidenza a suggerire che la luce sia un'onda elettromagnetica,
+ed è il punto da cui prende le mosse l'analogia sviluppata da Righi.\\
+Nota suggestiva che mi piace riportare: secondo Gliozzi, per il da Vinci, luce, suono e magnetismo si propagavano tramite onde 
+\cite[p.~72]{gliozzi2005storia}
