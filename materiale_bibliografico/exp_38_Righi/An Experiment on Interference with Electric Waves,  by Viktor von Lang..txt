@@ -1,0 +1,416 @@
+Traduzione di: 
+
+Interferenzversuch mit electrischen Wellen;
+von Viktor von Lang. (Annalen Der Physik und Chimie, 1896, Wiedmann, vol 57, p.430)
+
+%================================================================================================================
+
+An Experiment on Interference with Electric Waves;
+by Viktor von Lang. 
+
+(From the Proceedings of the Imperial Academy of Sciences in Vienna, Math.-
+_Natural Sciences Class, Vol. 104, Part I, Oct. 1894; submitted by the author.)
+
+
+The experiment with electric waves described below corresponds to an interference experiment introduced by Quincke
+in the field of acoustics. The original wave is
+split into two parts, which must travel unequal distances and interfere with each other upon rejoining. I initially intended to conduct this experiment using brass tubes
+with an internal diameter of 30 mm, but observed no
+signs of interference. 
+The experiment succeeded only when I
+used tubes with approximately twice the diameter.
+These were made of paper and, of course,
+covered with tin foil.
+The excitation of the waves—which, of course, had to be
+short in length—was carried out according to the method described by Righi',
+which could only be simpler insofar as, in my experiments, the exciting sparks had to be horizontal. 
+The
+discovery of electric waves was made, in fact, with the help
+of the phenomenon discovered by Branly (?), namely that a glass tube filled with metal filament changes its resistance in response to
+electric radiation, but returns to its initial resistance upon being
+gently shaken. 
+The apparatus used (Fig. 1) thus had as its exciter a
+small parallelepiped-shaped wooden trough A, into each of whose long sides
+a small brass ball was inserted. These balls thus form
+a spark gap inside the trough measuring only 1 mm
+or less. The inside walls of the trough were coated with wood glue to make the vessel airtight.
+In fact, after a few experiments with the
+mixture of petroleum jelly and petroleum oil specified by Righi,
+which foamed very heavily when the sparks passed through it,
+I decided to use pure petroleum instead. In this case,
+the spheres become coated with precipitated carbon,
+which, however, as Righi has already shown, does not interfere
+with the effect of the exciter. 
+
+******
+Fig.1
+******
+
+Opposite the two “excitation spheres” in trough A, suspended in the
+air, are the two discharge spheres B and B’ are positioned at a greater distance 
+opposite them in the air. These spheres are connected to the poles of a twenty-plate
+Toepler’s influenza machine, and each discharge from it thus produces two sparks in the air and one
+shorter spark in petroleum. 
+
+The interference machine was
+set in motion, primarily to achieve a uniform operation, by
+an electric motor. From the exciter,
+the waves reach the actual interference apparatus.
+This apparatus consists of two cardboard cubes, D and G, which have, on three
+different sides, cardboard tubes with an inner diameter of 59 mm. 
+
+Four of these tubes, in
+combination with two U-shaped tubes, Z and F, allow the two cubes 
+to be connected in two ways. Since each of the two U-shaped tubes
+can be extended by 200 mm, both paths can be extended by
+400 mm each. 
+
+The third inlet tube of the cube  D also has a feed tube C—which is likewise extendable—that, strangely enough, had to be
+obscured at its front opening facing the trough A if the experiment was to be as clear as possible
+. For this purpose, various sheet-metal diaphragms could be inserted into the front opening of the
+tube C, which usually reduced the diameter of the free opening
+to 24 mm. 
+The third inlet tube H of the second cube guides the
+reunited waves to the device J, which is to be
+irradiated by them. This device, called a “coherer” by Lodge, consisted of a glass tube 170 mm long and 22 mm in diameter,
+which was filled with iron wood screws weighing 0.1 g
+each. 
+The glass tube is sealed with two corks,
+to which the clamping screws and nuts are attached.
+The corks are pressed into the tube just far enough that only
+a very weak current flows through it. 
+
+Tube J is at the same height as the
+excitation spheres and the axes of tubes C, E, and F; it is located in
+a wooden box with a hinged lid, which, like all previous
+parts of the apparatus, is covered with tin foil. It is necessary
+that the box be able to open so that, after each irradiation
+of the tube, the original resistance can be restored by gently tapping it. 
+From the clamping screws of the coherer, two insulated
+wires run through brass tubes—so that the metallic
+enclosure is not interrupted at any point—to a metal box 2.5 m away, which contains a dry cell X
+and the multiplier roller Z. 
+
+This roller and a
+magnetic needle located outside the box in a copper housing M,
+which is attached to the back of a suspended
+small mirror, form a galvanometer with objective
+reading. In addition, an air damping mechanism is provided, since
+a piece of copper can be moved closer to the mirror from behind as desired using screws. The multiplier coil is wound from
+thin EA wire and has a resistance of 6000 2.
+
+Near the needle there is another alignment magnet, 7 cays:
+through which the component of the Earth's magnetism that—
+acts along the axis of the multiplier roller is virtually
+canceled out. 
+
+It is best to adjust the position of the image of a flame—formed by the mirror using
+a converging lens placed in front of it—on
+the scale so that, when the circuit is open, the
+image of the flame falls on one end of the scale, which is only 700 mm
+long; in our case, this means approximately at the 75th division.
+
+If the circuit—which includes the multiplier roller, the drying element,
+and glass tube J—is now closed, only a small
+deflection, approximately up to the 70 mark, should occur, and
+for this very purpose, the pressure exerted by the corks
+on the screws in tube J must be appropriately adjusted. 
+
+In what follows, we will use § to denote the position
+of the flame pattern on the scale and 7’ to denote the
+distance in millimeters by which the U-tube E has been pulled out of the
+extension tubes of cubes D and G. On
+one arm of tube Z, there is a millimeter scale
+on which 7 can be read directly. It
+is clear that the value 7 corresponds to an extension of the path E by
+2 T. 
+
+To provide some context for the significance of the following figures,
+I will cite here some experiments that were conducted to
+calibrate the galvanometer, although
+its sensitivity did not remain constant across all experiments
+due to changes in its setup. However, for most of my
+observations, the following figures apply; these were obtained by connecting a resistor box in place of glass tube 7
+. 
+
+This yielded the following
+correlated values for the connected resistance and
+the deflection of the magnetic needle. 
+
+******
+Tabella.1
+******
+
+Using the apparatus just described, it was easy
+_ to demonstrate the interference of electric waves. 
+However, I never succeeded in completely eliminating the effect of the recombined
+F waves on the coherer. This may, however,
+be due solely to the imperfect construction of the apparatus. 
+
+It had been put together rather hastily, and the construction of the cardboard tubes, in particular, left much to be desired. However, it is also possible that the presence of overtones in the excited wave prevented the complete destruction of the latter.
+
+The alternating strengthening and weakening that
+the two wave trains exert on each other when one
+of the U-tubes is pulled out further and further can always be observed—and sometimes very strikingly—if one takes the trouble
+= to determine the most favorable values for the distance of cube D from the exciter and
+from the diaphragm, as well as for the diameter of the latter. 
+
+If one shortens the
+specified distances or increases the aperture
+of the diaphragm, this does indeed make the deflections
+produced by the radiation larger; however, this often
+_ makes the difference between the amplifications and
+the attenuations much less noticeable. 
+
+
+Below, I present, for example, the results of
+_ four observation series, in which the trigger spheres (A) had a
+_ diameter of 39.7 mm and were spaced approximately 1.1 mm
+_ apart, while the length of the air spark
+was 8 mm. 
+
+The distance of the pathogen from the center of the
+first cube, D, varied in the different experiments
+between 520 and 660 mm, while the distance of the pathogen from
+the diaphragm varied between 60 and 200 mm; the diameter of the diaphragm’s opening was 31 mm. 
+
+It should also be noted that the influence machine was
+usually short-circuited by a thick wire;
+this wire was removed during each experiment for a duration of
+about five seconds; during this time, the deflection reached its maximum. 
+
+In the following experiment, T, as already mentioned,
+indicates the position of tube E, but tube F was also
+extended by approximately 10 mm, and was kept
+constant in that position. The letters S₁ and S₂ indicate
+the readings on the galvanometer, specifically before and after
+the coherer was exposed to radiation.
+
+******
+Tabella.2
+******
+
+The last row of the above figures contains the mean values corresponding to the
+four observation series of S_2.
+In the subsequent analysis of these averages, the various values of S were not taken into account any further.
+For, first, the averages derived from these quantities
+do not differ greatly from one another, and second, many observations showed that the initial state of the coherer, given by S₁,
+transitions to the state S₂, achieved by irradiation, 
+
+has little influence, provided that only initial positions S_1 that are not too extreme are compared.
+If one now plots the values for T and the mean of S_2
+on graph paper—treating them as millimeters—one can draw a wavy line through the points thus determined,
+which is shown somewhat reduced in size in Fig. 2 and which agrees well with the observations. 
+
+The peaks of this curve represent the constructive interference of the two
+wave trains as they pass through tubes E and F; the troughs of the curve
+correspond to their destructive interference and are the
+actual evidence that interference has occurred. Since the
+curve has two peaks and two troughs, we have, in
+the present experiments, two amplifications and two
+attenuations, so that the path E, compared to path F,
+has increased from equality to three half-wavelengths. 
+
+In individual experiments with smaller pathogen spheres,
+it was even possible to detect four amplifications with intervening attenuations. The phase difference
+has increased to as much as three wavelengths in this case.
+The curve shown has been plotted so that its
+maxima (marked with asterisks) and minima correspond to the numbers 
+
+T = 11*, 33, 55*, 77 
+
+lie. This is, of course, more or less arbitrary, but
+the observations cited leave little doubt
+that the maxima and minima follow one another at equal intervals. 
+
+The latest figures would correspond to a
+wavelength of 88 mm, since to extend
+the path E by half a wavelength, only a displacement
+of that path by a quarter wavelength is necessary. The value
+T = 11 for the first maximum, which occurs when both
+paths are equal, agrees quite well with the fact that the
+apparatus is constructed fairly symmetrically and that the tube F was
+extended by 10 mm. 
+
+Incidentally, the wavelength of the applied electric waves just determined also agrees with a series of other
+experiments conducted using the same excitation spheres.
+Similar experiments with excitation spheres 24.4 mm
+in diameter yielded a wavelength of 82 mm. 
+
+It seems reasonable, in the experiments described,
+to partially fill tube E with dielectric cylinders and to measure the resulting shift in the amplification and attenuation. In this
+way, one can determine the refractive index of the dielectric. 
+
+I conducted such experiments using paraffin and sulfur;
+in these experiments, probe spheres with a diameter of 10.6 mm were used, and I first determined as precisely as possible the length of the
+waves they emitted. To this end, a large number of observations were carried out, but
+only in the vicinity of the amplifications, since these appeared to me to be more pronounced than
+the attenuations. 
+
+The balls were
+positioned 350 mm from the center of the first cube, D, and
+100 mm from the diaphragm, which had an
+opening 24 mm in diameter. Spark balls B and B'
+with a diameter of 37 mm were used; the spark
+in air was 7 mm long, while in kerosene it was only
+0.5 mm long. The second U-tube Ff was extended by 10 mm,
+as before. 
+
+The following table lists only the mean values for S₂,
+where N denotes the number of individual observations.
+
+******************
+Tabelle 2-3-4
+******************
+
+Instead of the graphical method, the above
+observations were calculated using
+a quadratic formula based on the method of least squares. This yields: 
+
+******************
+equazioni 1
+******************
+
+These formulas were used to calculate the given values of 8;
+as can be seen, they agree quite well with the observations. For the position of the maximum,
+the three formulas yield the values
+T = 50.9, 90.9, 131.0,
+and from the first two of these numbers—which are likely the more accurate ones—the wavelength is 80 mm. Consequently,
+the first unobserved maximum for 
+
+T = 50.9 — 40 = 10.9
+This is consistent with the values found for other exciting spheres. For this maximum, the two paths E and F are of equal length, and the amplification occurs
+for every wavelength. 
+
+If we neglect the size of
+0.1 mm, then for the smallest excitation spheres, the maxima
+and minima are determined by the numbers:
+T=11*, 31, 51*, 71, 91*, 111, 131*.
+I would like to note here that the wavelength values found for my exciter spheres only partially
+agree with those given by Righi, who used a
+_ different method of intensity and employed special resonators instead of the coherer. Righi gives the following definitive figures for the
+exciter spheres he used: 
+
+Diameter    8,  37.5,   80 mm
+Wavelength 26, 106.0,  200 mm
+
+During my experiments: 
+
+Diameter   10.6, 24.4, 39.7 mm; 
+wavelength 80.0, 82.0, 88.0 mm 
+
+The two sets of observations agree only at a
+diameter of approximately 29 mm, for which both
+give a wavelength of approximately 85 mm.
+In an earlier paper, however, Righi gives a
+wavelength of 75 mm for a diameter of 13.6 mm, a
+result that is also adopted by Garbasso and Aschkinass?) in
+their experiments. 
+
+I would also like to note that I confirmed that
+the wavelength values are not significantly influenced by the diameter of the discharge spheres (B, B’), since
+I obtained nearly identical wavelength values
+for various such spheres. However, the two straight feed lines
+to these spheres, each of which is 95 mm long, were not varied.
+
+IV.
+
+The paraffin cylinders examined had a diameter of 56 mm, so that they filled the cross-section of the straight
+sections of tubes EZ and F quite precisely.
+Their lengths varied greatly. Using a cylinder
+that was 166.8 mm long and was located in the left leg
+of tube Z, the following numbers were found
+immediately upon moving this tube.
+
+The position of the individual
+parts of the apparatus was exactly as described last. 
+
+*******************
+tabella 5-6
+*******************
+
+
+If we now plot the above numbers as x-coordinates and y-coordinates and draw a wavy line through the points thus determined,
+as shown in Fig. 3, then
+we find that the maxima and minima of this curve, which
+correspond quite well to the observations, have the values
+T = 16, 20 + 18*, 40 + 17, 60 + 18*, 80 + 17, 100 + 16* 
+
+or almost 
+
+T = 17, 37*, 57, 77*, 97, 117*
+
+As might be expected, these follow at the same
+interval of 20, corresponding to half the wavelength of 
+
+*******************
+Figura 3
+*******************
+
+40 mm apart. If one compares these figures with those
+obtained in the case where only air was present in tube E, it follows that tube E now needs to be pulled out by approximately 31 − 17 = 14 mm less in order to
+obtain alternating reinforcements and attenuations.
+However, the two paths can still differ by a whole
+number of wavelengths.   
+
+In fact, the minimum previously observed at level 17 of tube E
+corresponds to the second minimum of the tube filled only with air 
+Tube FE, which occurs at position 71 of the tube. Tube
+E must therefore be extended by 71—17, i.e., by 54 mm,
+in order to obtain the same difference in path length between a:
+E and F as in the case of the paraffin cylinder.
+
+The correctness of this statement can easily be demonstrated by experiments with paraffin cylinders of different lengths, as well as 
+by a casual understanding of the refractive index μ
+of paraffin. Namely, if Z is the length of the cylinder and delta
+is the displacement of the tube required to achieve the same
+difference in path length as with air alone, then nF, we have 
+
+Lmu-L = 2 delta,
+
+because replacing the air column L in one leg of the
+tube E with paraffin acts as if the tube were shifted
+by delta, i.e., as if the path were extended
+by 2delta. It is therefore 
+
+mu = 1+ (2 delta)/(L)
+
+and in this case 
+
+mu = 1+ (2* 54)/(166.8) = 1.648
+
+
+This value of u is not impossible for paraffin from the outset, 
+but it does not agree with Righi’s data, mu=1.48, 
+although this latter value has also been found by other researchers. 
+
+To clarify this discrepancy, I 
+examined a large number of paraffin cylinders of various lengths, 
+but for the most part obtained only higher values for mu.
+For example, three cylinders with lengths of 28.30 and 31.8 mm
+gave, on average, the position of the first minimum at division mark 20, from which it follows that delta = 11 and mu = 1.733. A 211 mm
+long cylinder gave the position 17 for the maximum corresponding to the third air maximum. 
+
+In this case, therefore,
+delta = 91 — 17 = 14 and mu = 1.701.
+The preceding cylinder was used simultaneously with the first one,
+which was 166.8 mm long, by placing one of the two
+cylinders in each of the legs of the ZF tube.
+The total length of the paraffin was thus 377.8 mm, and the position
+of a minimum—corresponding to the fourth minimum for air—was found at T = 22.5. This gives delta = 191
+— 22.5 = 168.5 and mu = 1.680. 
+
+Two cylinders were cast from sulfur; they had
+a diameter of 56 mm and were 30 and 70.5 mm long,
+respectively. The experiments with these cylinders presented no further
+difficulties; however, the differences between the
+reinforcements and the weakening points now appear to be
+less pronounced. 
+
+The first cylinder yielded the first minimum at
+a reading of 10.5 on tube E, which corresponds to a refractive quotient
+mu = 2.367. The second cylinder shows a minimum
+at T = 24. This corresponds to the second minimum for
+air at T = 71. Thus, delta = 47 and mu = 2.333.
+These values for the refractive quotient are also much
+higher than the value mu = 1.87 given by Righi. 

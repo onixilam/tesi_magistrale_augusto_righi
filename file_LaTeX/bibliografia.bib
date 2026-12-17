@@ -1,16 +1,21 @@
 % =====================================================================
 %  BIBLIOGRAFIA
-%  Nel testo cita la fonte con \cite{righi1897ottica}
+%
+%  Per citare una fonte nel testo: \cite{chiave}, per esempio
+%  \cite{righi1897ottica}.
 %
 %  NOTA IMPORTANTE
-%  Con ctrl + shift + p è possibile trovare l'opzione
-%  "LaTeX Workshop: sort and align BibTeX file"
-%  che mette in ordine alfabetico le voci della bibliografia
+%  In VS Code, con Ctrl + Shift + P si apre la palette dei comandi;
+%  il comando "LaTeX Workshop: Sort and align BibTeX file" mette le voci
+%  in ordine alfabetico di chiave e ne allinea i campi.
 %
 %  CONVENZIONI
-%  - più autori separati da "and" (mai "e"), nella forma Cognome, Nome
-%  - i nomi propri nei titoli sono protetti con le graffe {...},
-%    altrimenti lo stile li trasforma in minuscolo
+%  - Più autori vanno separati da "and" (mai da "e"), nella forma
+%    Cognome, Nome.
+%  - I nomi propri nei titoli vanno protetti con le graffe {...},
+%    altrimenti lo stile bibliografico li trasforma in minuscolo.
+%  - I commenti su una voce si scrivono con @comment{...} subito
+%    sopra la voce a cui si riferiscono.
 % =====================================================================
 
 
@@ -29,15 +34,15 @@
 }
 
 @book{beltrami1902operematematiche,
-    author    = {Beltrami, Eugenio},
-    title     = {Opere matematiche},
-    publisher = {Ulrico Hoepli},
-    address   = {Milano},
-    year      = {1902},
-    volume    = {1}
+  author    = {Beltrami, Eugenio},
+  title     = {Opere matematiche},
+  publisher = {Ulrico Hoepli},
+  address   = {Milano},
+  year      = {1902},
+  volume    = {1}
 }
 
-
+@comment{Articolo di Bertozzi sul Nuovo Saggiatore dedicato ad Augusto Righi.}
 @article{bertozzi2020augusto,
   author  = {Bertozzi, Eugenio and others},
   title   = {{Augusto Righi} and the intuition of the experiment},
@@ -48,7 +53,6 @@
   year    = {2020}
 }
 
-@comment{articolo che parla di Righi scritto sul Nuovo Saggiatore da Bertozzi}
 @book{boyer2023,
   author    = {Boyer, Carl B.},
   title     = {Storia della matematica},
@@ -58,7 +62,7 @@
   note      = {Traduzione di Adriano Carugo}
 }
 
-@comment{La fonte bibliografica sotto questo commento racconta in breve quali esperienze fece Hertz}
+@comment{Sintesi delle esperienze di Hertz sulle onde elettromagnetiche (1886-1892).}
 @book{bryant1988heinrich,
   author    = {Bryant, John H.},
   title     = {{Heinrich Hertz}, the Beginning of Microwaves:
@@ -108,15 +112,15 @@
 }
 
 @article{carazza1990augusto,
-    author  = {Carazza, Bruno and Kragh, Helge},
-    title   = {Augusto Righi's Magnetic Rays: A Failed Research Program in Early 20th-Century Physics},
-    journal = {Historical Studies in the Physical and Biological Sciences},
-    year    = {1990},
-    volume  = {21},
-    number  = {1},
-    pages   = {1--28},
-    publisher = {University of California Press},
-    url     = {https://www.jstor.org/stable/27757653}
+  author  = {Carazza, Bruno and Kragh, Helge},
+  title   = {Augusto Righi's Magnetic Rays: A Failed Research Program in Early 20th-Century Physics},
+  journal = {Historical Studies in the Physical and Biological Sciences},
+  year    = {1990},
+  volume  = {21},
+  number  = {1},
+  pages   = {1--28},
+  publisher = {University of California Press},
+  url     = {https://www.jstor.org/stable/27757653}
 }
 
 @book{dante1965divina,
@@ -125,6 +129,7 @@
   year      = {1965},
   publisher = {...},
 }
+
 @book{descartes1644,
   author    = {Descartes, René},
   title     = {Principia philosophiae},
@@ -134,6 +139,7 @@
   url       = {https://www.loc.gov/item/46028327/},
   urldate   = {2026-11-28}
 }
+
 @misc{dragoni2003corrispondenza,
   author = {Dragoni, Giorgio and Gottardi, Giovanni and Manferrari, Marina},
   title  = {The Scientific Correspondence of {Augusto Righi}},
@@ -148,8 +154,25 @@
   year      = {2023}
 }
 
-@comment{Storia della fisica dall'antichità all'Illuminismo: Grecia e mondo ellenistico, Medioevo,
-Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben strutturata, utile per il contesto storico.}
+@misc{FowlerEandMHistory,
+  author       = {Fowler, Michael},
+  title        = {Historical Beginnings of Theories of Electricity and Magnetism},
+  howpublished = {University of Virginia},
+  year         = {n.d.},
+  url          = {https://galileoandeinstein.phys.virginia.edu/more_stuff/E\&M_Hist.html},
+  urldate      = {2026-11-27}
+}
+
+@book{gliozzi2005storia,
+  title     = {Storia della fisica},
+  author    = {Gliozzi, Mario},
+  year      = {2005},
+  publisher = {Bollati Boringhieri}
+}
+
+@comment{Storia della fisica dall'antichità all'Illuminismo: mondo greco ed ellenistico,
+  Medioevo, Rinascimento, Galileo, Newton e Settecento. Opera divulgativa e ben
+  strutturata, utile per il contesto storico.}
 @book{gliozzi2022history,
   author    = {Gliozzi, Mario},
   title     = {A History of Physics from Antiquity to the Enlightenment},
@@ -160,8 +183,9 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   note      = {A cura di Alessandra Gliozzi e Ferdinando Gliozzi}
 }
 
-@comment{Storia della fisica degli ultimi due secoli: ottica di Fresnel, termodinamica, elettromagnetismo
-(Faraday, Maxwell), elettrone, relatività, meccanica quantistica, struttura della materia e interazioni fondamentali.}
+@comment{Storia della fisica degli ultimi due secoli: ottica di Fresnel, termodinamica,
+  elettromagnetismo (Faraday, Maxwell), elettrone, relatività, meccanica quantistica,
+  struttura della materia e interazioni fondamentali.}
 @book{gliozzi2022twocenturies,
   author    = {Gliozzi, Mario},
   title     = {A History of Physics over the Last Two Centuries},
@@ -172,21 +196,6 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   note      = {A cura di Alessandra Gliozzi e Ferdinando Gliozzi}
 }
 
-@book{gliozzi2005storia,
-  title     = {Storia della fisica},
-  author    = {Gliozzi, Mario},
-  year      = {2005},
-  publisher = {Bollati Boringhieri}
-}
-
-@misc{FowlerEandMHistory,
-  author       = {Fowler, Michael},
-  title        = {Historical Beginnings of Theories of Electricity and Magnetism},
-  howpublished = {University of Virginia},
-  year         = {n.d.},
-  url          = {https://galileoandeinstein.phys.virginia.edu/more_stuff/E\&M_Hist.html},
-  urldate      = {2026-11-27}
-}
 @article{herschel1833absorption,
   author  = {Herschel, John F. W.},
   title   = {{LXIII}. On the Absorption of Light by Coloured Media, viewed in connexion with the Undulatory Theory},
@@ -198,6 +207,7 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   month   = {dec},
   year    = {1833}
 }
+
 @book{hertz1893electric,
   author    = {Hertz, Heinrich},
   title     = {Electric Waves: Being Researches on the Propagation of Electric Action with Finite Velocity through Space},
@@ -228,15 +238,16 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   urldate      = {2026-11-28}
 }
 
-@comment{biografia di Helmholtz che mi serve come confronto per introdurre gli esperimenti di Hertz}
+@comment{Biografia di Helmholtz, utile come termine di confronto per introdurre
+  gli esperimenti di Hertz.}
 @book{koenigsberger1906helmholtz,
-    author     = {Königsberger, Leo},
-    title      = {Hermann von Helmholtz},
-    translator = {Welby, Frances A.},
-    publisher  = {Clarendon Press},
-    address    = {Oxford},
-    year       = {1906},
-    note       = {Introduzione scritta da Lord Kelvin}
+  author     = {Königsberger, Leo},
+  title      = {Hermann von Helmholtz},
+  translator = {Welby, Frances A.},
+  publisher  = {Clarendon Press},
+  address    = {Oxford},
+  year       = {1906},
+  note       = {Introduzione scritta da Lord Kelvin}
 }
 
 @article{lodge1894hertz,
@@ -250,6 +261,14 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   year    = {1894}
 }
 
+@misc{maurolico_photismi,
+  author       = {Takahashi, Ken'ichi and Bellè, Riccardo},
+  title        = {Photismi de lumine et umbra: Introduzione},
+  year         = {2002},
+  howpublished = {\url{https://people.dm.unipi.it/maurolic/edizioni/optica/photismi/intro.htm}},
+  note         = {Edizione digitale delle opere matematiche di Francesco Maurolico. Consultato il 12 dicembre 2026}
+}
+
 @article{maxwell1855faraday,
   author  = {Maxwell, James Clerk},
   title   = {On Faraday's Lines of Force},
@@ -261,14 +280,7 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   urldate = {2026-12-03}
 }
 
-@misc{maurolico_photismi,
-    author       = {Takahashi, Ken'ichi and Bellè, Riccardo},
-    title        = {Photismi de lumine et umbra: Introduzione},
-    year         = {2002},
-    howpublished = {\url{https://people.dm.unipi.it/maurolic/edizioni/optica/photismi/intro.htm}},
-    note         = {Edizione digitale delle opere matematiche di Francesco Maurolico. Consultato il 12 dicembre 2026}
-}
-@comment{Il libro di Melandri spiega che cos'è l'analogia a livello filosofico}
+@comment{Testo di Melandri sull'analogia dal punto di vista filosofico.}
 @article{melandri2023analogia,
   title   = {L'analogia, la proporzione, la simmetria},
   author  = {Guidetti, Luca and others},
@@ -278,7 +290,7 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   publisher = {Quodlibet}
 }
 
-@comment{La fonte bibliografica sotto questo commento è usata nell'esperienza numero 38}
+@comment{Manuale usato nell'esperienza del paragrafo 38 (leggi della riflessione).}
 @book{mencuccini2016fisI,
   author    = {Mencuccini, Corrado and Silvestrini, Vittorio},
   title     = {Fisica: Meccanica e termodinamica},
@@ -287,7 +299,7 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   year      = {2016}
 }
 
-@book{mencuccini2016fisII,
+@book{mencuccini2017fisII,
   author    = {Mencuccini, Corrado and Silvestrini, Vittorio},
   title     = {Fisica: Elettromagnetismo e ottica},
   publisher = {Casa Editrice Ambrosiana},
@@ -311,17 +323,15 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   urldate      = {2026-12-01}
 }
 
-
-
 @book{ohara1987hertz,
-    author    = {O'Hara, James G. and Pricha, Willibald},
-    title     = {Hertz and the {M}axwellians: A Study and Documentation of the Discovery of Electromagnetic Wave Radiation, 1873--1894},
-    publisher = {Peter Peregrinus Ltd in association with the Science Museum},
-    location  = {London},
-    year      = {1987},
-    isbn      = {0863411010},
-    url       = {https://archive.org/details/hertzmaxwellians0000ohar},
-    urldate   = {2026-11-18}
+  author    = {O'Hara, James G. and Pricha, Willibald},
+  title     = {Hertz and the {M}axwellians: A Study and Documentation of the Discovery of Electromagnetic Wave Radiation, 1873--1894},
+  publisher = {Peter Peregrinus Ltd in association with the Science Museum},
+  location  = {London},
+  year      = {1987},
+  isbn      = {0863411010},
+  url       = {https://archive.org/details/hertzmaxwellians0000ohar},
+  urldate   = {2026-11-18}
 }
 
 @misc{orau_bennet_electroscope,
@@ -332,11 +342,11 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
 }
 
 @book{potamian1909makers,
-    author    = {Potamian, Brother and Walsh, James J.},
-    title     = {Makers of Electricity},
-    publisher = {Fordham University Press},
-    address   = {New York},
-    year      = {1909}
+  author    = {Potamian, Brother and Walsh, James J.},
+  title     = {Makers of Electricity},
+  publisher = {Fordham University Press},
+  address   = {New York},
+  year      = {1909}
 }
 
 @book{righi1897ottica,
@@ -371,7 +381,8 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   urldate      = {2026-11-25}
 }
 
-@comment{questa voce qua sotto mi serve per stimare la capacità di una bottilia di Leida come condensatore}
+@comment{Voce usata per stimare la capacità di una bottiglia di Leida considerata
+  come condensatore.}
 @misc{smg1927_1273,
   author       = {{Science Museum Group}},
   title        = {Leyden Jar},
@@ -379,7 +390,7 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   note         = {Oggetto n.~1927-1273, datato 1750--1800. Consultato il 19 novembre 2026}
 }
 
-@comment{La voce qua sotto parla di analogia nelle scienze}
+@comment{Articolo sull'analogia nelle scienze.}
 @article{Strumia1999,
   author  = {Strumia, Alberto},
   title   = {Verso una teoria dell'analogia. Analogia e astrazione nelle scienze},
@@ -427,9 +438,19 @@ Rinascimento, Galileo, Newton e il Settecento. Opera divulgativa e ben struttura
   pages   = {122--123}
 }
 
+@article{vonlang1896interferenz,
+  author  = {Lang, Viktor von},
+  title   = {Interferenzversuch mit electrischen Wellen},
+  journal = {Annalen der Physik und Chemie},
+  volume  = {57},
+  pages   = {430},
+  year    = {1896},
+  note    = {Nuova serie, a cura di G. Wiedemann}
+}
+
 @misc{wellcome_william_gilbert,
-    author       = {{Wellcome Collection}},
-    title        = {William Gilbert. Oil painting},
-    howpublished = {\url{https://wellcomecollection.org/works/t32haxcw}},
-    note         = {Reference: 45645i. Consultato il 10 dicembre 2026}
+  author       = {{Wellcome Collection}},
+  title        = {William Gilbert. Oil painting},
+  howpublished = {\url{https://wellcomecollection.org/works/t32haxcw}},
+  note         = {Reference: 45645i. Consultato il 10 dicembre 2026}
 }

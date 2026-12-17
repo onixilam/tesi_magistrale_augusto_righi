@@ -1,91 +1,410 @@
-\subsection{Esperienza \S~38}
+\subsection{Esperienza \S~38: leggi della riflessione}
+\label{subsec:esp38}
 
+% ---------------------------------------------------------------------
 \paragraph{Di cosa si tratta}
+% ---------------------------------------------------------------------
 
-L'esperienza del \S~38, descritta nel capitolo V del volume di Righi~\cite{righi1897ottica} (pagina 148 del libro), 
-ha come obiettivo la verifica della legge di riflessione delle onde elettromagnetiche.\\ 
-Prima di descriverla è però opportuno richiamare la legge di riflessione (fig \ref{fig:riflessione_theta}).
+L'esperienza del \S~38 apre il capitolo~V del trattato, dedicato alla riflessione sui dielettrici e sui conduttori
+\cite[pp.~131--134]{righi1897ottica}. Il suo scopo non è scoprire le leggi della riflessione delle onde elettriche, che
+Righi considera già stabilite da Hertz, ma mostrarle «\textit{in una maniera piú evidente}» \cite[p.~131]{righi1897ottica}.
 
-Tale legge afferma che l'angolo di incidenza di un raggio luminoso è uguale all'angolo di riflessione:
+Le leggi in questione sono le due leggi della riflessione dell'ottica geometrica:
+\begin{enumerate}
+    \item il raggio incidente, il raggio riflesso e la normale alla superficie nel punto di incidenza giacciono nello
+    stesso piano (piano di incidenza);
+    \item l'angolo di riflessione è uguale all'angolo di incidenza, entrambi misurati rispetto alla normale:
+    \begin{equation}
+        \theta_r = \theta_i .
+        \label{eq:legge-riflessione}
+    \end{equation}
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\paragraph{Esperimenti pregressi a cui fa riferimento}
+% ---------------------------------------------------------------------
+
+Righi apre il paragrafo richiamando i lavori che lo hanno preceduto:
+
+\begin{quote}
+    «\textit{Che le onde elettriche si riflettano come le onde luminose, obbedendo alle stesse due ben note leggi, risulta
+    dalle esperienze originarie di Hertz, eseguite con lastre piane metalliche (V. \S~11) oppure con reticoli di fili
+    paralleli, come pure implicitamente dall'effetto che producono i riflettori parabolici.}»
+    \cite[p.~131]{righi1897ottica}
+\end{quote}
+
+Le esperienze a cui Righi si riferisce sono quelle descritte da Hertz nella memoria \textit{On Electric Radiation}
+(1888), raccolta in \textit{Electric Waves}\footnote{Sulla raccolta \textit{Electric Waves} si veda la
+Sezione~\ref{sec:maxwell_hertz}.} \cite[pp.~172--185]{hertz1893electric}. Hertz poneva il conduttore primario nella
+linea focale di uno specchio cilindrico parabolico, ottenuto piegando una lastra di zinco di $2 \times 2$~m: alto 2~m,
+con 1,2~m di apertura, 0,7~m di profondità e 12,5~cm di distanza focale; un secondo specchio identico conteneva il
+conduttore secondario \cite[pp.~174--176]{hertz1893electric}. Le onde avevano una lunghezza di circa 66~cm, perché
+Hertz aveva trovato nodi distanti 33~cm l'uno dall'altro \cite[p.~175]{hertz1893electric}.
+
+Ragionando in 2-D, la sezione dello specchio di Hertz è una parabola (Fig.~\ref{fig:specchio_hertz}). Ponendo
+l'origine nel vertice e l'asse $x$ lungo l'asse dello specchio, la parabola con distanza focale $f$ ha equazione
 \begin{equation}
-    \theta_i = \theta_r .
-    \label{eq:legge-riflessione}
+    x = \frac{y^2}{4f} ,
+    \label{eq:parabola_hertz}
 \end{equation}
-
-La sua formulazione più antica è tradizionalmente attribuita a Euclide (circa 300~a.C.), nel trattato di Ottica.\\ 
-La legge di riflessione come la conosciamo oggi è la seguente:
+e il fuoco, dove si trova il conduttore primario, è nel punto $(f, 0)$. Con $f = 12{,}5$~cm e apertura $D = 120$~cm
+risulta che:
+\begin{itemize}
+    \item la profondità dello specchio è
+    $h = \dfrac{(D/2)^2}{4f} = \dfrac{(60~\text{cm})^2}{4 \cdot 12{,}5~\text{cm}} = 72~\text{cm}$,
+    in accordo con i 0,7~m indicati da Hertz;
+    \item la lunghezza dell'arco di parabola tra i due bordi è
+    \begin{equation}
+        s = \int_{-D/2}^{D/2} \sqrt{1 + \left(\frac{\mathrm{d}x}{\mathrm{d}y}\right)^2}\,\mathrm{d}y
+          = \int_{-D/2}^{D/2} \sqrt{1 + \left(\frac{y}{2f}\right)^2}\,\mathrm{d}y \approx 196~\text{cm},
+        \label{eq:arco_parabola}
+    \end{equation}
+    cioè circa 2~m, la larghezza della lastra di zinco che Hertz piegò per costruire lo specchio;
+    \item il bordo dello specchio è visto dal fuoco sotto un angolo $\psi$, misurato a partire dall'asse nel verso di
+    uscita delle onde, dato da
+    $\tan\psi = \dfrac{D/2}{h - f} = \dfrac{60}{59{,}5}$, da cui $\psi \approx 45^\circ$.
+    Il conduttore primario si trova quindi in profondità dentro lo specchio, che lo avvolge quasi completamente.
+\end{itemize}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width = 0.8\textwidth]{immagini/riflessione_theta.jpg}
-    \caption{Schema della legge di riflessione}
-    \label{fig:riflessione_theta}
+    \begin{tikzpicture}[scale=0.55, >={Stealth[length=2.5mm]}]
+        % unita' di disegno: 1 = 10 cm
+        \def\f{1.25}   % distanza focale (12,5 cm)
+        \def\a{6}      % semiapertura (60 cm)
+        % sezione parabolica dello specchio
+        \draw[very thick, domain=-\a:\a, samples=100, variable=\y] plot ({\y*\y/(4*\f)}, \y);
+        % asse dello specchio
+        \draw[dashed] (0,0) -- (10.5,0);
+        % fuoco e conduttore primario
+        \fill (\f,0) circle (4pt);
+        \node[above left] at (\f,0.1) {$F$};
+        % raggi: dal fuoco alla parabola, poi paralleli all'asse
+        \foreach \y in {-5,-3,3,5} {
+            \draw[->] (\f,0) -- ({\y*\y/(4*\f)},\y);
+            \draw[->] ({\y*\y/(4*\f)},\y) -- (10.5,\y);
+        }
+        % quota dell'apertura D
+        \draw[<->] (11.5,-\a) -- (11.5,\a) node[midway, right] {$D = 120$~cm};
+        \draw[densely dotted] (7.2,\a) -- (11.7,\a);
+        \draw[densely dotted] (7.2,-\a) -- (11.7,-\a);
+        % quota della profondita' h
+        \draw[<->] (0,-7) -- (7.2,-7) node[midway, below] {$h \approx 72$~cm};
+        \draw[densely dotted] (0,-0.2) -- (0,-7.2);
+        \draw[densely dotted] (7.2,-\a) -- (7.2,-7.2);
+        % quota della distanza focale f
+        \draw[<->] (0,-0.9) -- (\f,-0.9);
+        \node[left] at (-0.1,-0.9) {$f = 12{,}5$~cm};
+        \draw[densely dotted] (\f,0) -- (\f,-1.1);
+        % vertice
+        \node[left] at (0,0) {$V$};
+    \end{tikzpicture}
+    \caption{Sezione dello specchio cilindrico parabolico di Hertz: il conduttore primario è nel fuoco $F$ e i raggi
+    riflessi escono paralleli all'asse. Dati da \cite[pp.~174--175]{hertz1893electric}.}
+    \label{fig:specchio_hertz}
 \end{figure}
 
-\paragraph{Set up sperimentale}
+La scelta della distanza focale non è casuale. Hertz osserva che essa dovrebbe essere la più piccola possibile, per
+concentrare bene l'azione, ma che non deve essere molto minore di un quarto di lunghezza d'onda, se si vuole che l'onda
+diretta non annulli subito l'onda riflessa \cite[p.~175]{hertz1893electric}. La ragione è che la parte dell'onda
+emessa verso il fondo dello specchio percorre, prima di tornare sul fuoco, un cammino aggiuntivo di circa $2f$ e, nella
+riflessione su un conduttore, subisce un'inversione di fase pari a mezza lunghezza d'onda. Onda diretta e onda riflessa
+si rinforzano quindi quando
+\begin{equation}
+    2f + \frac{\lambda}{2} = \lambda
+    \quad \Longrightarrow \quad
+    f = \frac{\lambda}{4} ,
+    \label{eq:fuoco_quarto_onda}
+\end{equation}
+mentre per $f \to 0$ le due onde sono in opposizione di fase e si annullano. Con $\lambda \approx 66$~cm, il valore
+$\lambda/4$ sarebbe circa 16,5~cm: i 12,5~cm scelti da Hertz ($f \approx 0{,}19\,\lambda$) sono un compromesso tra
+concentrazione dell'azione e rinforzo dell'onda diretta. Anche Righi, all'inizio delle sue ricerche, cercava di dare ai
+riflettori una distanza focale pari a un quarto o a tre quarti della lunghezza d'onda, per lo stesso motivo; poi
+abbandonò questo criterio, perché l'effetto dell'onda diretta diminuisce rapidamente con la distanza, e scelse la
+distanza focale più comoda per la costruzione dell'oscillatore \cite[p.~7]{righi1897ottica}.
 
-La descrizione dell'esperimento inizia con "specchi sferici concavi di metallo" di 44 cm di diametro e 18.6 cm di distanza focale ($f$),
-inizialmente "\textit{adoperati nelle lezioni per la riflessione del suono e del calore}". \\
-Ragionando in 2-D (fig \ref{fig:specchio_concavo}) e usando la trigonometria risulta che:
+La Tabella~\ref{tab:specchi_hertz_righi} mette a confronto gli specchi di Hertz e quelli sferici usati da Righi nel
+\S~38, esprimendo le dimensioni anche in unità della lunghezza d'onda.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+                                         & Hertz (cilindrico parabolico) & Righi, \S~38 (sferico) \\
+        \midrule
+        Lunghezza d'onda $\lambda$        & $\approx 66$~cm               & 10,6~cm                \\
+        Apertura $D$                      & 120~cm                        & 44~cm                  \\
+        Distanza focale $f$               & 12,5~cm                       & 18,6~cm                \\
+        Profondità $h$                    & 72~cm                         & 7,2~cm                 \\
+        $D/\lambda$                       & 1,8                           & 4,2                    \\
+        $f/\lambda$                       & 0,19                          & 1,75                   \\
+        \bottomrule
+    \end{tabular}
+    \caption{Confronto tra gli specchi di Hertz \cite[pp.~174--175]{hertz1893electric} e gli specchi sferici del \S~38
+    \cite[p.~131]{righi1897ottica}. La profondità dello specchio sferico è $h = R - \sqrt{R^2 - (D/2)^2}$, con
+    $R = 37{,}2$~cm.}
+    \label{tab:specchi_hertz_righi}
+\end{table}
+
+Lo specchio di Hertz è molto profondo e avvolge la sorgente, ma è largo meno di due lunghezze d'onda; quello di Righi è
+poco profondo e lascia la sorgente fuori dalla calotta, ma è largo più di quattro lunghezze d'onda. È questo secondo
+rapporto a determinare quanto il fascio sia ben definito, come si vede dalla stima~\eqref{eq:diffrazione_specchio}.
+
+Per la riflessione, Hertz affiancò i due specchi con gli assi convergenti verso un punto distante circa 3~m e vi pose
+una parete piana di zinco, di $2 \times 2$~m, ugualmente inclinata rispetto ai due assi. Ottenne così un vivace flusso
+di scintille, che cessava ruotando la parete di circa $15^\circ$ da una parte o dall'altra: la riflessione è dunque
+regolare e non diffusa \cite[p.~179]{hertz1893electric}. In una seconda disposizione il fascio veniva riflesso a
+$45^\circ$ verso una stanza attigua, attraverso una porta; bastava ruotare la superficie riflettente di circa $10^\circ$
+per far sparire le scintille, da cui Hertz concluse che gli angoli di incidenza e di riflessione sono
+uguali \cite[pp.~179--180]{hertz1893electric}. Infine, usando come superficie riflettente uno schermo di fili di rame
+paralleli, osservò che esso riflette l'oscillazione parallela ai fili e lascia passare quella
+perpendicolare \cite[pp.~180--181]{hertz1893electric}.
+
+Il rimando «V. \S~11» resta in parte ambiguo. Nel trattato di Righi il \S~11, dedicato alla sensibilità degli
+apparecchi, descrive infatti a sua volta una riflessione: una lastra metallica, posta presso la porta tra due camere,
+permette di piegare il cammino delle radiazioni, e basta variarne poco l'orientazione per far sparire le scintille
+\cite[p.~37]{righi1897ottica}. Il contenuto della citazione, però, corrisponde alle esperienze di Hertz sopra descritte.
+
+% ---------------------------------------------------------------------
+\paragraph{Gli strumenti}
+% ---------------------------------------------------------------------
+
+Righi descrive la sua esperienza come «\textit{analoga a quelle, che si sogliono ripetere nei corsi per mostrare la
+riflessione del suono e del calor raggiante}» \cite[p.~131]{righi1897ottica}, e per realizzarla usa proprio gli
+strumenti di quelle lezioni: due specchi sferici concavi di metallo, con 44~cm di diametro e 18,6~cm di distanza
+focale ($f$).
+
+Gli specchi non sono semisfere, ma calotte sferiche. Ragionando in due dimensioni (Fig.~\ref{fig:specchio_concavo}),
+dalla relazione tra distanza focale e raggio di curvatura e dalla trigonometria si ottiene che:
 \begin{itemize}
-    \item il raggio di curvatura ($R$) dello specchio è $R = 2f = 37.2$ cm, 
-    \item il semiangolo di apertura dello specchio è $\alpha = \arcsin{\frac{D/2}{R}} \approx 36^\circ$.
+    \item il raggio di curvatura dello specchio è $R = 2f = 37{,}2$~cm;
+    \item il semiangolo di apertura della calotta è $\alpha = \arcsin\left(\dfrac{D/2}{R}\right) \approx 36^\circ$.
 \end{itemize}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width = 0.8\textwidth]{immagini/schema_specchio_concavo.png}
-    \caption{Schema dello specchio concavo}
+    \caption{Schema dello specchio concavo.}
     \label{fig:specchio_concavo}
 \end{figure}
 
-Tornando all'esperienza di Righi, l'apparato sperimentale da lui impiegato per la verifica della legge di riflessione è il seguente:
-
+Nel fuoco di uno specchio Righi colloca l'oscillatore~II, nel fuoco dell'altro un risonatore~II
+\cite[p.~131]{righi1897ottica}:
 \begin{itemize}
-    \item \textbf{Emettitore/Oscillatore ($O$)}: un oscillatore a quattro sfere con le due centrali immerse in olio di vaselina (ideato dal fisico bolognese stesso), posizionato lungo la linea focale di uno specchio cilindrico parabolico di rame ($M_1$). Tale riflettore concentra l'energia emessa proiettando uno stretto fascio di radiazioni parallele e linearmente polarizzate.
-    \item \textbf{Superficie riflettente ($S$)}: un'ampia lastra piana (metallica o di materiale dielettrico come vetro o paraffina) disposta verticalmente al centro di una piattaforma goniometrica graduata ($P$). La lastra può essere ruotata per impostare con precisione l'angolo di incidenza $\theta_i$ rispetto alla normale $N$ alla superficie.
-    \item \textbf{Rilevatore/Risonatore ($R$)}: un risonatore a striscia d'argento interrotta, posto nel fuoco di un secondo specchio cilindrico parabolico ($M_2$). Questo secondo specchio è montato su un braccio metallico orientabile che ruota attorno all'asse centrale del goniometro $P$, consentendo di misurare l'intensità del segnale riflesso a qualsiasi angolo $\theta_r$.
+    \item \textbf{Oscillatore II}: oscillatore a quattro sfere, con le due sfere centrali, del diametro di 3,75~cm,
+    immerse nell'olio di vaselina \cite[pp.~4, 28]{righi1897ottica};
+    \item \textbf{Risonatore II}: striscia d'argento depositata su vetro, lunga 3,6~cm e larga 0,2~cm, interrotta da
+    un sottile taglio in cui scoccano le scintille; la lunghezza d'onda corrispondente è $\lambda = 10{,}6$~cm
+    \cite[p.~28]{righi1897ottica}.
 \end{itemize}
+
+Il confronto con lo specchio di Hertz (Tabella~\ref{tab:specchi_hertz_righi}) mostra perché Righi insistesse sulla
+riduzione della lunghezza d'onda: l'apertura degli specchi sferici vale circa quattro lunghezze d'onda, contro meno di
+due per lo specchio di Hertz. Poiché l'apertura angolare di un fascio limitato per
+diffrazione è dell'ordine di
+\begin{equation}
+    \theta \approx 1{,}22\,\frac{\lambda}{D} \approx 1{,}22 \cdot \frac{10{,}6~\text{cm}}{44~\text{cm}}
+    \approx 0{,}29~\text{rad} \approx 17^\circ ,
+    \label{eq:diffrazione_specchio}
+\end{equation}
+con onde di 10~cm specchi di dimensioni ordinarie da laboratorio producono già fasci abbastanza ben definiti, mentre
+Hertz, con onde di 66~cm, aveva dovuto costruire specchi alti 2~m.
+
+% ---------------------------------------------------------------------
+\paragraph{Set up sperimentale 1: specchi affacciati}
+% ---------------------------------------------------------------------
+
+Nella prima disposizione i due specchi sono collocati l'uno di fronte all'altro, a cinque o sei metri di distanza. Il
+risonatore mostra «\textit{delle scintille assai vivaci, che spariscono interponendo fra gli specchi una lastra di metallo
+o il corpo dello sperimentatore}» \cite[p.~131]{righi1897ottica}. Questa prima prova non riguarda ancora la riflessione
+su una lastra piana: mostra che gli specchi concentrano le onde in un fascio e che un ostacolo conduttore ne proietta
+l'ombra, come Hertz aveva già osservato con i suoi specchi cilindrici \cite[p.~176]{hertz1893electric}.
+
+% ---------------------------------------------------------------------
+\paragraph{Set up sperimentale 2: riflessione su una lastra piana}
+% ---------------------------------------------------------------------
+
+Nella seconda disposizione gli assi dei due specchi formano un angolo; al vertice di questo Righi colloca una lastra
+piana normale alla bisettrice (Fig.~\ref{fig:setup_38_riflessione}). In questa posizione il fascio emesso dallo specchio
+dell'oscillatore incide sulla lastra con un angolo $\theta_i$ pari a metà dell'angolo tra gli assi, e la direzione che
+soddisfa la~\eqref{eq:legge-riflessione} è proprio l'asse dello specchio del risonatore.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width = 0.8\textwidth]{immagini/schema_esp_base.png}
-    \caption{Schema dell'apparato sperimentale: O è l'oscillatore, R è il risonatore.}
-    \label{fig:setup-base}
+    \begin{tikzpicture}[scale=1.1, >={Stealth[length=2.5mm]}]
+        % vertice dell'angolo tra gli assi e lastra riflettente
+        \coordinate (V) at (0,3);
+        \coordinate (A) at (-3,0);
+        \coordinate (B) at (3,0);
+        \draw[line width=2pt] (-1.4,3) -- (1.4,3);
+        \foreach \x in {-1.35,-1.05,...,1.2} \draw (\x,3.04) -- (\x+0.2,3.28);
+        \node[above right] at (1.4,3) {lastra $S$};
+        % normale (bisettrice)
+        \draw[dashed] (V) -- (0,0.3) node[below] {normale $N$};
+        % raggi incidente e riflesso
+        \draw[->, thick] ($(A)!0.18!(V)$) -- ($(A)!0.93!(V)$);
+        \draw[->, thick] (V) -- ($(V)!0.82!(B)$);
+        % angoli
+        \draw ($(V)+(225:0.8)$) arc (225:270:0.8);
+        \node at ($(V)+(247.5:1.15)$) {$\theta_i$};
+        \draw ($(V)+(270:0.8)$) arc (270:315:0.8);
+        \node at ($(V)+(292.5:1.15)$) {$\theta_r$};
+        % specchi sferici (calotte) con concavita' rivolta verso V
+        \coordinate (C1) at ($(A)+(45:1.2)$);
+        \draw[very thick] ($(C1)+(190:1.2)$) arc (190:260:1.2);
+        \coordinate (C2) at ($(B)+(135:1.2)$);
+        \draw[very thick] ($(C2)+(280:1.2)$) arc (280:350:1.2);
+        % oscillatore e risonatore nei fuochi
+        \fill ($(A)+(45:0.6)$) circle (2.5pt);
+        \node[above left] at ($(A)+(45:0.6)+(-0.05,0.05)$) {oscillatore II};
+        \fill ($(B)+(135:0.6)$) circle (2.5pt);
+        \node[above right] at ($(B)+(135:0.6)+(0.05,0.05)$) {risonatore II};
+        \node[below left] at ($(A)+(225:0.1)$) {specchio $1$};
+        \node[below right] at ($(B)+(315:0.1)$) {specchio $2$};
+    \end{tikzpicture}
+    \caption{Seconda disposizione del \S~38 (vista dall'alto): gli assi dei due specchi sferici formano un angolo e la
+    lastra $S$ è posta al vertice, normale alla bisettrice. Schema ricostruito dalla descrizione di
+    Righi \cite[pp.~131--132]{righi1897ottica}; le proporzioni non sono in scala.}
+    \label{fig:setup_38_riflessione}
 \end{figure}
 
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width = 0.85\textwidth]{immagini/setup_esperimento_38.png}
-%     \caption{Schema dell'apparato sperimentale adoperato da Righi per la verifica delle leggi della riflessione ($\theta_i = \theta_r$).}
-%     \label{fig:setup-riflessione}
-% \end{figure}
+Il risultato è descritto così:
 
-Durante l'esecuzione dell'esperienza, inviando il fascio incidente con un angolo $\theta_i$ prefissato e facendolo incidere sulla lastra $S$, Righi ruota il braccio del risonatore $R$ registrando la brillantezza delle scintille. La massima luminosità della scarica si osserva con rigorosa precisione \textbf{esclusivamente quando l'angolo di riflessione coincide con l'angolo di incidenza} ($\theta_r = \theta_i$). Inoltre, spostando il risonatore al di sopra o al di sotto del piano d'incidenza orizzontale, le scintille cessano immediatamente, confermando sperimentalmente che il raggio riflesso giace nello stesso piano individuato dal raggio incidente e dalla normale alla superficie \cite{righi1897ottica}.
+\begin{quote}
+    «\textit{Non appena si allontana la lastra dalla sua giusta orientazione, spariscono le scintille nel risonatore.}»
+    \cite[p.~132]{righi1897ottica}
+\end{quote}
 
-\paragraph{Analogia con la conduzione in tubo metallico.}
-A completamento del \S~38, Righi descrive un'ulteriore ed elegante esperienza in cui colloca l'oscillatore all'estremità di un lungo tubo metallico cavo (simile a un comune tubo da stufa) e il risonatore all'estremità opposta. Le pareti metalliche interne fungono da specchio continuo, guidando l'onda elettromagnetica per successive riflessioni speculari interne senza dispersione spaziale (primo esempio di \emph{guida d'onda}). L'interruzione della radiazione mediante un disco conduttore interno ne conferma la natura di riflessione confinata, in perfetta analogia con la propagazione del suono nei tubi acustici o della luce in condotti a specchio \cite{righi1897ottica}.
+Va notato che nel \S~38 Righi non misura alcun angolo. La verifica consiste nel riconoscere che le scintille compaiono
+soltanto per l'orientazione della lastra prevista dalla legge di riflessione, e spariscono per qualunque altra. È lo
+stesso criterio usato da Hertz con la parete di zinco: lì l'ampiezza della rotazione che spegne le scintille, circa
+$15^\circ$, dà un'idea di quanto il fascio sia ben definito \cite[p.~179]{hertz1893electric}.
 
-\paragraph{Considerazioni fisiche e implicazioni teoriche}
+Righi non dice su quale supporto fosse posta la lastra. Nel \S~29 egli descrive il sostegno visibile nella fig.~3 del
+trattato: una tavoletta su cui un disco graduato girevole regge il corpo in esame, mentre un braccio mobile porta il
+risonatore. Precisa inoltre che tale sostegno «\textit{torna comodo}» anche per le esperienze sulla riflessione e
+sulla rifrazione descritte più avanti \cite[pp.~99--100]{righi1897ottica}. È quindi possibile che anche in questa
+disposizione la lastra fosse orientata su quel disco graduato; si tratta però di un'ipotesi, perché il testo
+del~\S~38 non lo afferma. Inoltre, con gli specchi sferici distanti cinque o sei metri, è difficile che oscillatore e
+risonatore stessero sul banco della fig.~3. Il disco graduato e il braccio mobile compaiono esplicitamente solo nel
+\S~39, dove Righi colloca il risonatore sul braccio mobile in modo che formi con la direzione delle radiazioni incidenti
+un angolo pari a $180^\circ - 2i$ \cite[p.~135]{righi1897ottica}.
 
-Dopo aver verificato le leggi puramente geometriche dell'ottica, Righi compie un fondamentale passaggio concettuale: dallo studio \emph{geometrico} della traiettoria dei raggi passa allo studio \emph{fisico} della natura vettoriale delle oscillazioni riflesse, analizzandone l'intensità, lo stato di fase e l'orientazione nello spazio \cite{righi1897ottica}.
+Quanto al materiale, la lastra può essere metallica o dielettrica, purché in quest'ultimo caso sia abbastanza grossa;
+una lastra di vetro, invece, dà un effetto notevole anche se sottile \cite[p.~132]{righi1897ottica}. Il rimando al
+\S~29 indica la ragione: in una lamina sottile le onde riflesse dalle due facce interferiscono, e l'intensità riflessa
+dipende dallo spessore della lamina e dal suo indice di rifrazione.
 
-\paragraph{Naturale polarizzazione e prova della teoria di Maxwell}
-Mentre la luce naturale visibile è emessa con piani di vibrazione casuali e disordinati, le onde elettromagnetiche generate dagli oscillatori a scarica nascono \textbf{intrinsecamente e totalmente polarizzate} rettilinealmente, con la direzione del campo elettrico definita dall'asse dell'oscillatore \cite{righi1897ottica}.
+Da queste prove Righi trae una conclusione di carattere tecnico: gli specchi sferici potrebbero sostituire quelli
+cilindrici che di solito accompagnano oscillatori e risonatori, e se si continua a preferire questi ultimi «\textit{sará
+dunque solo per la facilitá della loro costruzione}» \cite[p.~132]{righi1897ottica}.
 
-Questa proprietà permette a Righi di impostare un test cruciale per confrontare la teoria ottica ondulatoria classica di Fresnel con la teoria elettromagnetica di Maxwell \cite{righi1897ottica}:
-\begin{itemize}
-    \item Nella teoria elastica di Fresnel, la vibrazione dell'etere avvenga in direzione \emph{perpendicolare} al piano di polarizzazione.
-    \item Nella teoria di Maxwell, il campo elettromagnetico è costituito da due vettori ortogonali: la forza elettrica ($\mathbf{E}$) e la forza magnetica ($\mathbf{H}$).
-\end{itemize}
-Righi dimostra sperimentalmente che la \textbf{forza elettrica corrisponde esattamente alla vibrazione dell'etere della teoria di Fresnel} (risultando perpendicolare al piano di polarizzazione), mentre la \textbf{forza magnetica giace nel piano di polarizzazione} \cite{righi1897ottica}. Questo risultato fornisce una conferma sperimentale diretta dell'identità tra vibrazioni luminose e oscillazioni elettromagnetiche \cite{righi1897ottica, righi1897ottica}.
+% ---------------------------------------------------------------------
+\paragraph{Set up sperimentale 3: il tubo metallico}
+% ---------------------------------------------------------------------
 
-\paragraph{Fondamento per i fenomeni complessi della riflessione}
-La verifica condotta nel \S~38 costituisce il presupposto metodologico per le indagini svolte nei paragrafi successivi del Capitolo V \cite{righi1897ottica}:
-\begin{enumerate}
-    \item \textbf{Riflessione sui dielettrici (\S~39--40)}: studio della variazione d'intensità dell'onda riflessa al variare dell'angolo d'incidenza su isolanti (vetro, paraffina, zolfo) e verifica dell'estinzione dell'onda all'\emph{angolo di Brewster}, confermando le formule di Fresnel.
-    \item \textbf{Riflessione metallica ed ellittica (\S~41--43)}: analisi dello sfasamento introdotto dalla riflessione sui conduttori metallici (rame), che trasforma un'onda a polarizzazione rettilinea in un'onda a \emph{polarizzazione ellittica o circolare}.
-\end{enumerate}
+L'ultima esperienza del paragrafo è una in cui, scrive Righi, «\textit{interviene certamente la riflessione}»
+\cite[p.~132]{righi1897ottica}. Presso l'oscillatore si colloca un'estremità di un lungo tubo metallico orizzontale,
+per esempio un tubo di ferro da stufa, e il risonatore si avvicina all'altra estremità. Nel risonatore si osservano
+vive scintille anche se il tubo è molto lungo. Le scintille spariscono se nel tubo si pone un disco metallico che lo
+chiude quasi interamente, ma restano sensibilmente invariate se il tubo viene diviso in più pezzi, allineati e senza
+contatto reciproco. Righi conclude:
 
-Attraverso queste esperienze, Righi dimostra che la riflessione delle onde radio segue in tutto e per tutto le medesime leggi e relazioni quantitative stabilite da Fresnel e Malus per la luce visibile, consolidando la sintesi elettromagnetica di Maxwell \cite{righi1897ottica}.
+\begin{quote}
+    «\textit{Le onde elettromagnetiche si propagano dunque entro il tubo, come farebbero le onde sonore, o come le onde
+    luminose entro un tubo a superficie interna speculare.}»
+    \cite[p.~132]{righi1897ottica}
+\end{quote}
 
+Con gli apparecchi~I le scintille si vedono con un tubo lungo tre o quattro volte la distanza massima alla quale
+cessano senza il tubo; Righi ne deduce che, con apparecchi più grandi, le radiazioni potrebbero essere guidate a
+distanze molto superiori a quelle raggiungibili in aria libera \cite[pp.~132--133]{righi1897ottica}. Il tubo può
+anche essere curvo o formato da tratti rettilinei uniti ad angoli ottusi, e in tal caso l'esperienza somiglia a quella
+del \S~47, in cui le onde si propagano entro un dielettrico subendo la riflessione totale \cite[p.~133]{righi1897ottica}.
+
+In termini moderni il tubo metallico è una \textbf{guida d'onda}. Un tubo conduttore a sezione circolare di diametro
+$D$ trasmette un'onda soltanto se la sua lunghezza d'onda è inferiore a una lunghezza d'onda di taglio $\lambda_c$;
+per il modo fondamentale ($\mathrm{TE}_{11}$) vale
+\begin{equation}
+    \lambda_c = \frac{\pi D}{p'_{11}} \approx 1{,}71\,D ,
+    \qquad p'_{11} \approx 1{,}841 ,
+    \label{eq:taglio_guida}
+\end{equation}
+dove $p'_{11}$ è il primo zero della derivata della funzione di Bessel $J_1$.
+% TODO: aggiungere la citazione di un manuale per la formula della guida d'onda circolare.
+Per le onde dell'oscillatore~II ($\lambda = 10{,}6$~cm) il tubo doveva dunque avere un diametro di almeno
+$10{,}6/1{,}71 \approx 6{,}2$~cm.
+
+Righi ricorda infine che il fisico austriaco Viktor von Lang ha sfruttato questa esperienza per misurare la lunghezza
+d'onda dei suoi oscillatori \cite{vonlang1896interferenz}. Nell'apparato di von Lang un tubo a pareti conduttrici si
+biforca in due rami piegati a U, di lunghezza variabile come i tubi di un cannocchiale, che poi si ricongiungono in un
+unico tubo contenente un rivelatore del tipo usato da Lodge: l'apparecchio «\textit{imita fedelmente quello ben noto di
+Quincke, che serve per l'interferenza delle onde sonore}» \cite[p.~133]{righi1897ottica}. Righi ne critica però
+l'interpretazione. Von Lang assume che il rivelatore non abbia un periodo proprio, e ritiene quindi di aver misurato la
+lunghezza d'onda dell'oscillatore; se al suo posto si usasse un risonatore, invece, la lunghezza d'onda misurata sarebbe
+quella del risonatore (\S~21). E se davvero il rivelatore a polvere metallica si comporta come von Lang suppone,
+qualunque esperienza d'interferenza dei \S\S~21--26 può servire a misurare la lunghezza d'onda
+dell'oscillatore \cite[p.~133]{righi1897ottica}.
+
+% ---------------------------------------------------------------------
+% NOTA PER LA DISCUSSIONE CON IL RELATORE (non compilata)
+% Ipotesi interpretativa sull'esperienza di von Lang, da valutare prima di
+% inserirla nel testo. Con la formula del taglio (modo TE11, tubo circolare
+% ideale):
+%  - i tubi di ottone da 30 mm, con cui von Lang non vide interferenza, hanno
+%    lambda_c ~ 51 mm, minore delle sue onde (80-88 mm): le onde non potevano
+%    propagarsi;
+%  - i tubi da 59 mm hanno lambda_c ~ 101 mm: le onde passano;
+%  - in guida un cilindro dielettrico altera la costante di propagazione piu'
+%    che in aria libera. Con gli indici di Righi (paraffina 1,48; zolfo 1,87)
+%    il modello prevede indici "apparenti" di circa 1,72-1,76 (paraffina) e
+%    2,25-2,33 (zolfo), vicini a quelli misurati da von Lang (1,65-1,73 e
+%    2,33-2,37). Per lo stesso motivo la lunghezza d'onda di von Lang sarebbe
+%    una lunghezza d'onda in guida (lambda libera ~ 63-66 mm).
+% ---------------------------------------------------------------------
+
+% ---------------------------------------------------------------------
+\paragraph{Dalla geometria alla fisica della riflessione}
+% ---------------------------------------------------------------------
+
+Il paragrafo si chiude con un passaggio che prepara il resto del capitolo. Finché ci si occupa soltanto della
+direzione in cui le onde riflesse si propagano, la riflessione è un fatto geometrico; se invece se ne studiano
+l'intensità e l'orientazione, scrive Righi, «\textit{é a prevedersi che si avranno, per mezzo delle onde elettriche,
+fenomeni analoghi a quelli prodotti dalla luce polarizzata, giacché le radiazioni elettriche generate dagli oscillatori
+sono polarizzate per loro natura}» \cite[p.~134]{righi1897ottica}.
+
+Le esperienze successive devono quindi poter confermare, o smentire, la teoria elettromagnetica della luce, secondo la
+quale il piano di polarizzazione è parallelo alla forza magnetica e perpendicolare alla forza elettrica. Assumendo con
+Fresnel che le vibrazioni di un raggio polarizzato siano perpendicolari al piano di polarizzazione, la forza elettrica
+deve corrispondere alla vibrazione dell'etere della teoria di Fresnel \cite[p.~134]{righi1897ottica}. Era la questione
+che Hertz aveva lasciato aperta: secondo lui, chiedersi in quale dei due piani avvenga l'oscillazione non ha risposta
+finché non si specifica se si parla dell'oscillazione elettrica o di quella magnetica, ed è per questo che un'antica
+disputa dell'ottica non era mai stata risolta \cite[pp.~178--179]{hertz1893electric}. Righi affronta il problema nei
+paragrafi seguenti, studiando la riflessione sui dielettrici: con la vibrazione elettrica nel piano di incidenza,
+l'intensità riflessa si annulla per un certo angolo (per lo zolfo tra $60^\circ$ e $64^\circ$), come per la luce
+all'angolo di polarizzazione, da cui conclude che la forza elettrica è perpendicolare al piano di
+polarizzazione \cite[p.~139]{righi1897ottica}.
+
+% ---------------------------------------------------------------------
+\paragraph{Il ruolo dell'analogia}
+% ---------------------------------------------------------------------
+
+Nel \S~38 l'analogia con l'ottica, e più in generale con la fisica delle onde, opera su tre livelli.
+
+Il primo è quello degli \textbf{strumenti}: Righi non costruisce un apparato nuovo, ma prende gli specchi usati a
+lezione per la riflessione del suono e del calore e vi sostituisce sorgente e rivelatore. Se le onde elettriche
+obbediscono alle stesse leggi, lo stesso strumento deve funzionare, ed è proprio il fatto che funzioni a costituire la
+prova.
+
+Il secondo è quello dei \textbf{fenomeni}: il comportamento delle onde nel tubo metallico viene descritto e compreso
+attraverso il confronto con le onde sonore nei tubi e con la luce in un tubo a superficie speculare.
+
+Il terzo è quello della \textbf{previsione}: nel passaggio finale l'analogia con la luce polarizzata indica quali
+fenomeni ci si deve aspettare e quali esperienze conviene eseguire. È il ruolo euristico dell'analogia discusso nella
+Sezione~\ref{sec:analogia_scienza} \cite{Shelley2019, melandri2023analogia}.
+
+Le esperienze di Hertz richiamate da Righi mostrano anche un limite di questa analogia. Lo schermo di fili paralleli
+si comporta come una lamina di tormalina per la parte di radiazione che trasmette; ma mentre la tormalina assorbe la
+parte che non trasmette, lo schermo di fili la riflette. L'analogia, osserva Hertz, è quindi limitata alla parte
+trasmessa del raggio \cite[p.~181]{hertz1893electric}. È un esempio concreto di quella «parziale somiglianza» tra le
+leggi di due campi con cui Maxwell definiva l'analogia fisica \cite{maxwell1855faraday}.
