@@ -1,24 +1,854 @@
+% =====================================================================
+% APPENDICE C - OTTICA
+% Leggi e relazioni dell'ottica usate per descrivere le esperienze del
+% Capitolo 3. Da includere con \input dopo \chapter{Ottica}.
+% =====================================================================
 
 
-\paragraph{Legge della riflessione}
 
-Prima di descriverla è però opportuno richiamare la legge di riflessione (fig \ref{fig:riflessione_theta}).
+In questa appendice sono raccolte le leggi dell'ottica che servono a descrivere e interpretare le esperienze presentate
+nel Capitolo~\ref{chap:ottica_oscillazioni_elettriche}. Per una trattazione completa si rimanda a un manuale di
+elettromagnetismo e ottica, per esempio \cite{mencuccini2017fisII}.
 
-Tale legge afferma che l'angolo di incidenza di un raggio luminoso è uguale all'angolo di riflessione:
-\begin{equation}
-    \theta_i = \theta_r .
-    \label{eq:legge-riflessione_app}
-\end{equation}
+L'appendice è divisa in due parti.
+\begin{itemize}
+    \item \textbf{Ottica geometrica} (Sezioni~\ref{app:riflessione} e~\ref{app:rifrazione}). La propagazione
+    dell'onda è descritta mediante \textbf{raggi}, cioè linee che indicano la direzione in cui l'onda si propaga. In
+    un mezzo omogeneo i raggi sono rettilinei; quando incontrano la superficie di separazione tra due mezzi vengono
+    riflessi o rifratti. Questa descrizione basta per la riflessione, la rifrazione, il prisma, la lastra a facce
+    parallele e le lenti, purché le dimensioni degli specchi, delle lenti e delle aperture siano grandi rispetto alla
+    lunghezza d'onda.
+    \item \textbf{Ottica ondulatoria} (Sezioni~\ref{app:polarizzazione}--\ref{app:birifrangenza}). Quando contano la
+    direzione del campo elettrico, la fase dell'onda o dimensioni paragonabili alla lunghezza d'onda, la descrizione
+    con i raggi non basta più e occorre trattare la luce come un'onda. Rientrano in questa parte la polarizzazione,
+    l'intensità e la fase dell'onda riflessa, l'interferenza, la diffrazione e la birifrangenza.
+\end{itemize}
 
-La sua formulazione più antica è tradizionalmente attribuita a Euclide (circa 300~a.C.), nel trattato di Ottica.\\ 
-La legge di riflessione come la conosciamo oggi è la seguente:
+Al termine di alcune sezioni, sarà presente il paragrafo \emph{Terminologia utilizzata da Augusto Righi}. 
+
+L'idea è quella di mettere in luce la differenza tra i termini utilizzati dall'illustre fisico italiano e quelli attuali.
+\clearpage
+
+% =====================================================================
+\section{Leggi della riflessione}
+\label{app:riflessione}
+
+Quando un raggio che si propaga in un mezzo incontra la superficie di separazione con un secondo mezzo, una parte
+dell'onda torna indietro nel primo mezzo: è il fenomeno della \textbf{riflessione}. La direzione del raggio riflesso
+è descritta da due leggi.
+
+\paragraph{Definizioni}
+Si considera un raggio che incide su una superficie piana nel punto $P$ (Fig.~\ref{fig:riflessione_theta_app}). Si
+chiamano:
+\begin{itemize}
+    \item \textbf{normale} $\hat{n}$ la retta perpendicolare alla superficie nel punto $P$;
+    \item \textbf{piano di incidenza} il piano che contiene il raggio incidente e la normale;
+    \item \textbf{angolo di incidenza} $\theta_i$ l'angolo tra il raggio incidente e la normale;
+    \item \textbf{angolo di riflessione} $\theta_r$ l'angolo tra il raggio riflesso e la normale.
+\end{itemize}
+Entrambi gli angoli si misurano dunque rispetto alla normale, e non rispetto alla superficie.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width = 0.8\textwidth]{immagini/riflessione_theta.jpg}
-    \caption{Schema della legge di riflessione}
+    \includegraphics[width = 0.8\textwidth]{immagini/riflessione_theta.png}
+    \caption{Schema della legge di riflessione: raggio incidente, raggio riflesso e normale $\hat{n}$ giacciono nel
+    piano di incidenza, e gli angoli $\theta_i$ e $\theta_r$ sono misurati rispetto alla normale.}
     \label{fig:riflessione_theta_app}
 \end{figure}
 
+\paragraph{Le due leggi}
+\begin{enumerate}
+    \item \textbf{Prima legge (complanarità).} Il raggio riflesso giace nel piano di incidenza, cioè nel piano
+    individuato dal raggio incidente e dalla normale alla superficie nel punto di incidenza.
+    \item \textbf{Seconda legge (uguaglianza degli angoli).} L'angolo di riflessione è uguale all'angolo di incidenza:
+    \begin{equation}
+        \theta_r = \theta_i .
+        \label{eq:legge-riflessione_app}
+    \end{equation}
+\end{enumerate}
 
+Le due leggi si possono riassumere in un'unica relazione vettoriale. Detti $\hat{u}_i$ e $\hat{u}_r$ i versori delle
+direzioni di propagazione dell'onda incidente e dell'onda riflessa, si ha
+\begin{equation}
+    \hat{u}_r = \hat{u}_i - 2\,(\hat{u}_i \cdot \hat{n})\,\hat{n} .
+    \label{eq:riflessione_vettoriale}
+\end{equation}
+La componente di $\hat{u}_i$ parallela alla superficie resta invariata, mentre quella lungo la normale cambia segno.
+Poiché $\hat{u}_r$ è una combinazione di $\hat{u}_i$ e di $\hat{n}$, esso giace nel piano di incidenza (prima legge);
+poiché la componente normale cambia soltanto segno, il raggio riflesso forma con la normale lo stesso angolo del raggio
+incidente (seconda legge).
 
+\paragraph{Osservazione}
+Le due leggi stabiliscono soltanto la \emph{direzione} del raggio riflesso, e valgono per qualunque tipo di onda.
+Quanta parte dell'onda viene riflessa, e con quale fase, dipende invece dalla natura dell'onda e dei due mezzi
+(Sezione~\ref{app:fresnel}).
+
+\paragraph{Terminologia utilizzata da Augusto Righi}
+\begin{itemize}
+    \item \textbf{Raggi.} Righi chiama i raggi anche «radiazioni» e, riprendendo Hertz, «raggi di forza elettrica»
+    \cite[p.~33]{righi1897ottica}.
+    \item \textbf{Ottica geometrica.} Righi non usa questa espressione: parla di «studio geometrico della riflessione»,
+    che riguarda soltanto la direzione delle onde riflesse, e lo distingue dallo «studio fisico delle vibrazioni
+    riflesse», che ne riguarda intensità e orientazione \cite[p.~134]{righi1897ottica}.
+\end{itemize}
+
+% =====================================================================
+\section{Leggi della rifrazione}
+\label{app:rifrazione}
+
+Quando un raggio passa da un mezzo a un altro in cui l'onda si propaga con velocità diversa, la sua direzione cambia:
+è il fenomeno della \textbf{rifrazione}.
+
+\paragraph{Indice di rifrazione}
+L'indice di rifrazione assoluto di un mezzo è il rapporto tra la velocità $c$ dell'onda nel vuoto e la sua velocità
+$v$ nel mezzo:
+\begin{equation}
+    n = \frac{c}{v} .
+    \label{eq:indice_rifrazione}
+\end{equation}
+Per un'onda elettromagnetica in un mezzo isolante non magnetico ($\mu_r \simeq 1$) la teoria di Maxwell dà
+\begin{equation}
+    n = \sqrt{\varepsilon_r} ,
+    \label{eq:relazione_maxwell}
+\end{equation}
+dove $\varepsilon_r$ è la costante dielettrica relativa del mezzo. 
+
+\paragraph{Le due leggi}
+Con le stesse definizioni usate per la riflessione (normale, piano di incidenza, angoli misurati dalla normale), detti
+$\theta_1$ l'angolo di incidenza nel primo mezzo e $\theta_2$ l'angolo di rifrazione nel secondo
+(Fig.~\ref{fig:snell_app}):
+\begin{enumerate}
+    \item \textbf{Prima legge (complanarità).} Il raggio rifratto giace nel piano di incidenza.
+    \item \textbf{Seconda legge (legge di Snell).} Gli angoli di incidenza e di rifrazione soddisfano la relazione
+    \begin{equation}
+        n_1 \sin\theta_1 = n_2 \sin\theta_2 .
+        \label{eq:snell}
+    \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+        \fill[gray!12] (-3,-2.4) rectangle (3,0);
+        \draw[thick] (-3,0) -- (3,0);
+        \node at (2.4,0.4) {$n_1$};
+        \node at (2.4,-0.4) {$n_2 > n_1$};
+        \draw[dashed] (0,2.3) -- (0,-2.3);
+        % incidente a 50 gradi, rifratto a 30,7 gradi (n2/n1 = 1,5)
+        \draw[->, thick] (130:2.6) -- (0,0);
+        \draw[->, thick] (0,0) -- (-59.3:2.6);
+        \draw[->, gray] (0,0) -- (50:2.2);
+        \draw (90:1.0) arc (90:130:1.0);
+        \node at (110:1.35) {$\theta_1$};
+        \draw (270:1.0) arc (270:300.7:1.0);
+        \node at (285:1.35) {$\theta_2$};
+    \end{tikzpicture}
+    \caption{Rifrazione al passaggio in un mezzo più rifrangente: il raggio rifratto si avvicina alla normale. In
+    grigio il raggio riflesso.}
+    \label{fig:snell_app}
+\end{figure}
+
+\paragraph{Riflessione totale}
+Se l'onda passa da un mezzo più rifrangente a uno meno rifrangente ($n_1 > n_2$), il raggio rifratto si allontana
+dalla normale. Per un angolo di incidenza pari all'\textbf{angolo limite} $\theta_c$, definito da
+\begin{equation}
+    \sin\theta_c = \frac{n_2}{n_1} ,
+    \label{eq:angolo_limite}
+\end{equation}
+il raggio rifratto diventa radente alla superficie; per angoli di incidenza maggiori la legge di Snell non ammette
+soluzione e l'onda viene riflessa interamente nel primo mezzo: è la \textbf{riflessione totale}. Un cilindro o una
+lastra di materiale rifrangente può così guidare un'onda per successive riflessioni totali.
+
+\paragraph{Lastra a facce parallele}
+Un raggio che attraversa una lastra a facce parallele di spessore $t$ e indice $n$, immersa in aria ($n_1 = 1$), esce
+parallelo alla direzione di incidenza, ma spostato lateralmente. Detti $i$ l'angolo di incidenza e $r$ quello di
+rifrazione all'interno ($\sin i = n \sin r$), lo spostamento laterale vale
+\begin{equation}
+    s = t \, \frac{\sin(i - r)}{\cos r} .
+    \label{eq:spostamento_lastra}
+\end{equation}
+
+\paragraph{Prisma}
+Un prisma di angolo rifrangente $A$ e indice $n$ devia il raggio due volte, all'ingresso e all'uscita
+(Fig.~\ref{fig:prisma_app}). Detti $i$ l'angolo di incidenza sulla prima faccia, $r_1$ e $r_2$ gli angoli interni
+rispetto alle normali alle due facce, $e$ l'angolo di emergenza dalla seconda faccia, valgono le relazioni
+\begin{equation}
+    \sin i = n \sin r_1, \qquad \sin e = n \sin r_2, \qquad r_1 + r_2 = A ,
+    \label{eq:prisma_relazioni}
+\end{equation}
+e l'angolo di deviazione, cioè l'angolo tra la direzione del raggio incidente e quella del raggio emergente, è
+\begin{equation}
+    d = i + e - A .
+    \label{eq:deviazione_prisma}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.35, >={Stealth[length=2.5mm]}]
+        % prisma con angolo rifrangente A = 30 gradi
+        \coordinate (L) at (-1.340,0);
+        \coordinate (T) at (0,5);
+        \coordinate (Rr) at (1.340,0);
+        \fill[gray!15] (L) -- (T) -- (Rr) -- cycle;
+        \draw[thick] (L) -- (T) -- (Rr) -- cycle;
+        \node[above] at (T) {$A$};
+        % punti di ingresso e di uscita
+        \coordinate (P) at (-0.670,2.500);
+        \coordinate (Q) at (0.667,2.512);
+        % normali alle due facce
+        \draw[dashed] ($(P)+(165:1.6)$) -- ($(P)+(-15:0.6)$);
+        \draw[dashed] ($(Q)+(15:1.6)$) -- ($(Q)+(195:0.6)$);
+        % raggio incidente, interno, emergente
+        \draw[->, thick] (-4.534,1.465) -- (P);
+        \draw[thick] (P) -- (Q);
+        \draw[->, thick] (Q) -- (4.566,1.619);
+        % prolungamento del raggio incidente
+        \draw[dotted] (P) -- ($(P)+(15:4.2)$);
+        % angoli
+        \draw ($(P)+(165:1.2)$) arc (165:195:1.2);
+        \node at ($(P)+(180:1.5)$) {$i$};
+        \draw ($(Q)+(15:1.2)$) arc (15:-12.9:1.2);
+        \node at ($(Q)+(1:1.5)$) {$e$};
+        \coordinate (X) at (-0.030,2.671);
+        \draw[<->] ($(X)+(-12.9:3.0)$) arc (-12.9:15:3.0);
+        \node[right] at ($(X)+(1:3.0)$) {$d$};
+    \end{tikzpicture}
+    \caption{Rifrazione attraverso un prisma di angolo rifrangente $A$: $i$ è l'angolo di incidenza, $e$ l'angolo di
+    emergenza e $d$ la deviazione. Il raggio è deviato verso la base del prisma.}
+    \label{fig:prisma_app}
+\end{figure}
+
+Eliminando $r_1$ e $r_2$ dalle~\eqref{eq:prisma_relazioni}, con qualche passaggio trigonometrico, si ottiene una
+relazione che permette di ricavare $n$ direttamente dagli angoli misurati:
+\begin{equation}
+    n^2 \sin^2 A = \sin^2 i + \sin^2 e + 2 \sin i \, \sin e \, \cos A ,
+    \qquad e = d + A - i ,
+    \label{eq:indice_prisma_generale}
+\end{equation}
+valida per qualunque angolo di incidenza.
+
+La deviazione è minima quando il raggio attraversa il prisma simmetricamente, cioè quando $i = e$ e
+$r_1 = r_2 = A/2$. Detta $\delta_m$ la deviazione minima, la~\eqref{eq:deviazione_prisma} dà
+$i = (A + \delta_m)/2$, e quindi
+\begin{equation}
+    n = \frac{\sin\left(\dfrac{A + \delta_m}{2}\right)}{\sin\left(\dfrac{A}{2}\right)} .
+    \label{eq:deviazione_minima}
+\end{equation}
+
+\paragraph{Lenti}
+Una lente piano-convessa con la faccia curva sferica di raggio $R$, di indice $n$ e immersa in aria, fa convergere
+in un fuoco i raggi paralleli all'asse; nell'approssimazione di lente sottile la distanza focale è
+\begin{equation}
+    \frac{1}{f} = \frac{n - 1}{R} .
+    \label{eq:lente_pianoconvessa}
+\end{equation}
+Se della lente si conoscono il diametro $D$ e lo spessore massimo $t$, la geometria della calotta dà
+\begin{equation}
+    R = \frac{(D/2)^2 + t^2}{2t} .
+    \label{eq:raggio_calotta}
+\end{equation}
+Una superficie sferica concentra i raggi in un fuoco solo approssimativamente. La convergenza è esatta, per raggi
+paralleli che incidono normalmente sulla faccia piana, se la sezione della faccia curva è un arco di iperbole con
+eccentricità uguale all'indice di rifrazione $n$ della lente; il fuoco è allora il fuoco dell'iperbole più lontano
+dalla faccia curva.
+
+\paragraph{Terminologia utilizzata da Augusto Righi}
+\begin{itemize}
+    \item \textbf{Legge di Snell.} Righi non dà un nome alla legge della rifrazione: nel trattato non compaiono né
+    Snell né Descartes.
+\end{itemize}
+
+% =====================================================================
+\section{Polarizzazione}
+\label{app:polarizzazione}
+% =====================================================================
+
+\paragraph{Onde trasversali}
+In un'onda elettromagnetica piana il campo elettrico $\vec{E}$ e il campo magnetico $\vec{B}$ sono perpendicolari
+tra loro e perpendicolari alla direzione di propagazione $\hat{k}$: l'onda è \textbf{trasversale}. Fissata la
+direzione di propagazione lungo l'asse $z$, il campo elettrico giace quindi nel piano $xy$ e si può scrivere come
+somma di due componenti:
+\begin{equation}
+    E_x = a \cos(\omega t - kz), \qquad E_y = b \cos(\omega t - kz - \delta) ,
+    \label{eq:componenti_polarizzazione}
+\end{equation}
+dove $a$ e $b$ sono le ampiezze delle due componenti e $\delta$ la loro differenza di fase. Lo \textbf{stato di
+polarizzazione} descrive la curva percorsa nel tempo dalla punta del vettore $\vec{E}$ in un piano perpendicolare
+alla propagazione (Fig.~\ref{fig:stati_polarizzazione}):
+\begin{itemize}
+    \item se $\delta = 0$ o $\delta = \pi$, la punta di $\vec{E}$ oscilla lungo un segmento: la polarizzazione è
+    \textbf{rettilinea};
+    \item in generale la punta di $\vec{E}$ descrive un'ellisse: la polarizzazione è \textbf{ellittica};
+    \item se $a = b$ e $\delta = \pm\pi/2$, l'ellisse diventa una circonferenza: la polarizzazione è
+    \textbf{circolare}.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>={Stealth[length=2mm]}]
+        \foreach \cx/\nome in {0/rettilinea, 4/ellittica, 8/circolare} {
+            \draw[->, gray] (\cx-1.4,0) -- (\cx+1.4,0) node[right] {$x$};
+            \draw[->, gray] (\cx,-1.4) -- (\cx,1.4) node[above] {$y$};
+            \node at (\cx,-1.9) {\nome};
+        }
+        % rettilinea
+        \draw[very thick, <->] (-0.87,-0.5) -- (0.87,0.5);
+        % ellittica
+        \draw[very thick, rotate around={30:(4,0)}] (4,0) ellipse (1.1 and 0.5);
+        \draw[->, thick, rotate around={30:(4,0)}] (5.1,0) -- (5.1,0.05);
+        % circolare
+        \draw[very thick] (8,0) circle (0.9);
+        \draw[->, thick] (8.9,-0.05) -- (8.9,0.05);
+    \end{tikzpicture}
+    \caption{Curva descritta nel tempo dalla punta del campo elettrico, in un piano perpendicolare alla direzione di
+    propagazione, per i tre stati di polarizzazione.}
+    \label{fig:stati_polarizzazione}
+\end{figure}
+
+\paragraph{Piano di polarizzazione}
+Nell'ottica dell'Ottocento si chiamava \textbf{piano di polarizzazione} di un'onda polarizzata rettilineamente il
+piano che contiene la direzione di propagazione e la direzione del campo \emph{magnetico}; esso è quindi
+perpendicolare al campo elettrico. La convenzione oggi più diffusa indica invece come direzione di polarizzazione
+quella del campo elettrico. Nella lettura dei testi dell'epoca occorre perciò tenere presente che il piano di
+polarizzazione è perpendicolare a $\vec{E}$.
+
+\paragraph{Analizzatori e legge di Malus}
+Un dispositivo che lascia passare soltanto la componente del campo elettrico parallela a una certa direzione si
+chiama \textbf{polarizzatore} o, quando serve a esaminare un'onda, \textbf{analizzatore}. Se un'onda polarizzata
+rettilineamente di intensità $I_0$ incide su un analizzatore il cui asse forma un angolo $\theta$ con la direzione
+di $\vec{E}$, l'ampiezza trasmessa è $E_0\cos\theta$ e l'intensità trasmessa è
+\begin{equation}
+    I = I_0 \cos^2\theta \qquad \text{(legge di Malus)} .
+    \label{eq:malus}
+\end{equation}
+Un'antenna rettilinea si comporta come un analizzatore, perché le cariche al suo interno sono messe in moto soltanto
+dalla componente del campo elettrico parallela all'antenna: la risposta è massima quando l'antenna è parallela a
+$\vec{E}$ e nulla quando è perpendicolare.
+
+Per le onde elettromagnetiche un polarizzatore semplice è una \textbf{griglia di fili} conduttori paralleli, con
+passo molto minore della lunghezza d'onda. La componente del campo elettrico parallela ai fili mette in moto gli
+elettroni lungo i fili, e viene riflessa come da una lastra metallica; la componente perpendicolare ai fili non può
+farlo, e viene trasmessa.
+
+\paragraph{Terminologia utilizzata da Augusto Righi}
+\begin{itemize}
+    \item \textbf{Campo elettrico e campo magnetico.} Nella descrizione delle esperienze Righi parla quasi sempre di
+    «forza elettrica» e «forza magnetica», oppure di «vibrazione elettrica» \cite[pp.~134, 139]{righi1897ottica}.
+    \item \textbf{Stati di polarizzazione.} Righi parla di «vibrazioni rettilinee», «elittiche» e «circolari»
+    \cite[pp.~147--148, 166--171]{righi1897ottica}.
+    \item \textbf{Direzione di polarizzazione.} Righi usa il «piano di polarizzazione» con la convenzione dell'epoca:
+    il piano è parallelo alla forza magnetica e perpendicolare alla forza elettrica \cite[p.~134]{righi1897ottica}.
+    \item \textbf{Griglia di fili.} Righi parla di «reticoli di fili paralleli» \cite[p.~131]{righi1897ottica}.
+\end{itemize}
+
+% =====================================================================
+\section{Intensità e fase dell'onda riflessa}
+\label{app:fresnel}
+% =====================================================================
+
+Le leggi della riflessione e della rifrazione stabiliscono le direzioni dei raggi riflesso e rifratto. Quanta parte
+dell'onda viene riflessa, e con quale fase, dipende invece dai due mezzi e dalla direzione del campo elettrico. Per
+le onde elettromagnetiche si distinguono due casi:
+\begin{itemize}
+    \item campo elettrico \textbf{perpendicolare} al piano di incidenza;
+    \item campo elettrico \textbf{parallelo} al piano di incidenza.
+\end{itemize}
+Un'onda polarizzata in modo qualunque si scompone in queste due componenti, che si riflettono in modo indipendente.
+Le formule che danno l'ampiezza riflessa nei due casi sono dette \textbf{formule di Fresnel}; qui ne servono soltanto
+alcune conseguenze.
+
+\paragraph{Incidenza normale}
+Quando l'onda incide perpendicolarmente sulla superficie, i due casi non si distinguono e la frazione di intensità
+riflessa è
+\begin{equation}
+    R = \left(\frac{n_2 - n_1}{n_2 + n_1}\right)^2 .
+    \label{eq:riflettanza_normale}
+\end{equation}
+La riflessione è tanto più forte quanto più i due indici sono diversi. Inoltre, quando l'onda proviene dal mezzo
+meno rifrangente ($n_1 < n_2$), il campo elettrico riflesso è opposto a quello incidente: la riflessione introduce uno
+sfasamento di $\pi$, equivalente a un ritardo di mezza lunghezza d'onda. Quando invece $n_1 > n_2$, la riflessione
+avviene senza cambiamento di fase.
+
+\paragraph{Angolo di Brewster}
+Se il campo elettrico è parallelo al piano di incidenza, esiste un angolo di incidenza $\theta_B$ per il quale l'onda
+non viene riflessa affatto. Ciò accade quando il raggio riflesso e il raggio rifratto sono perpendicolari tra loro
+(Fig.~\ref{fig:brewster}): le cariche del secondo mezzo, messe in oscillazione dal campo elettrico dell'onda rifratta,
+oscillano allora proprio lungo la direzione del raggio riflesso, e lungo la propria direzione di oscillazione una
+carica non irradia. La condizione $\theta_B + \theta_t = 90^\circ$, inserita nella legge di Snell, dà
+$n_1\sin\theta_B = n_2\sin(90^\circ - \theta_B) = n_2\cos\theta_B$, cioè
+\begin{equation}
+    \tan\theta_B = \frac{n_2}{n_1} .
+    \label{eq:brewster}
+\end{equation}
+Questo angolo si chiama \textbf{angolo di Brewster}; nell'Ottocento era detto \textbf{angolo di polarizzazione}. La componente con il campo
+perpendicolare al piano di incidenza, invece, viene riflessa: un'onda non polarizzata che incide all'angolo di
+Brewster dà quindi un'onda riflessa polarizzata rettilineamente, con il campo elettrico perpendicolare al piano di
+incidenza. Per esempio, per un mezzo di indice 1,87 in aria si ha $\theta_B \approx 61{,}9^\circ$, per un mezzo di
+indice 1,43 si ha $\theta_B \approx 55^\circ$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+        % n2/n1 = 1,5: theta_B = 56,3 gradi, theta_t = 33,7 gradi
+        \fill[gray!12] (-3,-2.4) rectangle (3,0);
+        \draw[thick] (-3,0) -- (3,0);
+        \node at (2.4,0.35) {$n_1$};
+        \node at (2.4,-0.35) {$n_2$};
+        \draw[dashed] (0,2.4) -- (0,-2.4);
+        \draw[->, thick] (146.3:2.6) -- (0,0);
+        \draw[->, thick] (0,0) -- (33.7:2.6) node[right] {riflesso};
+        \draw[->, thick] (0,0) -- (-56.3:2.6) node[right] {rifratto};
+        \draw (90:0.9) arc (90:146.3:0.9);
+        \node at (118:1.25) {$\theta_B$};
+        \draw (270:0.9) arc (270:303.7:0.9);
+        \node at (287:1.25) {$\theta_t$};
+        % angolo retto tra riflesso e rifratto
+        \draw ($(0,0)+(33.7:0.45)$) -- ($(0,0)+(33.7:0.45)+(-56.3:0.45)$) -- ($(0,0)+(-56.3:0.45)$);
+    \end{tikzpicture}
+    \caption{All'angolo di Brewster il raggio riflesso e il raggio rifratto sono perpendicolari: un'onda con il campo
+    elettrico nel piano di incidenza non viene riflessa.}
+    \label{fig:brewster}
+\end{figure}
+
+\paragraph{Riflessione sui conduttori}
+Un buon conduttore riflette quasi interamente l'onda. Sulla superficie di un conduttore ideale il campo elettrico
+parallelo alla superficie deve annullarsi; il campo riflesso è quindi uguale e opposto a quello incidente, e la
+riflessione introduce uno sfasamento di $\pi$. In un conduttore reale lo sfasamento della componente parallela al piano
+di incidenza varia con l'angolo di incidenza: per questo la riflessione metallica può trasformare un'onda polarizzata
+rettilineamente in un'onda polarizzata ellitticamente.
+
+\paragraph{Terminologia utilizzata da Augusto Righi}
+\begin{itemize}
+    \item \textbf{Angolo di Brewster.} Righi non usa mai il nome di Brewster: lo chiama \textbf{«angolo di
+    polarizzazione»} \cite[pp.~139--141, 157]{righi1897ottica}.
+    \item \textbf{Coefficienti di riflessione.} Righi indica i coefficienti di riflessione per le vibrazioni
+    perpendicolari e parallele al piano d'incidenza con $h$ e $k$, come, scrive, si usa fare in ottica
+    \cite[pp.~138--139]{righi1897ottica}.
+\end{itemize}
+
+% =====================================================================
+\section{Interferenza}
+\label{app:interferenza}
+% =====================================================================
+
+\paragraph{Sovrapposizione di due onde}
+Quando due onde della stessa frequenza giungono nello stesso punto, i loro campi si sommano (\textbf{principio di
+sovrapposizione}). Se le due onde hanno nel punto considerato intensità $I_1$ e $I_2$ e differenza di fase $\delta$,
+l'intensità risultante è
+\begin{equation}
+    I = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\delta .
+    \label{eq:interferenza}
+\end{equation}
+L'intensità non è dunque la somma delle intensità: è massima quando le onde sono in fase ($\delta = 2m\pi$,
+\textbf{interferenza costruttiva}) e minima quando sono in opposizione di fase ($\delta = (2m+1)\pi$,
+\textbf{interferenza distruttiva}), con $m$ intero. Se $I_1 = I_2$, nei minimi l'intensità si annulla.
+
+La differenza di fase deriva in genere da una \textbf{differenza di cammino} $\Delta$ tra le due onde, a cui si
+aggiungono gli eventuali sfasamenti introdotti dalle riflessioni:
+\begin{equation}
+    \delta = \frac{2\pi}{\lambda}\,\Delta + \delta_{\text{rifl}} .
+    \label{eq:sfasamento_cammino}
+\end{equation}
+In un mezzo di indice $n$ la lunghezza d'onda si riduce a $\lambda/n$; per questo, quando un tratto di lunghezza $\ell$
+è percorso in un mezzo di indice $n$, nel calcolo di $\Delta$ conta il \textbf{cammino ottico} $n\ell$.
+
+\paragraph{Onde stazionarie}
+Un'onda piana che incide normalmente su una lastra conduttrice posta in $z = 0$ viene riflessa interamente. Con
+un'onda incidente $E_i = E_0\cos(\omega t + kz)$ e un'onda riflessa $E_r = -E_0\cos(\omega t - kz)$, opposta in
+fase sulla lastra, il campo elettrico totale è
+\begin{equation}
+    E(z,t) = -2E_0 \sin(kz)\,\sin(\omega t) .
+    \label{eq:onde_stazionarie}
+\end{equation}
+È un'\textbf{onda stazionaria}: in ogni punto il campo oscilla con un'ampiezza $2E_0|\sin kz|$ che non si sposta
+(Fig.~\ref{fig:onde_stazionarie}). L'ampiezza è nulla nei \textbf{nodi}, dove $kz = m\pi$, cioè a distanze
+\begin{equation}
+    z_m = m\,\frac{\lambda}{2}
+    \label{eq:nodi}
+\end{equation}
+dalla lastra, ed è massima nei \textbf{ventri}, a metà tra due nodi. Il primo nodo del campo elettrico è sulla lastra
+stessa. Misurando la distanza tra due nodi successivi si ricava quindi la lunghezza d'onda. Il campo magnetico forma
+anch'esso un'onda stazionaria, con i nodi dove il campo elettrico ha i ventri.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>={Stealth[length=2mm]}]
+        % lastra conduttrice
+        \fill[gray!30] (-0.3,-1.6) rectangle (0,1.6);
+        \draw[thick] (0,-1.6) -- (0,1.6);
+        \node[below] at (-0.15,-1.6) {lastra};
+        % asse
+        \draw[->] (0,0) -- (8.6,0) node[right] {$z$};
+        % inviluppo dell'onda stazionaria (lambda = 4 unita')
+        \draw[very thick, domain=0:8, samples=120] plot (\x, {1.2*sin(90*\x)});
+        \draw[very thick, dashed, domain=0:8, samples=120] plot (\x, {-1.2*sin(90*\x)});
+        % nodi
+        \foreach \n in {0,2,4,6,8} \fill (\n,0) circle (2pt);
+        \node[below] at (2,-1.25) {nodo};
+        \draw[->, gray] (2,-1.25) -- (2,-0.12);
+        \node[above] at (1,1.25) {ventre};
+        % quota lambda/2
+        \draw[<->] (4,-1.6) -- (6,-1.6) node[midway, below] {$\lambda/2$};
+        \draw[densely dotted] (4,0) -- (4,-1.7);
+        \draw[densely dotted] (6,0) -- (6,-1.7);
+    \end{tikzpicture}
+    \caption{Onda stazionaria del campo elettrico davanti a una lastra conduttrice: il campo oscilla tra le due curve.
+    I nodi distano $\lambda/2$ l'uno dall'altro e il primo nodo è sulla lastra.}
+    \label{fig:onde_stazionarie}
+\end{figure}
+
+\paragraph{Due sorgenti coerenti; specchi di Fresnel}
+Due sorgenti che oscillano con la stessa frequenza e con una differenza di fase costante si dicono
+\textbf{coerenti}. Se distano $d$ l'una dall'altra, in un punto lontano visto sotto un angolo $\theta$ rispetto alla
+perpendicolare alla loro congiungente la differenza di cammino è $\Delta \approx d\sin\theta$. Si hanno quindi massimi
+d'intensità nelle direzioni
+\begin{equation}
+    d\sin\theta = m\lambda
+    \label{eq:due_sorgenti}
+\end{equation}
+e minimi a metà tra di esse: sono le \textbf{frange d'interferenza}.
+
+Due sorgenti coerenti si ottengono da un'unica sorgente con gli \textbf{specchi di Fresnel}: due specchi piani che si
+incontrano lungo una retta e formano un angolo prossimo a $180^\circ$ (Fig.~\ref{fig:specchi_fresnel}). Ciascuno
+specchio dà un'immagine virtuale $S_1$, $S_2$ della sorgente $S$; le onde riflesse dai due specchi si comportano come
+se provenissero da $S_1$ e $S_2$, e interferiscono nella regione in cui si sovrappongono. Se $a$ è la distanza della
+sorgente dalla retta d'incontro e $\varepsilon$ l'angolo tra i due specchi, le due immagini distano
+$d = 2a\sin\varepsilon$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.3, >={Stealth[length=2mm]}]
+        % specchi
+        \coordinate (O) at (0,0);
+        \draw[very thick] (-4,0) -- (O);
+        \draw[very thick] (O) -- (190:4);
+        \foreach \x in {-3.8,-3.4,...,-0.2} \draw (\x,0) -- (\x-0.15,-0.15);
+        \node[above] at (-3.6,0) {$M_1$};
+        \node[below left] at (190:3.6) {$M_2$};
+        \fill (O) circle (1.5pt) node[above right] {$O$};
+        % sorgente e immagini
+        \coordinate (S) at (-2.5,1.5);
+        \coordinate (S1) at (-2.5,-1.5);
+        \coordinate (S2) at (-1.836,-2.265);
+        \coordinate (P) at (1.5,3);
+        \coordinate (R1) at (-1.167,0);
+        \coordinate (R2) at (-0.452,-0.079);
+        \fill (S) circle (2pt) node[above left] {$S$};
+        \fill[gray] (S1) circle (2pt) node[left] {$S_1$};
+        \fill[gray] (S2) circle (2pt) node[below] {$S_2$};
+        \fill (P) circle (2pt) node[above right] {$P$};
+        % raggi
+        \draw[->, thick] (S) -- (R1);
+        \draw[->, thick] (R1) -- (P);
+        \draw[->, thick] (S) -- (R2);
+        \draw[->, thick] (R2) -- (P);
+        \draw[dashed, gray] (S1) -- (R1);
+        \draw[dashed, gray] (S2) -- (R2);
+        \draw[<->, gray] ($(S1)+(-0.2,-0.2)$) -- ($(S2)+(-0.2,-0.2)$) node[midway, below left] {$d$};
+    \end{tikzpicture}
+    \caption{Specchi di Fresnel: le onde riflesse dai due specchi $M_1$ e $M_2$ giungono nel punto $P$ come se
+    provenissero dalle immagini virtuali $S_1$ e $S_2$ della sorgente $S$. L'angolo tra gli specchi è esagerato per
+    chiarezza.}
+    \label{fig:specchi_fresnel}
+\end{figure}
+
+\paragraph{Interferenza con un solo specchio}
+Una sorgente $S$, posta a distanza $h$ da uno specchio piano, e la sua immagine $S'$ formano anch'esse una coppia di
+sorgenti coerenti, distanti $d = 2h$ (Fig.~\ref{fig:specchio_singolo}). In un punto $P$ l'onda diretta e l'onda
+riflessa interferiscono, ma alla differenza di cammino si aggiunge lo sfasamento introdotto dalla riflessione. Se la
+riflessione introduce uno sfasamento di $\pi$, come nel caso di un conduttore, le condizioni per i massimi e i minimi
+sono scambiate rispetto alla~\eqref{eq:due_sorgenti}: si ha un minimo dove la differenza di cammino è nulla, cioè
+lungo il piano dello specchio, e la figura d'interferenza inizia con una frangia scura. La posizione delle frange
+rivela così lo sfasamento prodotto dalla riflessione.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>={Stealth[length=2mm]}]
+        % specchio
+        \draw[very thick] (0,0) -- (6,0);
+        \foreach \x in {0.2,0.6,...,6} \draw (\x,0) -- (\x-0.15,-0.15);
+        \node[below] at (4.5,-0.15) {specchio};
+        % schermo
+        \draw[thick] (7,-0.2) -- (7,3);
+        \node[right] at (7,3) {schermo};
+        % sorgente e immagine
+        \coordinate (S) at (0,0.8);
+        \coordinate (Si) at (0,-0.8);
+        \coordinate (P) at (7,2.2);
+        \coordinate (R) at (1.867,0);
+        \fill (S) circle (2pt) node[left] {$S$};
+        \fill[gray] (Si) circle (2pt) node[left] {$S'$};
+        \fill (P) circle (2pt) node[right] {$P$};
+        \draw[->, thick] (S) -- (P);
+        \draw[->, thick] (S) -- (R);
+        \draw[->, thick] (R) -- (P);
+        \draw[dashed, gray] (Si) -- (R);
+        \draw[<->] (-0.6,0) -- (-0.6,0.8) node[midway, left] {$h$};
+    \end{tikzpicture}
+    \caption{Interferenza con un solo specchio: nel punto $P$ si sovrappongono l'onda diretta, proveniente da $S$, e
+    l'onda riflessa, che sembra provenire dall'immagine $S'$.}
+    \label{fig:specchio_singolo}
+\end{figure}
+
+\paragraph{Interferometro a due bracci}
+In un interferometro un'onda viene divisa in due parti, per esempio da una lastra semiriflettente; le due parti
+percorrono due bracci diversi, vengono riflesse da due specchi piani e si ricombinano. Se uno dei due specchi viene
+spostato di $\Delta x$ lungo la direzione dell'onda, il cammino dell'onda in quel braccio, percorso in andata e
+ritorno, cambia di $2\Delta x$. L'intensità osservata passa quindi da un massimo al successivo ogni volta che lo
+specchio si sposta di
+\begin{equation}
+    \Delta x = \frac{\lambda}{2} ,
+    \label{eq:interferometro_lambda}
+\end{equation}
+e contando i massimi si misura la lunghezza d'onda.
+
+Se davanti a uno degli specchi si pone una lastra di spessore $t$ e indice $n$, che l'onda attraversa due volte, il
+cammino ottico in quel braccio aumenta di $2(n-1)t$. Per ritrovare la figura d'interferenza iniziale bisogna spostare
+uno specchio in modo da compensare questo aumento; se lo spostamento necessario è $\Delta x$, si ha
+$2\Delta x = 2(n-1)t$, e quindi
+\begin{equation}
+    n = 1 + \frac{\Delta x}{t} .
+    \label{eq:interferometro_indice}
+\end{equation}
+
+\paragraph{Lamine sottili}
+Un'onda che incide su una lamina di spessore $t$ e indice $n$, immersa in aria, viene riflessa in parte dalla prima
+faccia e in parte dalla seconda (Fig.~\ref{fig:lamina_sottile}). Le due onde riflesse interferiscono. Detto $r$
+l'angolo di rifrazione all'interno della lamina, la differenza di cammino ottico tra le due è
+\begin{equation}
+    \Delta = 2nt\cos r .
+    \label{eq:lamina_cammino}
+\end{equation}
+La riflessione sulla prima faccia, dall'aria verso la lamina, introduce uno sfasamento di $\pi$; quella sulla seconda
+faccia, dalla lamina verso l'aria, non ne introduce. Ne segue che l'onda riflessa è:
+\begin{itemize}
+    \item \textbf{minima}, o nulla, quando $2nt\cos r = m\lambda$;
+    \item \textbf{massima} quando $2nt\cos r = \left(m + \tfrac{1}{2}\right)\lambda$.
+\end{itemize}
+In incidenza normale ($r = 0$) la riflessione è nulla per $t = m\lambda/(2n)$ ed è massima per
+$t = (2m+1)\lambda/(4n)$. Una lamina molto più sottile della lunghezza d'onda ($m = 0$) non riflette affatto.
+L'energia che non viene riflessa è trasmessa: l'intensità trasmessa è minima dove quella riflessa è massima, e
+viceversa.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.3, >={Stealth[length=2mm]}]
+        % lamina
+        \fill[gray!15] (-2,-1) rectangle (3,0);
+        \draw[thick] (-2,0) -- (3,0);
+        \draw[thick] (-2,-1) -- (3,-1);
+        \node at (2.6,-0.5) {$n$};
+        \node at (2.6,0.4) {aria};
+        \node at (2.6,-1.4) {aria};
+        \draw[<->] (-1.8,0) -- (-1.8,-1) node[midway, left] {$t$};
+        % raggi
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (0.384,-1);
+        \coordinate (C) at (0.768,0);
+        \draw[->, thick] (-1.434,2.048) -- (A);
+        \draw[->, thick] (A) -- (1.434,2.048) node[above] {1};
+        \draw[->, thick] (A) -- (B);
+        \draw[->, thick] (B) -- (C);
+        \draw[->, thick] (C) -- (2.202,2.048) node[above] {2};
+        % normale e angolo interno
+        \draw[dashed] (0,0.8) -- (0,-1.2);
+        \draw (0,-0.5) arc (270:291:0.5);
+        \node at (0.12,-0.72) {$r$};
+    \end{tikzpicture}
+    \caption{Lamina sottile: l'onda riflessa dalla prima faccia (1) e quella riflessa dalla seconda (2)
+    interferiscono.}
+    \label{fig:lamina_sottile}
+\end{figure}
+
+\paragraph{Terminologia utilizzata da Augusto Righi}
+\begin{itemize}
+    \item \textbf{Sfasamento.} Righi parla di «ritardo» di una frazione di onda, per esempio di mezz'onda
+    \cite[pp.~95, 100]{righi1897ottica}.
+\end{itemize}
+
+% =====================================================================
+\section{Diffrazione}
+\label{app:diffrazione}
+% =====================================================================
+
+\paragraph{Principio di Huygens-Fresnel}
+Quando un'onda incontra un ostacolo o un'apertura di dimensioni paragonabili alla lunghezza d'onda, essa non procede
+più in linea retta, ma penetra in parte nella zona d'ombra geometrica: è il fenomeno della \textbf{diffrazione}. Per
+descriverlo si usa il \textbf{principio di Huygens-Fresnel}: ogni punto di un fronte d'onda si comporta come una
+sorgente di onde secondarie, e l'onda in un punto successivo è la sovrapposizione, con le rispettive fasi, di tutte le
+onde secondarie che vi giungono.
+
+\paragraph{Zone di Fresnel}
+Si consideri un'onda piana e un punto $P$ a distanza $b$ dal fronte d'onda (Fig.~\ref{fig:zone_fresnel}). Il fronte
+d'onda si può dividere in \textbf{zone di Fresnel}: la prima zona comprende i punti la cui distanza da $P$ è
+compresa tra $b$ e $b + \lambda/2$, la seconda quelli tra $b + \lambda/2$ e $b + \lambda$, e così via. Il bordo
+della zona $m$-esima si trova a una distanza dall'asse
+\begin{equation}
+    \rho_m = \sqrt{m\lambda b + \left(\frac{m\lambda}{2}\right)^2} \approx \sqrt{m\lambda b} .
+    \label{eq:zone_fresnel}
+\end{equation}
+Se il fronte d'onda è quello di un'onda cilindrica, le zone sono strisce parallele, e la~\eqref{eq:zone_fresnel} ne
+dà la semilarghezza.
+
+Le onde secondarie provenienti da due zone consecutive giungono in $P$ con fasi opposte, e i loro contributi
+tendono quindi ad annullarsi a vicenda. Per un fronte d'onda libero, l'effetto complessivo in $P$ equivale a circa
+metà di quello della sola prima zona. Se invece si coprono con uno schermo tutte le zone di ordine pari, restano
+soltanto contributi in fase tra loro, che si sommano: l'intensità in $P$ diventa molto maggiore che con il fronte
+d'onda libero. Un tale schermo si chiama \textbf{lastra a zone}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[yscale=1.3, >={Stealth[length=2mm]}]
+        % fronte d'onda con zone alternate
+        \foreach \a/\b/\c in {0/1.732/black, 1.732/2.449/gray!50, 2.449/3.0/black, 3.0/3.464/gray!50} {
+            \draw[line width=3pt, \c] (0,\a) -- (0,\b);
+            \draw[line width=3pt, \c] (0,-\a) -- (0,-\b);
+        }
+        \node[left] at (0,0.85) {1};
+        \node[left] at (0,2.09) {2};
+        \node[left] at (0,2.72) {3};
+        \node[left] at (0,3.23) {4};
+        \node[left] at (0,-0.85) {1};
+        \node[left] at (0,-2.09) {2};
+        % punto P e distanze
+        \coordinate (P) at (6,0);
+        \fill (P) circle (2pt) node[right] {$P$};
+        \draw[dashed] (0,0) -- (P) node[midway, below] {$b$};
+        \draw (0,1.732) -- (P);
+        \draw (0,2.449) -- (P);
+        \draw (0,3.0) -- (P);
+        \node[fill=white, inner sep=1pt] at (2.2,1.097) {$b + \lambda/2$};
+        \node[fill=white, inner sep=1pt] at (1.2,1.959) {$b + \lambda$};
+        % quota rho_1
+        \draw[<->] (-1,0) -- (-1,1.732) node[midway, left] {$\rho_1$};
+    \end{tikzpicture}
+    \caption{Zone di Fresnel su un fronte d'onda piano, viste dal punto $P$: le distanze dei bordi delle zone da $P$
+    crescono di $\lambda/2$ da una zona alla successiva. Le zone di ordine pari sono in grigio.}
+    \label{fig:zone_fresnel}
+\end{figure}
+
+\paragraph{Diffrazione da una fenditura}
+Se l'onda attraversa una fenditura, il punto $P$ sull'asse riceve soltanto i contributi delle zone che la fenditura
+lascia libere. Se il numero di zone libere è dispari, i contributi non si compensano del tutto e al centro si ha un
+massimo; se è pari, si compensano quasi completamente e al centro si ha un minimo. Spostandosi lateralmente rispetto
+all'asse, le zone libere cambiano, e si incontrano alternativamente massimi e minimi: sono le \textbf{frange di
+diffrazione}.
+
+A grande distanza dalla fenditura, di larghezza $a$, l'intensità presenta un massimo centrale e minimi nelle
+direzioni
+\begin{equation}
+    a\sin\theta = m\lambda , \qquad m = \pm1, \pm2, \ldots
+    \label{eq:fenditura}
+\end{equation}
+Il massimo centrale ha quindi una semiampiezza angolare $\theta \approx \lambda/a$: più l'apertura è stretta rispetto
+alla lunghezza d'onda, più il fascio si allarga.
+
+\paragraph{Limite di diffrazione}
+Per lo stesso motivo nessun fascio limitato da un'apertura può essere perfettamente parallelo, e nessuna lente o
+specchio può concentrare un'onda in un punto. Per un'apertura circolare di diametro $D$ il primo minimo cade
+nella direzione
+\begin{equation}
+    \sin\theta = 1{,}22\,\frac{\lambda}{D} ,
+    \label{eq:limite_diffrazione}
+\end{equation}
+e una lente o uno specchio di diametro $D$ e distanza focale $f$ concentra l'onda in una macchia di raggio circa
+$1{,}22\,\lambda f/D$. Le leggi dell'ottica geometrica valgono quindi tanto meglio quanto più le aperture sono grandi
+rispetto alla lunghezza d'onda.
+
+\paragraph{Terminologia utilizzata da Augusto Righi}
+\begin{itemize}
+    \item \textbf{Zone di Fresnel.} Righi chiama \textbf{«elementi»} le parti in cui si divide l'onda
+    \cite[pp.~103--106]{righi1897ottica}.
+    \item \textbf{Lastra a zone.} Righi parla di «diaframma di Fresnel» \cite[p.~105]{righi1897ottica}.
+    \item \textbf{Fronte d'onda.} Righi usa «superficie d'onda» \cite[pp.~41, 111, 113]{righi1897ottica}.
+\end{itemize}
+
+% =====================================================================
+\section{Birifrangenza}
+\label{app:birifrangenza}
+% =====================================================================
+
+\paragraph{Mezzi anisotropi}
+In un mezzo \textbf{isotropo} l'indice di rifrazione è lo stesso qualunque sia la direzione del campo elettrico. In un
+mezzo \textbf{anisotropo}, come molti cristalli, l'indice dipende invece dalla direzione del campo elettrico
+dell'onda. Il caso più semplice, sufficiente per una lamina attraversata in incidenza normale, è quello di una lamina
+con due direzioni privilegiate perpendicolari, che indichiamo con $x$ e $y$: un'onda con il campo elettrico lungo
+$x$ si propaga con indice $n_x$, un'onda con il campo lungo $y$ con indice $n_y \neq n_x$. Il fenomeno si chiama
+\textbf{birifrangenza} o doppia rifrazione: un raggio che entra obliquamente in un cristallo birifrangente si divide
+infatti in due raggi rifratti in direzioni diverse.
+
+\paragraph{Lamina birifrangente}
+Si consideri un'onda polarizzata rettilineamente che incide normalmente su una lamina birifrangente di spessore $t$,
+con il campo elettrico inclinato di un angolo $\alpha$ rispetto alla direzione $x$ (Fig.~\ref{fig:lamina_birifrangente}).
+L'onda si scompone in due componenti,
+\begin{equation}
+    E_x = E_0\cos\alpha , \qquad E_y = E_0\sin\alpha ,
+\end{equation}
+che attraversano la lamina con velocità diverse. All'uscita esse presentano una differenza di fase
+\begin{equation}
+    \delta = \frac{2\pi}{\lambda}\,(n_x - n_y)\,t .
+    \label{eq:sfasamento_lamina}
+\end{equation}
+Per la~\eqref{eq:componenti_polarizzazione} l'onda emergente è dunque, in generale, polarizzata ellitticamente. Vi
+sono però alcuni casi particolari:
+\begin{itemize}
+    \item se $\alpha = 0$ o $\alpha = 90^\circ$, il campo elettrico ha una sola componente e l'onda esce polarizzata
+    rettilineamente come è entrata. Le due direzioni $x$ e $y$ si chiamano \textbf{linee di estinzione}: tra un
+    polarizzatore e un analizzatore incrociati, la lamina non trasmette nulla quando una delle due è parallela al
+    polarizzatore;
+    \item se $\delta = \pi/2$ la lamina si chiama \textbf{lamina a quarto d'onda}; il suo spessore è
+    \begin{equation}
+        t = \frac{\lambda}{4\,|n_x - n_y|} ,
+        \label{eq:quarto_onda}
+    \end{equation}
+    e con $\alpha = 45^\circ$, cioè con componenti di uguale ampiezza, l'onda emergente è polarizzata
+    circolarmente;
+    \item se $\delta = \pi$ la lamina si chiama \textbf{lamina a mezz'onda}, e l'onda emergente è di nuovo polarizzata
+    rettilineamente, ma con il campo elettrico ruotato.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+        % lamina vista di fronte
+        \draw[thick, fill=gray!10] (-2,-2) rectangle (2,2);
+        \draw[->, gray] (-2.4,0) -- (2.6,0) node[right] {$x$};
+        \draw[->, gray] (0,-2.4) -- (0,2.6) node[above] {$y$};
+        % campo incidente e componenti
+        \draw[->, very thick] (0,0) -- (40:2.2) node[right, xshift=2pt] {$\vec{E}_0$};
+        \draw[dashed] (40:2.2) -- (1.685,0);
+        \draw[dashed] (40:2.2) -- (0,1.414);
+        \draw[->, thick] (0,0) -- (1.685,0) node[below] {$E_x$};
+        \draw[->, thick] (0,0) -- (0,1.414) node[left] {$E_y$};
+        \draw (0.7,0) arc (0:40:0.7);
+        \node at (20:1.0) {$\alpha$};
+        % onda emergente
+        \draw[very thick, rotate around={30:(6,0)}] (6,0) ellipse (1.3 and 0.55);
+        \draw[->, gray] (4.4,0) -- (7.6,0);
+        \draw[->, gray] (6,-1.6) -- (6,1.6);
+        \node at (6,-2.1) {onda emergente};
+        \node at (0,-2.7) {lamina e onda incidente};
+    \end{tikzpicture}
+    \caption{Un'onda polarizzata rettilineamente incide su una lamina birifrangente con il campo elettrico inclinato
+    dell'angolo $\alpha$ rispetto alla direzione $x$: le due componenti escono sfasate e l'onda emergente è, in
+    generale, polarizzata ellitticamente.}
+    \label{fig:lamina_birifrangente}
+\end{figure}
+
+\paragraph{Assorbimento differente}
+In alcuni mezzi anisotropi anche l'assorbimento dipende dalla direzione del campo elettrico (\textbf{dicroismo}). Se
+la lamina trasmette le ampiezze delle due componenti con fattori $\tau_x$ e $\tau_y$ diversi, all'uscita le ampiezze
+sono $\tau_x E_0\cos\alpha$ e $\tau_y E_0\sin\alpha$. Una lamina a quarto d'onda produce allora un'onda polarizzata
+circolarmente non per $\alpha = 45^\circ$, ma per l'angolo che rende uguali le due ampiezze emergenti:
+\begin{equation}
+    \tan\alpha = \frac{\tau_x}{\tau_y} .
+    \label{eq:quarto_onda_dicroismo}
+\end{equation}
+La componente più assorbita deve cioè entrare con un'ampiezza maggiore, in modo da compensare il maggiore
+assorbimento.
+
+\paragraph{Terminologia utilizzata da Augusto Righi}
+\begin{itemize}
+    \item \textbf{Dicroismo.} Righi non usa questo termine: dice che il legno «assorbe differentemente» le radiazioni,
+    secondo la direzione delle fibre \cite[p.~169]{righi1897ottica}.
+\end{itemize}
