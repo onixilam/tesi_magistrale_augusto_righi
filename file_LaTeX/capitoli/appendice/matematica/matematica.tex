@@ -1,0 +1,113 @@
+\section{Lunghezza dell'arco di parabola}
+\label{app:arco_parabola}
+% =====================================================================
+
+Si considera la parabola con vertice nell'origine, asse coincidente con l'asse $x$ e distanza focale $f$:
+\begin{equation}
+    x = \frac{y^2}{4f} .
+\end{equation}
+Si vuole ricavare la lunghezza $s$ dell'arco compreso tra i punti di ordinata $y = -D/2$ e $y = D/2$, simmetrici
+rispetto all'asse, dove $D$ è l'apertura dell'arco.
+
+\paragraph{Dalla curva all'integrale}\mbox{}\par
+
+\begin{enumerate}
+    \item \textbf{Suddivisione della curva.} Si divide l'arco in tanti tratti piccoli. In ciascun tratto la coordinata
+    $y$ varia di $\Delta y$ e la coordinata $x$ di $\Delta x$; se il tratto è abbastanza piccolo, esso si confonde con
+    un segmento rettilineo.
+
+    \item \textbf{Lunghezza di un tratto.} Il segmento è l'ipotenusa di un triangolo rettangolo di cateti $\Delta x$ e
+    $\Delta y$; per il teorema di Pitagora
+    \begin{equation}
+        \Delta s \approx \sqrt{(\Delta x)^2 + (\Delta y)^2} .
+    \end{equation}
+
+    \item \textbf{Raccolta di $\Delta y$.} Portando $\Delta y$ fuori dalla radice:
+    \begin{equation}
+        \Delta s \approx \sqrt{1 + \left(\frac{\Delta x}{\Delta y}\right)^2}\;\Delta y .
+    \end{equation}
+
+    \item \textbf{Passaggio al limite.} Quando i tratti diventano infinitamente piccoli, il rapporto $\Delta x/\Delta y$
+    tende alla derivata $\mathrm{d}x/\mathrm{d}y$ e l'approssimazione diventa esatta:
+    \begin{equation}
+        \mathrm{d}s = \sqrt{1 + \left(\frac{\mathrm{d}x}{\mathrm{d}y}\right)^2}\;\mathrm{d}y .
+    \end{equation}
+
+    \item \textbf{Somma di tutti i tratti.} La lunghezza dell'arco è la somma di tutti i tratti $\mathrm{d}s$ da un bordo
+    all'altro, cioè l'integrale
+    \begin{equation}
+        s = \int_{-D/2}^{D/2} \sqrt{1 + \left(\frac{\mathrm{d}x}{\mathrm{d}y}\right)^2}\;\mathrm{d}y .
+        \label{eq:app_arco_generale}
+    \end{equation}
+
+    \item \textbf{Derivata della parabola.} Derivando $x = y^2/(4f)$ rispetto a $y$:
+    \begin{equation}
+        \frac{\mathrm{d}x}{\mathrm{d}y} = \frac{2y}{4f} = \frac{y}{2f} .
+    \end{equation}
+
+    \item \textbf{Integrale per la parabola.} Sostituendo la derivata nella~\eqref{eq:app_arco_generale}:
+    \begin{equation}
+        s = \int_{-D/2}^{D/2} \sqrt{1 + \left(\frac{y}{2f}\right)^2}\;\mathrm{d}y .
+    \end{equation}
+\end{enumerate}
+
+\paragraph{Calcolo dell'integrale}\mbox{}\par
+
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item \textbf{Simmetria.} La funzione integranda non cambia sostituendo $y$ con $-y$: la parabola è simmetrica
+    rispetto al suo asse. L'integrale da $-D/2$ a $D/2$ è quindi il doppio di quello da $0$ a $D/2$:
+    \begin{equation}
+        s = 2\int_{0}^{D/2} \sqrt{1 + \left(\frac{y}{2f}\right)^2}\;\mathrm{d}y .
+    \end{equation}
+
+    \item \textbf{Funzioni iperboliche.} Per eliminare la radice si usano il seno e il coseno iperbolici,
+    \begin{equation}
+        \sinh t = \frac{e^{t} - e^{-t}}{2} , \qquad \cosh t = \frac{e^{t} + e^{-t}}{2} ,
+    \end{equation}
+    che soddisfano le relazioni
+    \begin{equation}
+        \begin{gathered}
+            \cosh^2 t - \sinh^2 t = 1 , \qquad
+            \frac{\mathrm{d}}{\mathrm{d}t}\sinh t = \cosh t , \\
+            \cosh^2 t = \frac{1 + \cosh 2t}{2} , \qquad
+            \sinh 2t = 2\sinh t\cosh t .
+        \end{gathered}
+        \label{eq:app_iperboliche}
+    \end{equation}
+
+    \item \textbf{Cambio di variabile.} Si pone
+    \begin{equation}
+        \frac{y}{2f} = \sinh t , \qquad\text{cioè}\qquad y = 2f\sinh t , \qquad \mathrm{d}y = 2f\cosh t\;\mathrm{d}t .
+    \end{equation}
+    Per la prima delle~\eqref{eq:app_iperboliche} la radice diventa $\sqrt{1 + \sinh^2 t} = \cosh t$.
+
+    \item \textbf{Nuovi estremi.} Per $y = 0$ si ha $t = 0$; per $y = D/2$ si ha $\sinh t = D/(4f)$. Indicando questo
+    valore con $T$,
+    \begin{equation}
+        \sinh T = \frac{D}{4f} , \qquad \cosh T = \sqrt{1 + \left(\frac{D}{4f}\right)^2} .
+    \end{equation}
+
+    \item \textbf{Integrale nella nuova variabile.} Sostituendo:
+    \begin{equation}
+        s = 2\int_{0}^{T} \cosh t \cdot 2f\cosh t\;\mathrm{d}t = 4f\int_{0}^{T} \cosh^2 t\;\mathrm{d}t .
+    \end{equation}
+
+    \item \textbf{Integrazione.} Con la terza delle~\eqref{eq:app_iperboliche}:
+    \begin{equation}
+        \int_{0}^{T} \cosh^2 t\;\mathrm{d}t
+        = \int_{0}^{T} \frac{1 + \cosh 2t}{2}\;\mathrm{d}t
+        = \left[\frac{t}{2} + \frac{\sinh 2t}{4}\right]_{0}^{T}
+        = \frac{T}{2} + \frac{\sinh T\cosh T}{2} ,
+    \end{equation}
+    dove nell'ultimo passaggio si è usata la quarta delle~\eqref{eq:app_iperboliche}.
+
+    \item \textbf{Formula finale.} Moltiplicando per $4f$ si ha $s = 2f\,T + 2f\sinh T\cosh T$. Poiché
+    $2f\sinh T = D/2$ e $T = \operatorname{arsinh}\!\left(D/(4f)\right)$, la lunghezza dell'arco è
+    \begin{equation}
+        s = \frac{D}{2}\sqrt{1 + \left(\frac{D}{4f}\right)^2} + 2f\,\operatorname{arsinh}\!\left(\frac{D}{4f}\right) ,
+        \label{eq:app_arco_finale}
+    \end{equation}
+    dove la funzione inversa del seno iperbolico si calcola con i logaritmi:
+    $\operatorname{arsinh} u = \ln\!\left(u + \sqrt{1 + u^2}\right)$.
+\end{enumerate}

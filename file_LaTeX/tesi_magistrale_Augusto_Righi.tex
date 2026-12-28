@@ -2,26 +2,31 @@
 % Document Class
 % ===============================
 % Classe del documento: "book" (tesi con capitoli), corpo 12pt, formato A4,
-% impaginazione fronte-retro (twoside: margini e intestazioni diversi tra pagine pari e dispari)
+% impaginazione fronte-retro (twoside: margini e intestazioni diversi tra pagine pari e dispari).
+% Con "book" ogni capitolo inizia su una pagina dispari (opzione openright, attiva per default)
 \documentclass[12pt,a4paper,twoside]{book}
 
 % ===============================
 % Encoding & Language
 % ===============================
-% Codifica dei font in uscita (T1): permette sillabazione corretta delle parole accentate
+% Codifica dei font in uscita (T1): permette sillabazione corretta delle parole accentate.
+% (Il pacchetto inputenc con utf8 non serve più: dal 2018 LaTeX legge già i file in UTF-8)
 \usepackage[T1]{fontenc}
-% Codifica del file sorgente (UTF-8): permette di scrivere direttamente lettere accentate come à, è, ù
-\usepackage[utf8]{inputenc}
 % Lingue del documento: l'ultima dell'elenco (italiano) è quella principale,
 % quindi "Capitolo", "Indice", ecc. escono in italiano; l'inglese resta disponibile per passaggi in inglese
 \usepackage[english, italian]{babel}
+% Titolo dell'elenco delle figure: babel scriverebbe "Elenco delle figure";
+% lo cambio in "Elenco delle immagini", come la voce che compare nell'indice
+\addto\captionsitalian{\renewcommand{\listfigurename}{Elenco delle immagini}}
 
 % ===============================
 % Page Layout
 % ===============================
 % Pacchetto per impostare i margini della pagina
 \usepackage{geometry}
-% Margini di 25 mm su tutti e quattro i lati
+% Margini di 25 mm su tutti e quattro i lati.
+% Se la tesi verrà stampata e rilegata, aggiungere ad esempio "bindingoffset=5mm":
+% riserva 5 mm in più sul lato interno, quello che finisce nella rilegatura
 \geometry{
     left=25mm,
     right=25mm,
@@ -31,53 +36,60 @@
 
 % Pacchetto per gestire l'interlinea
 \usepackage{setspace}
-% Interlinea di una riga e mezza in tutto il documento
-\onehalfspacing % or \doublespacing if required
+% Interlinea di una riga e mezza in tutto il documento (\doublespacing per l'interlinea doppia)
+\onehalfspacing
 
 % Rientra anche la prima riga del primo paragrafo dopo un titolo (per default LaTeX non lo fa)
 \usepackage{indentfirst}
-% Permette di ruotare singole pagine in orizzontale (ambiente landscape), utile per tabelle larghe
-\usepackage{pdflscape}
+% Le pagine lasciate bianche da \cleardoublepage (per far iniziare i capitoli su pagina dispari)
+% restano davvero vuote: niente intestazione né numero di pagina
+\usepackage{emptypage}
 
 % ===============================
 % Fonts
 % ===============================
 % Latin Modern: versione vettoriale e più completa del font Computer Modern, con resa migliore a schermo
-\usepackage{lmodern}        % Improved Computer Modern
+\usepackage{lmodern}
 % Micro-ritocchi tipografici (crenatura, sporgenza dei margini) per un testo più uniforme
-\usepackage{microtype}      % Better typography
+\usepackage{microtype}
 
 % ===============================
 % Mathematics
 % ===============================
 % Ambienti e comandi per le formule (align, equation, matrix, ecc.)
 \usepackage{amsmath}
-% Simboli matematici aggiuntivi (frecce, relazioni, insiemi, ecc.)
+% Simboli matematici aggiuntivi (frecce, relazioni, insiemi, ecc.) e font come \mathbb
+% (carica da solo anche amsfonts, che quindi non serve richiamare)
 \usepackage{amssymb}
-% Font matematici aggiuntivi (ad esempio \mathbb)
-\usepackage{amsfonts}
-% Ambienti per teoremi, definizioni, dimostrazioni
-\usepackage{amsthm}
+% Ambienti per teoremi, definizioni, dimostrazioni: disattivato perché non usato nella tesi
+% \usepackage{amsthm}
 % Comando \bm per simboli matematici in grassetto (utile per i vettori)
-\usepackage{bm}             % Bold math symbols
+\usepackage{bm}
 % Estensioni di amsmath: correzioni e comandi aggiuntivi per le formule
 \usepackage{mathtools}
 
 % ===============================
 % Graphics & Figures
 % ===============================
+% Gestione dei colori: caricato per primo perché serve alla didascalia grigia (caption),
+% a TikZ e ai link colorati (hyperref)
+\usepackage{xcolor}
 % Inclusione di immagini con \includegraphics
 \usepackage{graphicx}
 % Opzione [H] per forzare una figura esattamente dove è scritta nel testo
 \usepackage{float}
 % Permette figure composte da più sotto-figure (a), (b), ...
 \usepackage{subcaption}
-% Personalizzazione delle didascalie di figure e tabelle
-\usepackage[font = {color = gray, bf}, figurename = Fig., labelfont = {it}]{caption} % caption grigia con "Fig." al posto di "Figura"
+% Personalizzazione delle didascalie di figure e tabelle:
+% testo grigio e in grassetto, etichetta in corsivo, "Fig." al posto di "Figura"
+\usepackage[font = {color = gray, bf}, figurename = Fig., labelfont = {it}]{caption}
 % Disegno di schemi e figure direttamente in LaTeX
 \usepackage{tikz}
 % Permette di utilizzare le wrapfigures: immagini che possono avere del testo attorno
 \usepackage{wrapfig}
+% Permette di ruotare singole pagine in orizzontale (ambiente landscape), utile per tabelle larghe:
+% disattivato perché non usato; togliere il % se serve
+% \usepackage{pdflscape}
 % Librerie di TikZ: tipi di frecce, posizionamento relativo dei nodi, calcoli sulle coordinate
 \usetikzlibrary{arrows.meta,positioning,calc}
 
@@ -109,40 +121,39 @@
 % ===============================
 % Tabelle di aspetto professionale (comandi \toprule, \midrule, \bottomrule al posto delle linee fitte)
 \usepackage{booktabs}
-% Celle che occupano più righe (\multirow)
-\usepackage{multirow}
 % Opzioni aggiuntive per definire le colonne delle tabelle
 \usepackage{array}
-% Tabelle che possono continuare su più pagine
-\usepackage{longtable}
-% Tabelle con colonne a larghezza adattabile (colonna X) e larghezza totale prefissata
-\usepackage{tabularx}
+% Pacchetti per tabelle particolari, disattivati perché non usati; togliere il % se servono:
+% multirow  -> celle che occupano più righe (\multirow)
+% longtable -> tabelle che possono continuare su più pagine
+% tabularx  -> tabelle con colonne a larghezza adattabile (colonna X) e larghezza totale prefissata
+% \usepackage{multirow}
+% \usepackage{longtable}
+% \usepackage{tabularx}
 
 % ===============================
 % Algorithms & Code
 % ===============================
-% Ambiente "algorithm" per algoritmi con numerazione e didascalia
-\usepackage{algorithm}
-% Comandi per scrivere lo pseudocodice (\State, \If, \For, ecc.)
-\usepackage{algpseudocode}
-% Inserimento di codice sorgente formattato (ambiente lstlisting)
-\usepackage{listings}
-% Gestione dei colori (usata da listings, hyperref, ecc.)
-\usepackage{xcolor}
+% Pacchetti per pseudocodice e codice sorgente, disattivati perché la tesi non ne contiene;
+% togliere il % (anche al blocco \lstset più sotto) se servono:
+% algorithm     -> ambiente "algorithm" con numerazione e didascalia
+% algpseudocode -> comandi per lo pseudocodice (\State, \If, \For, ecc.)
+% listings      -> codice sorgente formattato (ambiente lstlisting)
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
+% \usepackage{listings}
 
 % ===============================
 % Headings & TOC
 % ===============================
-% Permette di far ripartire la numerazione di un contatore dentro un altro (\counterwithin)
-\usepackage{chngcntr} % for \counterwithin
+% Aggiunge da solo all'indice generale l'elenco delle immagini e la bibliografia,
+% con il numero di pagina e il link corretti ("nottoc": l'indice non elenca sé stesso).
+% Va caricato prima di tocloft, altrimenti i due pacchetti si ostacolano
+\usepackage[nottoc]{tocbibind}
 % Personalizzazione di indice generale e liste di figure/tabelle
 \usepackage{tocloft}
 % Personalizzazione di intestazioni e piè di pagina
 \usepackage{fancyhdr}
-% Attiva lo stile di pagina "fancy" come stile predefinito
-\pagestyle{fancy}
-% Svuota intestazione e piè di pagina predefiniti (testa e piedi vuoti), da riempire poi a mano
-\fancyhf{}
 
 % ===============================
 % Units & Symbols
@@ -153,25 +164,16 @@
 \sisetup{
     % Scrive le unità composte con la barra (m/s) invece che con esponenti negativi (m s^-1)
     per-mode=symbol,
-    % Prende font e impostazioni dal testo circostante, così i numeri hanno lo stesso aspetto del testo
-    detect-all
-}
-
-% ===============================
-% Hyperlinks
-% ===============================
-% Link cliccabili nel PDF (indice, riferimenti, citazioni, URL) e segnalibri
-\usepackage{hyperref}
-% Impostazioni dei link
-\hypersetup{
-    % Colora il testo dei link invece di metterlo in un riquadro
-    colorlinks = true,
-    % Colore dei riferimenti interni (capitoli, figure, equazioni)
-    linkcolor  = blue,
-    % Colore delle citazioni bibliografiche
-    citecolor  = blue,
-    % Colore degli indirizzi web
-    urlcolor   = blue
+    % Le righe seguenti fanno sì che numeri e unità prendano font e stile del testo circostante
+    % (sostituiscono la vecchia opzione "detect-all", deprecata nella versione 3 di siunitx)
+    mode=match,
+    propagate-math-font=true,
+    reset-math-version=false,
+    reset-text-family=false,
+    reset-text-series=false,
+    reset-text-shape=false,
+    text-family-to-math=true,
+    text-series-to-math=true
 }
 
 % ===============================
@@ -180,51 +182,42 @@
 % Pacchetto per cambiare l'aspetto dei titoli di capitoli e sezioni
 \usepackage{titlesec}
 
-% Chapters: small "Chapter X", big title, better spacing
 % Formato dei titoli dei capitoli in stile "display" (etichetta e titolo su righe separate):
 % 1) stile base: grassetto
-% 2) etichetta: "Capitolo N" in corpo grande (\chaptername diventa "Capitolo" grazie a babel in italiano)
+% 2) etichetta: "Capitolo N" in corpo grande; \chaptertitlename scrive "Capitolo" nei capitoli
+%    e passa da solo ad "Appendice" dopo il comando \appendix
 % 3) spazio tra etichetta e titolo: 5ex
 % 4) stile del titolo: corpo molto grande
 \titleformat{\chapter}[display]
   {\normalfont\bfseries}
-  {\Large\chaptername\ \thechapter}
+  {\Large\chaptertitlename\ \thechapter}
   {5ex}
   {\huge}
 
 % Aggiunge un punto e uno spazio dopo il numero di sezioni e sottosezioni (es. "2.1. Titolo")
-\titlelabel{\thetitle.\quad} % aggiunge un punto dopo il numero di sezione
+\titlelabel{\thetitle.\quad}
 
-
-% Impostazioni di aspetto per il codice inserito con listings
-\lstset{
-    % Carattere a spaziatura fissa e dimensione piccola
-    basicstyle=\ttfamily\small,
-    % Colore delle parole chiave del linguaggio
-    keywordstyle=\color{blue},
-    % Colore dei commenti nel codice
-    commentstyle=\color{gray},
-    % Colore delle stringhe
-    stringstyle=\color{red},
-    % Numerazione delle righe a sinistra
-    numbers=left,
-    % Dimensione molto piccola per i numeri di riga
-    numberstyle=\tiny,
-    % Riquadro attorno al blocco di codice
-    frame=single,
-    % Va a capo automaticamente se la riga è troppo lunga
-    breaklines=true
-}
+% Impostazioni di aspetto per il codice inserito con listings: disattivate insieme al pacchetto
+% \lstset{
+%     basicstyle=\ttfamily\small,   % carattere a spaziatura fissa e dimensione piccola
+%     keywordstyle=\color{blue},    % colore delle parole chiave del linguaggio
+%     commentstyle=\color{gray},    % colore dei commenti nel codice
+%     stringstyle=\color{red},      % colore delle stringhe
+%     numbers=left,                 % numerazione delle righe a sinistra
+%     numberstyle=\tiny,            % dimensione molto piccola per i numeri di riga
+%     frame=single,                 % riquadro attorno al blocco di codice
+%     breaklines=true               % va a capo automaticamente se la riga è troppo lunga
+% }
 
 % ===============================
 % Marks (chapter/section)
 % ===============================
-
 % Ogni volta che inizia un capitolo, imposta i marcatori dell'intestazione:
-% \rightmark = vuoto (azzera la sezione precedente)
+% \leftmark  = "Capitolo N.  Titolo del capitolo" (es. "Capitolo 1.  Quadro storiografico e metodologico");
+%              nelle appendici diventa "Appendice A.  Titolo" grazie a \chaptertitlename
+% \rightmark = vuoto (azzera la sezione del capitolo precedente)
 % (\markboth imposta insieme il marcatore sinistro e quello destro)
-% \leftmark = "Capitolo N.  Titolo del capitolo" (es. "Capitolo 1.  Quadro storiografico e metodologico")
-\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\quad #1}{}}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptertitlename\ \thechapter.\quad #1}{}}
 
 % Ogni volta che inizia una sezione, aggiorna solo il marcatore destro:
 % \rightmark = "numero. titolo della sezione" (es. "2.1. Le equazioni di Maxwell")
@@ -233,117 +226,61 @@
 \renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
 
 % ===============================
-% Header
+% Stile delle pagine interne ("fancy")
 % ===============================
-% Left: capitolo corrente (il numero di pagina NON sta più qui)
-% Mette nell'intestazione, a sinistra, il marcatore sinistro in corpo piccolo;
-% \nouppercase evita che fancyhdr lo trasformi in maiuscolo
-\fancyhead[L]{\small\nouppercase{\leftmark}}
-
-% ===============================
-% Footer: solo numero di pagina al centro
-% ===============================
-% Mette il numero di pagina al centro del piè di pagina
+% Svuota intestazione e piè di pagina predefiniti, da riempire poi a mano
+\fancyhf{}
+% Intestazione delle pagine pari (E = even), a sinistra: il capitolo corrente
+% \nouppercase evita che fancyhdr trasformi il testo in maiuscolo
+\fancyhead[LE]{\small\nouppercase{\leftmark}}
+% Intestazione delle pagine dispari (O = odd), a destra: la sezione corrente
+\fancyhead[RO]{\small\nouppercase{\rightmark}}
+% Piè di pagina: solo il numero di pagina al centro
 \fancyfoot[C]{\thepage}
-
-% ===============================
-% Lines
-% ===============================
 % Spessore della linea sotto l'intestazione: 0,4 pt
 \renewcommand{\headrulewidth}{0.4pt}
 % Nessuna linea sopra il piè di pagina
 \renewcommand{\footrulewidth}{0pt}
+% Attiva lo stile "fancy" come stile predefinito di tutto il documento
+\pagestyle{fancy}
 
 % ===============================
-% First page of chapters
+% Prima pagina dei capitoli ("plain")
 % ===============================
-% Ridefinisce lo stile "plain", che LaTeX applica da solo alla prima pagina di ogni capitolo
+% LaTeX applica da solo lo stile "plain" alla prima pagina di ogni capitolo (anche senza numero:
+% indice, abstract, bibliografia, ringraziamenti). Lo ridefinisco così: senza intestazione,
+% solo il numero di pagina al centro in basso. Per questo non serve un \thispagestyle a ogni capitolo
 \fancypagestyle{plain}{
-% Svuota intestazione e piè di pagina
-\fancyhf{}
-% Solo il numero di pagina al centro in basso
-\fancyfoot[C]{\thepage}
-% Nessuna linea sotto l'intestazione
-\renewcommand{\headrulewidth}{0pt}
-% Nessuna linea sopra il piè di pagina
-\renewcommand{\footrulewidth}{0pt}
-}
-
-% ===============================
-% Unnumbered chapters
-% ===============================
-% Stile per le pagine dei capitoli senza numero (Abstract, Ringraziamenti, indici):
-% solo numero di pagina in basso, senza intestazione
-\fancypagestyle{chapterstar}{
-% Svuota intestazione e piè di pagina
-\fancyhf{}
-% Numero di pagina al centro in basso
-\fancyfoot[C]{\thepage}
-% Nessuna linea sotto l'intestazione
-\renewcommand{\headrulewidth}{0pt}
-% Nessuna linea sopra il piè di pagina
-\renewcommand{\footrulewidth}{0pt}
-}
-
-% ===============================
-% Prima pagina dei capitoli
-% ===============================
-% Stile per la prima pagina dei capitoli numerati (applicato con \thispagestyle):
-% solo numero di pagina in basso, senza intestazione
-\fancypagestyle{chapterplain}{
-% Svuota intestazione e piè di pagina
-\fancyhf{}
-% Numero di pagina al centro in basso
-\fancyfoot[C]{\thepage}
-% Nessuna linea sotto l'intestazione
-\renewcommand{\headrulewidth}{0pt}
-% Nessuna linea sopra il piè di pagina
-\renewcommand{\footrulewidth}{0pt}
-}
-
-% ===============================
-% Pagine interne dei capitoli
-% ===============================
-% Stile per le pagine interne dei capitoli: sezione corrente in alto, numero di pagina in basso
-\fancypagestyle{chapternum}{
   % Svuota intestazione e piè di pagina
   \fancyhf{}
-
-  % Header: "Capitolo N. Titolo" a sinistra
-  \fancyhead[L]{\nouppercase{\leftmark}}
-
-  % Footer: numero di pagina al centro
+  % Solo il numero di pagina al centro in basso
   \fancyfoot[C]{\thepage}
-
-  % Linea sotto l'intestazione di 0,4 pt
-  \renewcommand{\headrulewidth}{0.4pt}
+  % Nessuna linea sotto l'intestazione
+  \renewcommand{\headrulewidth}{0pt}
   % Nessuna linea sopra il piè di pagina
   \renewcommand{\footrulewidth}{0pt}
 }
 
-
-% ===============================
-% Appendices
-% ===============================
-% Comandi e ambienti per gestire le appendici (ambiente appendices, titoli personalizzabili)
-\usepackage{appendix}
+% Altezza riservata all'intestazione: 15 pt (evita gli avvisi di fancyhdr sull'altezza insufficiente)
+\setlength{\headheight}{15pt}
 
 % ===============================
 % Nomenclature / Acronyms
 % ===============================
-% Pacchetto per creare l'elenco dei simboli (nomenclatura)
-\usepackage{nomencl}
-% Attiva la raccolta delle voci di nomenclatura durante la compilazione
-\makenomenclature
-
+% Elenco dei simboli (nomenclature) e glossario/acronimi: disattivati perché non usati.
+% Per l'elenco dei simboli togliere il % alle due righe di nomencl e al blocco "Nomenclatura"
+% nel documento; per il glossario fare lo stesso con le due righe di glossaries
+% \usepackage{nomencl}
+% \makenomenclature
 % \usepackage[acronym]{glossaries}
 % \makeglossaries
 
 % ===============================
 % PDF Inclusion
 % ===============================
-% Permette di inserire pagine di altri PDF nel documento (\includepdf)
-\usepackage{pdfpages}
+% Permette di inserire pagine di altri PDF nel documento (\includepdf):
+% disattivato perché non usato; togliere il % se serve
+% \usepackage{pdfpages}
 
 % ===============================
 % Line Breaking & Widow Control
@@ -354,15 +291,38 @@
 % ===============================
 % Custom Commands (optional)
 % ===============================
+% Comandi personali, per ora disattivati; togliere il % per usarli:
+% \R        -> scrive il simbolo dei numeri reali (R a doppia barra)
+% \vect{v}  -> scrive un vettore in grassetto
+% \AuthorName, \ThesisTitle, \CourseUniversity -> nome dell'autore, titolo della tesi e corso,
+%              da scrivere una volta sola e richiamare dove servono
 % \newcommand{\R}{\mathbb{R}}
 % \newcommand{\vect}[1]{\boldsymbol{#1}}
-
 % \newcommand{\AuthorName}{\textit{X.Y.Surname}}
 % \newcommand{\ThesisTitle}{Title of Thesis}
 % \newcommand{\CourseUniversity}{BSc/MSc, Course, Department, University of Bologna}
 
-% Altezza riservata all'intestazione: 14 pt (evita gli avvisi di fancyhdr sull'altezza insufficiente)
-\setlength{\headheight}{15pt}
+% ===============================
+% Hyperlinks
+% ===============================
+% Link cliccabili nel PDF (indice, riferimenti, citazioni, URL) e segnalibri.
+% Va caricato per ultimo, dopo gli altri pacchetti, perché ne modifica molti
+\usepackage{hyperref}
+% Impostazioni dei link
+\hypersetup{
+    % Colora il testo dei link invece di metterlo in un riquadro
+    colorlinks = true,
+    % Colore dei riferimenti interni (capitoli, figure, equazioni)
+    linkcolor  = blue,
+    % Colore delle citazioni bibliografiche
+    citecolor  = blue,
+    % Colore degli indirizzi web
+    urlcolor   = blue,
+    % Proprietà del file PDF (visibili in File > Proprietà del lettore PDF, non nel testo)
+    pdftitle   = {Augusto Righi: esplorazione dell'analogia tra onde elettromagnetiche e ottica},
+    pdfauthor  = {Leonardo Amadori},
+    pdflang    = {it}
+}
 
 % ===============================
 % End of Preamble
@@ -371,13 +331,18 @@
 % Inizio del documento vero e proprio: da qui in poi viene stampato il contenuto
 \begin{document}
 
-    %Only for title page 
-%Only for title page
+% ==============================
+% Frontespizio
+% ==============================
 % Rientro della prima riga dei paragrafi: nessuno, per il frontespizio
 \setlength{\parindent}{0pt}
 % Spazio aggiuntivo tra i paragrafi: nessuno, per il frontespizio
 \setlength{\parskip}{0pt}
 
+% Numerazione provvisoria con lettere (A, B) per il frontespizio e il suo retro: non viene stampata,
+% ma evita che queste pagine abbiano lo stesso numero interno (1, 2) delle prime pagine
+% del corpo della tesi, cosa che confonderebbe i link di hyperref
+\pagenumbering{Alph}
 % Inizio del frontespizio: pagina a sé, senza numero
 \begin{titlepage}
 % Centra tutto il contenuto fino a \end{center}
@@ -389,7 +354,7 @@
 % Linea spessa larga quanto il testo, rialzata di 0,5 cm
 \rule[0.5cm]{\textwidth}{0.6mm}\\
 % Nome del corso di laurea, in corpo piccolo e grassetto, su più righe (\\ va a capo)
-{\small\bf Laurea Magistrale in Didattica,\\ Storia ed\\ Epistemologia della Fisica}
+{\small\bfseries Laurea Magistrale in Didattica,\\ Storia ed\\ Epistemologia della Fisica}
 \end{center}
 
 % Spazio verticale di 15 mm
@@ -398,13 +363,13 @@
 % Blocco centrato con il titolo della tesi
 \begin{center}
 % Prima riga del titolo: corpo molto grande, grassetto; [3mm] aggiunge 3 mm di spazio dopo l'a capo
-{\LARGE\bf AUGUSTO RIGHI: ESPLORAZIONE}\\[3mm]
+{\LARGE\bfseries AUGUSTO RIGHI: ESPLORAZIONE}\\[3mm]
 % Seconda riga del titolo
-{\LARGE\bf DELL'ANALOGIA TRA}\\[3mm]
+{\LARGE\bfseries DELL'ANALOGIA TRA}\\[3mm]
 % Terza riga del titolo
-{\LARGE\bf ONDE ELETTROMAGNETICHE}\\[3mm]
+{\LARGE\bfseries ONDE ELETTROMAGNETICHE}\\[3mm]
 % Quarta riga del titolo
-{\LARGE\bf E OTTICA}
+{\LARGE\bfseries E OTTICA}
 \end{center}
 
 % Spazio elastico verticale: spinge ciò che segue in fondo alla pagina
@@ -414,14 +379,14 @@
 \noindent
 % Riquadro a sinistra largo il 47% del testo, allineato in alto, con il relatore
 \begin{minipage}[t]{0.47\textwidth}
-{\large\bf Relatore:\\
+{\large\bfseries Relatore:\\
 Prof. ... ...}
 \end{minipage}
 % Spazio elastico orizzontale: spinge il secondo riquadro verso destra
 \hfill
 % Riquadro a destra, con testo allineato a destra, con il nome del laureando
 \begin{minipage}[t]{0.47\textwidth}\raggedleft
-{\large\bf Presentata da:\\
+{\large\bfseries Presentata da:\\
 Leonardo Amadori}
 \end{minipage}
 
@@ -430,238 +395,235 @@ Leonardo Amadori}
 
 % Blocco centrato con sessione e anno accademico
 \begin{center}
-{\large\bf Sessione\\
+{\large\bfseries Sessione\\
 Anno Accademico 2025/2026}
 \end{center}
 
 % Fine del frontespizio
 \end{titlepage}
-% Inserisce una pagina bianca, senza numero né intestazione, per far iniziare la pagina successiva sul lato destro (dispari)
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
-% Numera le pagine con numeri romani (i, ii, iii...) e riparte da 1: valido per le pagine iniziali
-\pagenumbering{roman} %page numbering is roman letters for this section
+% Parte iniziale della tesi (classe book): pagine numerate con numeri romani (i, ii, iii...)
+% e capitoli senza numero. \frontmatter passa anche alla prossima pagina dispari:
+% il retro del frontespizio resta bianco
+\frontmatter
 % Ripristina il rientro di 15 pt della prima riga dei paragrafi
 \setlength{\parindent}{15pt}
 % Nessuno spazio aggiuntivo tra i paragrafi
 \setlength{\parskip}{0pt}
 
 % ==============================
-% Abstract
+% Abstract in inglese
 % ==============================
+% Sezione disattivata perché la tesi è in italiano; per attivarla togliere il % alle righe seguenti
 % \chapter*{Abstract}
+% \phantomsection
 % \addcontentsline{toc}{chapter}{Abstract}
-% \thispagestyle{chapterstar}
 % \label{abstract_Eng}
 % % \input{Abstract_Eng.tex}
-% \clearpage{\pagestyle{empty}\cleardoublepage} % sezione inattiva perché la tesi è in italiano, ma se vuoi puoi attivarla togliendo il commento
-
 
 % ==============================
-% indice
-% ==============================
-% Stampa l'indice generale (capitoli, sezioni e relativi numeri di pagina)
-\tableofcontents
-% Applica alla pagina dell'indice lo stile con solo il numero di pagina in basso
-\thispagestyle{chapterstar}
-% Chiude la pagina corrente
-\clearpage
-% Torna allo stile "fancy" (con intestazioni) per le pagine successive
-\pagestyle{fancy}
-% Passa alla prossima pagina dispari, inserendo se serve una pagina bianca
-\cleardoublepage
-
-% ==============================
-% Riassunto (abstract in Italiano)
+% Riassunto (abstract in italiano)
 % ==============================
 % Capitolo senza numero intitolato "Abstract" (l'asterisco toglie la numerazione)
 \chapter*{Abstract}
+% Crea un punto di arrivo per il link dell'indice (i capitoli con asterisco non ne hanno uno)
+\phantomsection
 % Aggiunge manualmente la voce "Riassunto" all'indice (il capitolo con asterisco non compare da solo)
 \addcontentsline{toc}{chapter}{Riassunto}
-% Applica a questa pagina lo stile con solo il numero in basso
-\thispagestyle{chapterstar}
 % Etichetta per poter citare questa parte con \ref o \pageref
 \label{abstract_It}
+% File con il testo del riassunto (da attivare quando sarà scritto)
 % \input{Abstract_It.tex}
-% Pagina bianca senza numero né intestazione, per far ripartire sul lato destro (dispari)
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
 % ==============================
-% Lista delle figure
+% Indice
 % ==============================
-% Aggiunge manualmente la voce "List of Figures" all'indice generale
-\addcontentsline{toc}{chapter}{Elenco delle immagini}
-% Stampa l'elenco di tutte le figure con numero di pagina
+% Passa alla prossima pagina dispari: con il pacchetto tocloft l'indice non cambia pagina da solo
+\cleardoublepage
+% Stampa l'indice generale (capitoli, sezioni e relativi numeri di pagina)
+\tableofcontents
+
+% ==============================
+% Elenco delle immagini
+% ==============================
+% Stampa l'elenco di tutte le figure con numero di pagina; la voce "Elenco delle immagini"
+% nell'indice generale la aggiunge da solo il pacchetto tocbibind
+% Passa alla prossima pagina dispari (come per l'indice, con tocloft non avviene da solo;
+% serve anche perché la voce nell'indice riporti la pagina giusta)
+\cleardoublepage
 \listoffigures
-% Applica alla pagina dell'elenco lo stile con solo il numero in basso
-\thispagestyle{chapterstar}
-% Pagina bianca senza numero né intestazione, per far ripartire sul lato destro (dispari)
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
 % ==============================
-% Lista delle tabelle
+% Elenco delle tabelle
 % ==============================
+% Sezione disattivata; togliere il % per stampare l'elenco delle tabelle
+% (anche questa voce verrebbe aggiunta all'indice da tocbibind)
+% \cleardoublepage
 % \listoftables
-% \thispagestyle{chapterstar}
-% \addcontentsline{toc}{chapter}{List of Tables}
-% \clearpage{\pagestyle{empty}\cleardoublepage}
 
 % ==============================
 % Nomenclatura
 % ==============================
+% Sezione disattivata: elenco dei simboli. Per attivarla servono anche le righe di nomencl nel preambolo
 % \chapter*{Nomenclature}
+% \phantomsection
 % \addcontentsline{toc}{chapter}{Nomenclature}
-% \thispagestyle{chapterstar}
 % \label{Nomencla}
 % % \input{Nomenclature}
-% \clearpage{\pagestyle{empty}\cleardoublepage}
 
-% Inizio del corpo principale della tesi (classe book): i numeri di pagina diventano arabi
-\mainmatter % Now Use Arabic numerals for page numbers 
-% Da qui in poi le pagine usano lo stile "chapternum": sezione corrente in alto, numero di pagina in basso
-\pagestyle{chapternum} % uso lo stile di intestazione per le pagine interne dei capitoli, con il numero di pagina al centro del piè di pagina
+% Corpo principale della tesi (classe book): pagine numerate con numeri arabi, che ripartono da 1,
+% e capitoli numerati. \mainmatter passa anche alla prossima pagina dispari
+\mainmatter
 
-% Numera le pagine con numeri arabi (1, 2, 3...) e riparte da 1
-\pagenumbering{arabic}
+% NOTA SULLE ETICHETTE DEI CAPITOLI
+% Il \label di un capitolo deve stare subito dopo il suo \chapter: per i capitoli scritti in file
+% separati si trova quindi dentro il file (es. \label{chap:quadro_storiografico_e_metodologico}).
+% Scritto qui, prima dell'\include, prenderebbe il numero dell'oggetto numerato precedente.
 
 % ==============================
 % Introduzione
 % ==============================
-% \chapter{Introduction}
-\thispagestyle{chapterplain}
-\label{chap:introduzione}
-\include{capitoli/00_introduzione/00_introduzione} % INTRODUZIONE DA ALTRO FILE
-\clearpage{\pagestyle{empty}\cleardoublepage}
+% Il titolo (\chapter) e l'etichetta stanno dentro il file dell'introduzione.
+% \include inizia il file su una pagina nuova e permette, se serve, di compilare
+% solo alcuni capitoli con \includeonly
+\include{capitoli/00_introduzione/00_introduzione}
 
 % ==============================
 % Capitolo 1: Quadro storiografico e metodologico
 % ==============================
-% \chapter{Contesto Storico}
-\thispagestyle{chapterplain}
-\label{chap:quadro_storiografico}
-\include{capitoli/01_contesto_storico/01_quadro_storiografico_e_metodologico} 
-\clearpage{\pagestyle{empty}\cleardoublepage}
+% Titolo ed etichetta dentro il file del capitolo
+\include{capitoli/01_contesto_storico/01_quadro_storiografico_e_metodologico}
 
 % ==============================
 % Capitolo 2: Storia delle onde elettromagnetiche e ruolo di Augusto Righi
 % ==============================
-% \chapter{Storia delle onde elettromagnetiche e ruolo di Augusto Righi}
-\thispagestyle{chapterplain}
-\label{chap:storia_onde_em}
+% Titolo ed etichetta dentro il file del capitolo
 \include{capitoli/02_storia_em_Righi/02_storia_em_Righi}
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
 % ==============================
-% Capitolo 3: ottica delle oscillazioni elettriche
+% Capitolo 3: Ottica delle oscillazioni elettriche
 % ==============================
-
-\thispagestyle{chapterplain}
-\label{chap:Ottica_oscillazioni}
-\include{capitoli/03_ottica_oscillazioni_elettriche/03_ottica_oscillazioni_elettriche}
-% \clearpage{\pagestyle{empty}\cleardoublepage}
-\include{capitoli/03_ottica_oscillazioni_elettriche/esperienza_38_riflessione/esperienza_38_riflessione}
-
-\include{capitoli/03_ottica_oscillazioni_elettriche/esperienza_45_rifrazione/esperienza_45_rifrazione}
+% Qui si usa \input invece di \include: \include chiude la pagina prima e dopo il file,
+% quindi ogni esperienza inizierebbe su una pagina nuova. Con \input le esperienze
+% proseguono di seguito come sezioni del capitolo 3
+% Testo introduttivo del capitolo 3 (titolo ed etichetta dentro il file)
+\input{capitoli/03_ottica_oscillazioni_elettriche/03_ottica_oscillazioni_elettriche}
+% Esperienza §38 di Righi: riflessione
+\input{capitoli/03_ottica_oscillazioni_elettriche/esperienza_38_riflessione/esperienza_38_riflessione}
+\clearpage
+% Esperienza §45 di Righi: rifrazione
+\input{capitoli/03_ottica_oscillazioni_elettriche/esperienza_45_rifrazione/esperienza_45_rifrazione}
 
 % ==============================
 % Capitolo 4: Tra storico e contemporaneo
-% ==============================	
-
+% ==============================
+% Titolo del capitolo (scritto qui perché il file del capitolo non esiste ancora)
 \chapter{Tra storico e contemporaneo}
-\thispagestyle{chapterplain}
+% Etichetta del capitolo, subito dopo \chapter
 \label{chap:tra_storico_contemporaneo}
+% File con il testo del capitolo (da attivare quando sarà scritto)
 % \input{Chapter4}
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
-% % ==============================
-% % nuovo capitolo
-% % ==============================
+% ==============================
+% Capitolo di riserva
+% ==============================
+% Modello per un eventuale capitolo in più: togliere il % per usarlo
 % \chapter{Results and Discussion}
-% \thispagestyle{chapterplain}
 % \label{chap:results}
 % % \input{Chapter5}
-% \clearpage{\pagestyle{empty}\cleardoublepage}
-
 
 % ==============================
 % Conclusioni
 % ==============================
+% Titolo del capitolo delle conclusioni
 \chapter{Conclusioni}
-\thispagestyle{chapterplain}
+% Etichetta del capitolo, subito dopo \chapter
 \label{chap:conclusion}
+% File con il testo delle conclusioni (da attivare quando sarà scritto)
 % \input{Conclusion}
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
 % ==============================
 % Appendici
 % ==============================
-% \appendix passa alla numerazione con lettere (Appendice A, B, ...):
-% in questo modo \ref{...} stampa la lettera corretta.
+% \appendix passa alla numerazione con lettere (Appendice A, B, ...): in questo modo
+% \ref{...} stampa la lettera corretta, e \chaptertitlename (usato nel formato dei titoli
+% e nelle intestazioni) scrive "Appendice" al posto di "Capitolo"
 \appendix
-% Il formato dei capitoli usa \chaptername: lo ridefinisco, così nei titoli e nelle
-% intestazioni compare "Appendice A" invece di "Capitolo A"
-\renewcommand{\chaptername}{Appendice}
+
 % ==============================
-% Appendice A 
+% Appendice A: Teoria delle onde elettromagnetiche
 % ==============================
+% Titolo dell'appendice
 \chapter{Teoria delle onde elettromagnetiche}
-\thispagestyle{chapterplain}
+% Etichetta dell'appendice, subito dopo \chapter
 \label{chap:appendice_onde}
 % \input al posto di \include: \include fa un \clearpage prima del file e
 % lascerebbe il titolo del capitolo da solo su una pagina
 \input{capitoli/appendice/teoria_onde_em/teoria_onde_em}
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
 % ==============================
-% Appendice B
+% Appendice B: Relazione tra induttanza, capacità e frequenza di oscillazione
 % ==============================
-
-% relazione tra induttanza, capacità e frequenza di oscillazione
+% Titolo dell'appendice
 \chapter{Relazione tra induttanza, capacità e frequenza di oscillazione}
-\thispagestyle{chapterplain}
+% Etichetta dell'appendice, subito dopo \chapter
 \label{chap:appendice_oscill}
+% Testo dell'appendice (\input per lo stesso motivo dell'Appendice A)
 \input{capitoli/appendice/oscillatore_frequenza/oscillatore_frequenza}
-\clearpage{\pagestyle{empty}\cleardoublepage}
-    
-\pagestyle{plain}
-\cleardoublepage
-\setcounter{page}{1}
-\renewcommand{\thepage}{B\arabic{page}}
 
 % ==============================
-% Appendice C
+% Appendice C: Ottica
 % ==============================
-
-% relazione tra induttanza, capacità e frequenza di oscillazione
+% Titolo dell'appendice
 \chapter{Ottica}
-\thispagestyle{chapterplain}
+% Etichetta dell'appendice, subito dopo \chapter
 \label{chap:appendice_ottica}
-\input{capitoli/appendice/ottica/ottica.tex}
-\clearpage{\pagestyle{empty}\cleardoublepage}
-    
-\pagestyle{plain}
-\cleardoublepage
-\setcounter{page}{1}
-\renewcommand{\thepage}{B\arabic{page}}
+% Testo dell'appendice: leggi dell'ottica usate per descrivere le esperienze del capitolo 3
+\input{capitoli/appendice/ottica/ottica}
+
+% ==============================
+% Appendice D: Matematica
+% ==============================
+% Titolo dell'appendice
+
+\chapter{Matematica}
+
+\label{chap:appendice_matematica}
+
+\input{capitoli/appendice/matematica/matematica}
+
+% Parte finale della tesi (classe book): gli eventuali capitoli successivi non hanno numero.
+% La numerazione delle pagine prosegue normalmente
+\backmatter
 
 
 % ==============================
 % Bibliografia
 % ==============================
-\bibliographystyle{ieeetr}
-\addcontentsline{toc}{chapter}{Bibliografia}
+% Stile della bibliografia: "plain" ordina le voci in ordine alfabetico di autore
+% e le numera di conseguenza ([1], [2], ...).
+% Per numerarle invece nell'ordine in cui vengono citate, usare \bibliographystyle{ieeetr}
+\bibliographystyle{plain}
 % \nocite{*} % questo comando serve a mostrare in bibliografia anche le fonti che non vengono direttamente citate
+% Stampa la bibliografia prendendo le voci dal file bibliografia.bib; la voce "Bibliografia"
+% nell'indice la aggiunge da solo il pacchetto tocbibind, con la pagina e il link corretti
 \bibliography{bibliografia}
 
 % ==============================
 % Ringraziamenti
 % ==============================
-\pagestyle{chapterstar}
+% Stile "plain" anche per le pagine successive alla prima: solo il numero di pagina, senza intestazione
+\pagestyle{plain}
+% Capitolo senza numero intitolato "Ringraziamenti"
 \chapter*{Ringraziamenti}
+% Crea un punto di arrivo per il link dell'indice
+\phantomsection
+% Aggiunge manualmente la voce "Ringraziamenti" all'indice
 \addcontentsline{toc}{chapter}{Ringraziamenti}
-\thispagestyle{chapterstar}
+% Etichetta per poter citare questa parte con \ref o \pageref
 \label{ringraziamenti}
+% File con il testo dei ringraziamenti (da attivare quando sarà scritto)
 % \input{Acknowledgment}
-\clearpage{\pagestyle{empty}\cleardoublepage}
 
+% Fine del documento: tutto ciò che viene scritto dopo questa riga viene ignorato
 \end{document}

@@ -21,7 +21,7 @@ Le leggi in questione sono le due leggi della riflessione dell'ottica geometrica
     \end{equation}
 \end{enumerate}
 
-Per una trattazione più tecnica della legge di riflessione si rimanda all'appendice \ref{app:riflessione}.
+\noindent Per una trattazione più tecnica della legge di riflessione si rimanda all'Appendice~\ref{app:riflessione}.
 % ---------------------------------------------------------------------
 \paragraph{Esperimenti pregressi a cui fa riferimento}
 % ---------------------------------------------------------------------
@@ -40,13 +40,16 @@ Le esperienze a cui Righi si riferisce sono quelle descritte da Hertz nella memo
 Sezione~\ref{sec:maxwell_hertz}.} \cite[pp.~172--185]{hertz1893electric}. Hertz poneva il conduttore primario nella
 linea focale di uno specchio cilindrico parabolico, ottenuto piegando una lastra di zinco di $2 \times 2$~m: alto 2~m,
 con 1,2~m di apertura, 0,7~m di profondità e 12,5~cm di distanza focale; un secondo specchio identico conteneva il
-conduttore secondario \cite[pp.~174--176]{hertz1893electric}. Le onde avevano una lunghezza di circa 66~cm, perché
-Hertz aveva trovato nodi distanti 33~cm l'uno dall'altro \cite[p.~175]{hertz1893electric}.
+conduttore secondario \cite[pp.~174--176]{hertz1893electric}. 
 
-Ragionando in 2-D, la sezione dello specchio di Hertz è una parabola (Fig.~\ref{fig:specchio_hertz}). Ponendo
-l'origine nel vertice e l'asse $x$ lungo l'asse dello specchio, la parabola con distanza focale $f$ ha equazione
+Le onde avevano una lunghezza di circa 66~cm: davanti a una parete metallica Hertz aveva trovato nodi distanti circa
+33~cm l'uno dall'altro (33~cm, 65~cm, 98~cm), e in un'onda stazionaria due nodi consecutivi distano mezza lunghezza
+d'onda \cite[p.~175]{hertz1893electric}.
+
+La sezione dello specchio di Hertz è una parabola (Fig.~\ref{fig:specchio_hertz}). Ragionando in due dimensioni, ponendo
+l'origine nel vertice e l'asse $x$ lungo l'asse dello specchio (per comodità di visualizzazione), la parabola con distanza focale $f$ ha equazione
 \begin{equation}
-    x = \frac{y^2}{4f} ,
+    x = \frac{y^2}{4f},
     \label{eq:parabola_hertz}
 \end{equation}
 e il fuoco, dove si trova il conduttore primario, è nel punto $(f, 0)$. Con $f = 12{,}5$~cm e apertura $D = 120$~cm
@@ -62,7 +65,7 @@ risulta che:
         \label{eq:arco_parabola}
     \end{equation}
     cioè circa 2~m, la larghezza della lastra di zinco che Hertz piegò per costruire lo specchio;
-    \item il bordo dello specchio è visto dal fuoco sotto un angolo $\psi$, misurato a partire dall'asse nel verso di
+    \item il bordo dello specchio è visto dal fuoco sotto un angolo $\psi$ (Fig.~\ref{fig:specchio_hertz}), misurato a partire dall'asse nel verso di
     uscita delle onde, dato da
     $\tan\psi = \dfrac{D/2}{h - f} = \dfrac{60}{59{,}5}$, da cui $\psi \approx 45^\circ$.
     Il conduttore primario si trova quindi in profondità dentro lo specchio, che lo avvolge quasi completamente.
@@ -81,11 +84,12 @@ risulta che:
         % fuoco e conduttore primario
         \fill (\f,0) circle (4pt);
         \node[above left] at (\f,0.1) {$F$};
-        % raggi: dal fuoco alla parabola, poi paralleli all'asse
-        \foreach \y in {-5,-3,3,5} {
-            \draw[->] (\f,0) -- ({\y*\y/(4*\f)},\y);
-            \draw[->] ({\y*\y/(4*\f)},\y) -- (10.5,\y);
-        }
+        % segmento dal fuoco al bordo superiore dello specchio (7,2; 6)
+        \draw[thick] (\f,0) -- (7.2,\a);
+        \fill (7.2,\a) circle (2.5pt);
+        % angolo psi tra l'asse e il segmento fuoco-bordo (circa 45 gradi)
+        \draw (\f+1.6,0) arc (0:45.2:1.6);
+        \node at ({\f+2.2*cos(22.6)},{2.2*sin(22.6)}) {$\psi$};
         % quota dell'apertura D
         \draw[<->] (11.5,-\a) -- (11.5,\a) node[midway, right] {$D = 120$~cm};
         \draw[densely dotted] (7.2,\a) -- (11.7,\a);
@@ -101,8 +105,9 @@ risulta che:
         % vertice
         \node[left] at (0,0) {$V$};
     \end{tikzpicture}
-    \caption{Sezione dello specchio cilindrico parabolico di Hertz: il conduttore primario è nel fuoco $F$ e i raggi
-    riflessi escono paralleli all'asse. Dati da \cite[pp.~174--175]{hertz1893electric}.}
+    \caption{Sezione dello specchio cilindrico parabolico di Hertz, con il conduttore primario nel fuoco $F$. Dal fuoco
+    il bordo dello specchio è visto sotto un angolo $\psi \approx 45^\circ$ rispetto all'asse. Dati da
+    \cite[pp.~174--175]{hertz1893electric}.}
     \label{fig:specchio_hertz}
 \end{figure}
 
@@ -114,7 +119,7 @@ riflessione su un conduttore, subisce un'inversione di fase pari a mezza lunghez
 si rinforzano quindi quando
 \begin{equation}
     2f + \frac{\lambda}{2} = \lambda
-    \quad \Longrightarrow \quad
+    \quad \Longleftrightarrow \quad
     f = \frac{\lambda}{4} ,
     \label{eq:fuoco_quarto_onda}
 \end{equation}
@@ -126,7 +131,7 @@ abbandonò questo criterio, perché l'effetto dell'onda diretta diminuisce rapid
 distanza focale più comoda per la costruzione dell'oscillatore \cite[p.~7]{righi1897ottica}.
 
 La Tabella~\ref{tab:specchi_hertz_righi} mette a confronto gli specchi di Hertz e quelli sferici usati da Righi nel
-\S~38, esprimendo le dimensioni anche in unità della lunghezza d'onda.
+\S~38.
 
 \begin{table}[htbp]
     \centering
@@ -138,23 +143,20 @@ La Tabella~\ref{tab:specchi_hertz_righi} mette a confronto gli specchi di Hertz 
         Apertura $D$                      & 120~cm                        & 44~cm                  \\
         Distanza focale $f$               & 12,5~cm                       & 18,6~cm                \\
         Profondità $h$                    & 72~cm                         & 7,2~cm                 \\
-        $D/\lambda$                       & 1,8                           & 4,2                    \\
-        $f/\lambda$                       & 0,19                          & 1,75                   \\
         \bottomrule
     \end{tabular}
     \caption{Confronto tra gli specchi di Hertz \cite[pp.~174--175]{hertz1893electric} e gli specchi sferici del \S~38
-    \cite[p.~131]{righi1897ottica}. La profondità dello specchio sferico è $h = R - \sqrt{R^2 - (D/2)^2}$, con
-    $R = 37{,}2$~cm.}
+    \cite[p.~131]{righi1897ottica}.}
     \label{tab:specchi_hertz_righi}
 \end{table}
 
 Lo specchio di Hertz è molto profondo e avvolge la sorgente, ma è largo meno di due lunghezze d'onda; quello di Righi è
-poco profondo e lascia la sorgente fuori dalla calotta, ma è largo più di quattro lunghezze d'onda. È questo secondo
-rapporto a determinare quanto il fascio sia ben definito, come si vede dalla stima~\eqref{eq:diffrazione_specchio}.
+poco profondo e lascia la sorgente fuori dalla calotta, ma è largo più di quattro lunghezze d'onda. È la larghezza
+dello specchio, rapportata alla lunghezza d'onda, a determinare quanto il fascio sia ben definito, come si vede dalla stima~\eqref{eq:diffrazione_specchio}.
 
-Per la riflessione, Hertz affiancò i due specchi con gli assi convergenti verso un punto distante circa 3~m e vi pose
-una parete piana di zinco, di $2 \times 2$~m, ugualmente inclinata rispetto ai due assi. Ottenne così un vivace flusso
-di scintille, che cessava ruotando la parete di circa $15^\circ$ da una parte o dall'altra: la riflessione è dunque
+Per la riflessione, Hertz affiancò i due specchi con gli assi convergenti verso un punto distante circa 3~m e pose su una parete
+una lastra piana di zinco di $2 \times 2$~m, ugualmente inclinata rispetto ai due assi. Ottenne così un vivace flusso
+di scintille, che cessava ruotando la lastra di circa $15^\circ$ da una parte o dall'altra: la riflessione è dunque
 regolare e non diffusa \cite[p.~179]{hertz1893electric}. In una seconda disposizione il fascio veniva riflesso a
 $45^\circ$ verso una stanza attigua, attraverso una porta; bastava ruotare la superficie riflettente di circa $10^\circ$
 per far sparire le scintille, da cui Hertz concluse che gli angoli di incidenza e di riflessione sono
@@ -202,7 +204,7 @@ Nel fuoco di uno specchio Righi colloca l'oscillatore~II, nel fuoco dell'altro u
 
 Il confronto con lo specchio di Hertz (Tabella~\ref{tab:specchi_hertz_righi}) mostra perché Righi insistesse sulla
 riduzione della lunghezza d'onda: l'apertura degli specchi sferici vale circa quattro lunghezze d'onda, contro meno di
-due per lo specchio di Hertz. Poiché l'apertura angolare di un fascio limitato per
+due per lo specchio di Hertz. Poiché la semiapertura angolare di un fascio limitato per
 diffrazione è dell'ordine di
 \begin{equation}
     \theta \approx 1{,}22\,\frac{\lambda}{D} \approx 1{,}22 \cdot \frac{10{,}6~\text{cm}}{44~\text{cm}}
@@ -258,9 +260,9 @@ soddisfa la~\eqref{eq:legge-riflessione} è proprio l'asse dello specchio del ri
         \draw[very thick] ($(C2)+(280:1.2)$) arc (280:350:1.2);
         % oscillatore e risonatore nei fuochi
         \fill ($(A)+(45:0.6)$) circle (2.5pt);
-        \node[above left] at ($(A)+(45:0.6)+(-0.05,0.05)$) {oscillatore II};
+        \node[above left] at ($(A)+(45:0.6)+(-0.0,0.2)$) {oscillatore II};
         \fill ($(B)+(135:0.6)$) circle (2.5pt);
-        \node[above right] at ($(B)+(135:0.6)+(0.05,0.05)$) {risonatore II};
+        \node[above right] at ($(B)+(135:0.6)+(0.0,0.2)$) {risonatore II};
         \node[below left] at ($(A)+(225:0.1)$) {specchio $1$};
         \node[below right] at ($(B)+(315:0.1)$) {specchio $2$};
     \end{tikzpicture}
@@ -287,7 +289,7 @@ trattato: una tavoletta su cui un disco graduato girevole regge il corpo in esam
 risonatore. Precisa inoltre che tale sostegno «\textit{torna comodo}» anche per le esperienze sulla riflessione e
 sulla rifrazione descritte più avanti \cite[pp.~99--100]{righi1897ottica}. È quindi possibile che anche in questa
 disposizione la lastra fosse orientata su quel disco graduato; si tratta però di un'ipotesi, perché il testo
-del~\S~38 non lo afferma. Inoltre, con gli specchi sferici distanti cinque o sei metri, è difficile che oscillatore e
+del~\S~38 non lo riporta. Inoltre, con gli specchi sferici distanti cinque o sei metri, è difficile che oscillatore e
 risonatore stessero sul banco della fig.~3. Il disco graduato e il braccio mobile compaiono esplicitamente solo nel
 \S~39, dove Righi colloca il risonatore sul braccio mobile in modo che formi con la direzione delle radiazioni incidenti
 un angolo pari a $180^\circ - 2i$ \cite[p.~135]{righi1897ottica}.
@@ -318,7 +320,8 @@ contatto reciproco. Righi conclude:
     \cite[p.~132]{righi1897ottica}
 \end{quote}
 
-Con gli apparecchi~I le scintille si vedono con un tubo lungo tre o quattro volte la distanza massima alla quale
+Con gli apparecchi~II l'effetto sul risonatore è vivissimo anche con un tubo lungo quanto lo permette il locale,
+mentre con gli apparecchi~I le scintille si vedono con un tubo lungo tre o quattro volte la distanza massima alla quale
 cessano senza il tubo; Righi ne deduce che, con apparecchi più grandi, le radiazioni potrebbero essere guidate a
 distanze molto superiori a quelle raggiungibili in aria libera \cite[pp.~132--133]{righi1897ottica}. Il tubo può
 anche essere curvo o formato da tratti rettilinei uniti ad angoli ottusi, e in tal caso l'esperienza somiglia a quella
@@ -332,13 +335,12 @@ per il modo fondamentale ($\mathrm{TE}_{11}$) vale
     \qquad p'_{11} \approx 1{,}841 ,
     \label{eq:taglio_guida}
 \end{equation}
-dove $p'_{11}$ è il primo zero della derivata della funzione di Bessel $J_1$.
-% TODO: aggiungere la citazione di un manuale per la formula della guida d'onda circolare.
+dove $p'_{11}$ è il primo zero della derivata della funzione di Bessel $J_1$ \cite{pozar2012microwave}.
 Per le onde dell'oscillatore~II ($\lambda = 10{,}6$~cm) il tubo doveva dunque avere un diametro di almeno
 $10{,}6/1{,}71 \approx 6{,}2$~cm.
 
 Righi ricorda infine che il fisico austriaco Viktor von Lang ha sfruttato questa esperienza per misurare la lunghezza
-d'onda dei suoi oscillatori \cite{vonlang1896interferenz}. Nell'apparato di von Lang un tubo a pareti conduttrici si
+d'onda dei suoi oscillatori \cite[p.~430]{vonlang1896interferenz}. Nell'apparato di von Lang un tubo a pareti conduttrici si
 biforca in due rami piegati a U, di lunghezza variabile come i tubi di un cannocchiale, che poi si ricongiungono in un
 unico tubo contenente un rivelatore del tipo usato da Lodge: l'apparecchio «\textit{imita fedelmente quello ben noto di
 Quincke, che serve per l'interferenza delle onde sonore}» \cite[p.~133]{righi1897ottica}. Righi ne critica però
@@ -408,5 +410,6 @@ Sezione~\ref{sec:analogia_scienza} \cite{Shelley2019, melandri2023analogia}.
 Le esperienze di Hertz richiamate da Righi mostrano anche un limite di questa analogia. Lo schermo di fili paralleli
 si comporta come una lamina di tormalina per la parte di radiazione che trasmette; ma mentre la tormalina assorbe la
 parte che non trasmette, lo schermo di fili la riflette. L'analogia, osserva Hertz, è quindi limitata alla parte
-trasmessa del raggio \cite[p.~181]{hertz1893electric}. È un esempio concreto di quella «parziale somiglianza» tra le
-leggi di due campi con cui Maxwell definiva l'analogia fisica \cite{maxwell1855faraday}.
+trasmessa del raggio \cite[p.~181]{hertz1893electric}. È un esempio concreto di quella somiglianza parziale
+(\textit{partial similarity}) tra le leggi di due campi con cui Maxwell definiva l'analogia fisica
+\cite{maxwell1855faraday}.
