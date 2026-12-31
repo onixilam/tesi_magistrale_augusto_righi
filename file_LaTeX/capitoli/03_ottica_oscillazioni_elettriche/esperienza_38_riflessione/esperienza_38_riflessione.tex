@@ -39,7 +39,7 @@ Le esperienze a cui Righi si riferisce sono quelle descritte da Hertz nella memo
 (1888), raccolta in \textit{Electric Waves}\footnote{Sulla raccolta \textit{Electric Waves} si veda la
 Sezione~\ref{sec:maxwell_hertz}.} \cite[pp.~172--185]{hertz1893electric}. Hertz poneva il conduttore primario nella
 linea focale di uno specchio cilindrico parabolico, ottenuto piegando una lastra di zinco di $2 \times 2$~m: alto 2~m,
-con 1,2~m di apertura, 0,7~m di profondità e 12,5~cm di distanza focale; un secondo specchio identico conteneva il
+con 1.2~m di apertura, 0.7~m di profondità e 12.5~cm di distanza focale; un secondo specchio identico conteneva il
 conduttore secondario \cite[pp.~174--176]{hertz1893electric}. 
 
 Le onde avevano una lunghezza di circa 66~cm: davanti a una parete metallica Hertz aveva trovato nodi distanti circa
@@ -52,12 +52,12 @@ l'origine nel vertice e l'asse $x$ lungo l'asse dello specchio (per comodità di
     x = \frac{y^2}{4f},
     \label{eq:parabola_hertz}
 \end{equation}
-e il fuoco, dove si trova il conduttore primario, è nel punto $(f, 0)$. Con $f = 12{,}5$~cm e apertura $D = 120$~cm
+e il fuoco, dove si trova il conduttore primario, è nel punto $(f, 0)$. Con $f = 12.5$~cm e apertura $D = 120$~cm
 risulta che:
 \begin{itemize}
     \item la profondità dello specchio è
-    $h = \dfrac{(D/2)^2}{4f} = \dfrac{(60~\text{cm})^2}{4 \cdot 12{,}5~\text{cm}} = 72~\text{cm}$,
-    in accordo con i 0,7~m indicati da Hertz;
+    $h = \dfrac{(D/2)^2}{4f} = \dfrac{(60~\text{cm})^2}{4 \cdot 12.5~\text{cm}} = 72~\text{cm}$,
+    in accordo con i 0.7~m indicati da Hertz;
     \item la lunghezza dell'arco di parabola tra i due bordi è
     \begin{equation}
         s = \int_{-D/2}^{D/2} \sqrt{1 + \left(\frac{\mathrm{d}x}{\mathrm{d}y}\right)^2}\,\mathrm{d}y
@@ -67,7 +67,7 @@ risulta che:
     cioè circa 2~m, la larghezza della lastra di zinco che Hertz piegò per costruire lo specchio;
     \item il bordo dello specchio è visto dal fuoco sotto un angolo $\psi$ (Fig.~\ref{fig:specchio_hertz}), misurato a partire dall'asse nel verso di
     uscita delle onde, dato da
-    $\tan\psi = \dfrac{D/2}{h - f} = \dfrac{60}{59{,}5}$, da cui $\psi \approx 45^\circ$.
+    $\tan\psi = \dfrac{D/2}{h - f} = \dfrac{60}{59.5}$, da cui $\psi \approx 45^\circ$.
     Il conduttore primario si trova quindi in profondità dentro lo specchio, che lo avvolge quasi completamente.
 \end{itemize}
 
@@ -75,7 +75,7 @@ risulta che:
     \centering
     \begin{tikzpicture}[scale=0.55, >={Stealth[length=2.5mm]}]
         % unita' di disegno: 1 = 10 cm
-        \def\f{1.25}   % distanza focale (12,5 cm)
+        \def\f{1.25}   % distanza focale (12.5 cm)
         \def\a{6}      % semiapertura (60 cm)
         % sezione parabolica dello specchio
         \draw[very thick, domain=-\a:\a, samples=100, variable=\y] plot ({\y*\y/(4*\f)}, \y);
@@ -84,7 +84,7 @@ risulta che:
         % fuoco e conduttore primario
         \fill (\f,0) circle (4pt);
         \node[above left] at (\f,0.1) {$F$};
-        % segmento dal fuoco al bordo superiore dello specchio (7,2; 6)
+        % segmento dal fuoco al bordo superiore dello specchio (7.2; 6)
         \draw[thick] (\f,0) -- (7.2,\a);
         \fill (7.2,\a) circle (2.5pt);
         % angolo psi tra l'asse e il segmento fuoco-bordo (circa 45 gradi)
@@ -100,7 +100,7 @@ risulta che:
         \draw[densely dotted] (7.2,-\a) -- (7.2,-7.2);
         % quota della distanza focale f
         \draw[<->] (0,-0.9) -- (\f,-0.9);
-        \node[left] at (-0.1,-0.9) {$f = 12{,}5$~cm};
+        \node[left] at (-0.1,-0.9) {$f = 12.5$~cm};
         \draw[densely dotted] (\f,0) -- (\f,-1.1);
         % vertice
         \node[left] at (0,0) {$V$};
@@ -124,7 +124,7 @@ si rinforzano quindi quando
     \label{eq:fuoco_quarto_onda}
 \end{equation}
 mentre per $f \to 0$ le due onde sono in opposizione di fase e si annullano. Con $\lambda \approx 66$~cm, il valore
-$\lambda/4$ sarebbe circa 16,5~cm: i 12,5~cm scelti da Hertz ($f \approx 0{,}19\,\lambda$) sono un compromesso tra
+$\lambda/4$ sarebbe circa 16.5~cm: i 12.5~cm scelti da Hertz ($f \approx 0.19\,\lambda$) sono un compromesso tra
 concentrazione dell'azione e rinforzo dell'onda diretta. Anche Righi, all'inizio delle sue ricerche, cercava di dare ai
 riflettori una distanza focale pari a un quarto o a tre quarti della lunghezza d'onda, per lo stesso motivo; poi
 abbandonò questo criterio, perché l'effetto dell'onda diretta diminuisce rapidamente con la distanza, e scelse la
@@ -139,10 +139,10 @@ La Tabella~\ref{tab:specchi_hertz_righi} mette a confronto gli specchi di Hertz 
         \toprule
                                          & Hertz (cilindrico parabolico) & Righi, \S~38 (sferico) \\
         \midrule
-        Lunghezza d'onda $\lambda$        & $\approx 66$~cm               & 10,6~cm                \\
+        Lunghezza d'onda $\lambda$        & $\approx 66$~cm               & 10.6~cm                \\
         Apertura $D$                      & 120~cm                        & 44~cm                  \\
-        Distanza focale $f$               & 12,5~cm                       & 18,6~cm                \\
-        Profondità $h$                    & 72~cm                         & 7,2~cm                 \\
+        Distanza focale $f$               & 12.5~cm                       & 18.6~cm                \\
+        Profondità $h$                    & 72~cm                         & 7.2~cm                 \\
         \bottomrule
     \end{tabular}
     \caption{Confronto tra gli specchi di Hertz \cite[pp.~174--175]{hertz1893electric} e gli specchi sferici del \S~38
@@ -175,13 +175,13 @@ permette di piegare il cammino delle radiazioni, e basta variarne poco l'orienta
 
 Righi descrive la sua esperienza come «\textit{analoga a quelle, che si sogliono ripetere nei corsi per mostrare la
 riflessione del suono e del calor raggiante}» \cite[p.~131]{righi1897ottica}, e per realizzarla usa proprio gli
-strumenti di quelle lezioni: due specchi sferici concavi di metallo, con 44~cm di diametro e 18,6~cm di distanza
+strumenti di quelle lezioni: due specchi sferici concavi di metallo, con 44~cm di diametro e 18.6~cm di distanza
 focale ($f$).
 
 Gli specchi non sono semisfere, ma calotte sferiche. Ragionando in due dimensioni (Fig.~\ref{fig:specchio_concavo}),
 dalla relazione tra distanza focale e raggio di curvatura e dalla trigonometria si ottiene che:
 \begin{itemize}
-    \item il raggio di curvatura dello specchio è $R = 2f = 37{,}2$~cm;
+    \item il raggio di curvatura dello specchio è $R = 2f = 37.2$~cm;
     \item il semiangolo di apertura della calotta è $\alpha = \arcsin\left(\dfrac{D/2}{R}\right) \approx 36^\circ$.
 \end{itemize}
 
@@ -195,10 +195,10 @@ dalla relazione tra distanza focale e raggio di curvatura e dalla trigonometria 
 Nel fuoco di uno specchio Righi colloca l'oscillatore~II, nel fuoco dell'altro un risonatore~II
 \cite[p.~131]{righi1897ottica}:
 \begin{itemize}
-    \item \textbf{Oscillatore II}: oscillatore a quattro sfere, con le due sfere centrali, del diametro di 3,75~cm,
+    \item \textbf{Oscillatore II}: oscillatore a quattro sfere, con le due sfere centrali, del diametro di 3.75~cm,
     immerse nell'olio di vaselina \cite[pp.~4, 28]{righi1897ottica};
-    \item \textbf{Risonatore II}: striscia d'argento depositata su vetro, lunga 3,6~cm e larga 0,2~cm, interrotta da
-    un sottile taglio in cui scoccano le scintille; la lunghezza d'onda corrispondente è $\lambda = 10{,}6$~cm
+    \item \textbf{Risonatore II}: striscia d'argento depositata su vetro, lunga 3.6~cm e larga 0.2~cm, interrotta da
+    un sottile taglio in cui scoccano le scintille; la lunghezza d'onda corrispondente è $\lambda = 10.6$~cm
     \cite[p.~28]{righi1897ottica}.
 \end{itemize}
 
@@ -207,8 +207,8 @@ riduzione della lunghezza d'onda: l'apertura degli specchi sferici vale circa qu
 due per lo specchio di Hertz. Poiché la semiapertura angolare di un fascio limitato per
 diffrazione è dell'ordine di
 \begin{equation}
-    \theta \approx 1{,}22\,\frac{\lambda}{D} \approx 1{,}22 \cdot \frac{10{,}6~\text{cm}}{44~\text{cm}}
-    \approx 0{,}29~\text{rad} \approx 17^\circ ,
+    \theta \approx 1.22\,\frac{\lambda}{D} \approx 1.22 \cdot \frac{10.6~\text{cm}}{44~\text{cm}}
+    \approx 0.29~\text{rad} \approx 17^\circ ,
     \label{eq:diffrazione_specchio}
 \end{equation}
 con onde di 10~cm specchi di dimensioni ordinarie da laboratorio producono già fasci abbastanza ben definiti, mentre
@@ -331,13 +331,13 @@ In termini moderni il tubo metallico è una \textbf{guida d'onda}. Un tubo condu
 $D$ trasmette un'onda soltanto se la sua lunghezza d'onda è inferiore a una lunghezza d'onda di taglio $\lambda_c$;
 per il modo fondamentale ($\mathrm{TE}_{11}$) vale
 \begin{equation}
-    \lambda_c = \frac{\pi D}{p'_{11}} \approx 1{,}71\,D ,
-    \qquad p'_{11} \approx 1{,}841 ,
+    \lambda_c = \frac{\pi D}{p'_{11}} \approx 1.71\,D ,
+    \qquad p'_{11} \approx 1.841 ,
     \label{eq:taglio_guida}
 \end{equation}
 dove $p'_{11}$ è il primo zero della derivata della funzione di Bessel $J_1$ \cite{pozar2012microwave}.
-Per le onde dell'oscillatore~II ($\lambda = 10{,}6$~cm) il tubo doveva dunque avere un diametro di almeno
-$10{,}6/1{,}71 \approx 6{,}2$~cm.
+Per le onde dell'oscillatore~II ($\lambda = 10.6$~cm) il tubo doveva dunque avere un diametro di almeno
+$10.6/1.71 \approx 6.2$~cm.
 
 Righi ricorda infine che il fisico austriaco Viktor von Lang ha sfruttato questa esperienza per misurare la lunghezza
 d'onda dei suoi oscillatori \cite[p.~430]{vonlang1896interferenz}. Nell'apparato di von Lang un tubo a pareti conduttrici si
@@ -360,10 +360,10 @@ dell'oscillatore \cite[p.~133]{righi1897ottica}.
 %    propagarsi;
 %  - i tubi da 59 mm hanno lambda_c ~ 101 mm: le onde passano;
 %  - in guida un cilindro dielettrico altera la costante di propagazione piu'
-%    che in aria libera. Con gli indici di Righi (paraffina 1,48; zolfo 1,87)
-%    il modello prevede indici "apparenti" di circa 1,72-1,76 (paraffina) e
-%    2,25-2,33 (zolfo), vicini a quelli misurati da von Lang (1,65-1,73 e
-%    2,33-2,37). Per lo stesso motivo la lunghezza d'onda di von Lang sarebbe
+%    che in aria libera. Con gli indici di Righi (paraffina 1.48; zolfo 1.87)
+%    il modello prevede indici "apparenti" di circa 1.72-1.76 (paraffina) e
+%    2.25-2.33 (zolfo), vicini a quelli misurati da von Lang (1.65-1.73 e
+%    2.33-2.37). Per lo stesso motivo la lunghezza d'onda di von Lang sarebbe
 %    una lunghezza d'onda in guida (lambda libera ~ 63-66 mm).
 % ---------------------------------------------------------------------
 

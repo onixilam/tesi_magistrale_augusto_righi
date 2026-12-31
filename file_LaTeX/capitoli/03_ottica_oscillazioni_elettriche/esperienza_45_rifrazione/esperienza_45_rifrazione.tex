@@ -19,14 +19,14 @@ Righi apre il paragrafo richiamando «\textit{l'esperienza classica di Hertz col
 \cite[p.~153]{righi1897ottica}, descritta nella memoria \textit{On Electric Radiation}
 \cite[pp.~181--182]{hertz1893electric}. Per verificare se le onde si rifrangono passando dall'aria a un altro
 isolante, Hertz fece costruire un grande prisma di pece dura, un materiale simile all'asfalto. La base era un
-triangolo isoscele con lati di 1,2~m e angolo rifrangente di circa $30^\circ$; il prisma era alto 1,5~m e pesava
-circa 600~kg, tanto che dovette essere costruito in tre pezzi sovrapposti, alti 0,5~m ciascuno: la pece fu colata in
+triangolo isoscele con lati di 1.2~m e angolo rifrangente di circa $30^\circ$; il prisma era alto 1.5~m e pesava
+circa 600~kg, tanto che dovette essere costruito in tre pezzi sovrapposti, alti 0.5~m ciascuno: la pece fu colata in
 tre casse di legno a forma di cuneo, che vennero lasciate attorno al materiale
 \cite[p.~181]{hertz1893electric} \cite[pp.~39, 43]{bryant1988heinrich}.
 
-Lo specchio dell'oscillatore era posto a 2,6~m dal prisma, con il fascio diretto verso una delle facce sotto un
+Lo specchio dell'oscillatore era posto a 2.6~m dal prisma, con il fascio diretto verso una delle facce sotto un
 angolo di incidenza di $25^\circ$; due schermi conduttori impedivano alle onde di raggiungere il risonatore per altre
-vie. Lo specchio del risonatore veniva spostato lungo una circonferenza di 2,5~m di raggio centrata sul prisma. Nella
+vie. Lo specchio del risonatore veniva spostato lungo una circonferenza di 2.5~m di raggio centrata sul prisma. Nella
 direzione del raggio incidente non si avevano scintille, perché il prisma proiettava un'ombra completa; le scintille
 comparivano spostando lo specchio verso la base del prisma, a partire da una deviazione di circa $11^\circ$,
 raggiungevano il massimo intorno a $22^\circ$ e cessavano intorno a $34^\circ$ \cite[p.~182]{hertz1893electric}.
@@ -35,10 +35,10 @@ Hertz ricavò l'indice di rifrazione considerando la deviazione di $22^\circ$ co
 Con la~\eqref{eq:deviazione_minima} si ottiene infatti
 \begin{equation}
     n = \frac{\sin\left(\dfrac{30^\circ + 22^\circ}{2}\right)}{\sin\left(\dfrac{30^\circ}{2}\right)}
-      = \frac{\sin 26^\circ}{\sin 15^\circ} \approx 1{,}69 ,
+      = \frac{\sin 26^\circ}{\sin 15^\circ} \approx 1.69 ,
 \end{equation}
 il valore riportato da Hertz, che lo confronta con l'indice dei materiali simili alla pece per la luce, compreso tra
-1,5 e 1,6. Hertz stesso avverte però di non dare importanza né all'entità né al segno di questa differenza, perché il
+1.5 e 1.6. Hertz stesso avverte però di non dare importanza né all'entità né al segno di questa differenza, perché il
 metodo non era preciso e il materiale era impuro \cite[p.~182]{hertz1893electric}. Poiché il quadrato dell'indice di
 rifrazione è la costante dielettrica relativa del materiale (Appendice~\ref{app:rifrazione}), Bryant osserva che
 quella di Hertz fu anche la prima misura di una costante dielettrica con onde di questa lunghezza
@@ -54,9 +54,40 @@ ammise però che la paraffina sarebbe stata la scelta migliore \cite[pp.~145, 14
 
 Per ricevere le onde da un punto e farle convergere in un altro senza aberrazione, Lodge e Howard costruirono una
 coppia di lenti piano-iperboliche: la prima rende parallele le onde emesse dall'oscillatore posto nel suo fuoco, la
-seconda le concentra nel proprio. Le lenti erano cilindriche, per adattarsi alla forma lineare dell'oscillatore, e
-Lodge mostra che la sezione della faccia curva deve essere un'iperbole con eccentricità uguale all'indice di
-rifrazione, per il quale assunse il valore 1,7 misurato da Hertz \cite[pp.~145--146]{lodge1889lenses}. Ciascuna lente
+seconda le concentra nel proprio.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{immagini/fig_2_lodge_lenti_iperboliche.png}
+    \caption{Costruzione di Lodge per la faccia curva della lente piano-iperbolica: il raggio emesso dalla sorgente
+    $S$ con inclinazione $\theta$ incide sulla curva con angolo $\theta + \phi$ e, rifratto con angolo $\phi$, prosegue
+    parallelo all'asse; $f$ è la distanza tra la sorgente e il vertice della curva \cite[p.~146, fig.~2]{lodge1889lenses}.}
+    \label{fig:lodge_costruzione_iperbole}
+\end{figure}
+
+Al fine di ottenere la rifrazione senza aberrazioni è necessario avere delle lenti dalla forma particolare. 
+La forma si ricava risolvendo le tre seguenti equazioni, che si basano 
+sulla figura due (Fig. \ref{fig:lodge_costruzione_iperbole}) dell'articolo:
+\begin{subequations}
+    \label{eq:lodge}
+    \begin{align}
+        \mu &= \frac{\sin(\theta + \phi)}{\sin\phi} ,
+        \label{eq:lodge_snell} \\
+        y &= (x + f)\tan\theta ,
+        \label{eq:lodge_raggio} \\
+        \frac{\mathrm{d}y}{\mathrm{d}x} &= \cot\phi .
+        \label{eq:lodge_pendenza}
+    \end{align}
+\end{subequations}
+
+Risolvendo le~\eqref{eq:lodge} (per la trattazione completa rimando all'appendice \ref{app:lente_iperbolica}) e imponendo che $\theta$ e $x$ si annullino insieme, cioè che nel vertice della
+curva sia $r = f$, Lodge ottiene
+\begin{equation}
+    r = \frac{f\,(\mu - 1)}{\mu\cos\theta - 1} ,
+    \label{eq:lodge_iperbole}
+\end{equation}
+dove $r$ è la distanza dalla sorgente: è l'equazione polare di un'iperbole con un fuoco nella sorgente ed
+eccentricità uguale all'indice di rifrazione $\mu$, per il quale Lodge assunse il valore 1.7 misurato da Hertz
+\cite[pp.~145--146]{lodge1889lenses}. Le lenti erano cilindriche, per adattarsi alla forma lineare dell'oscillatore. Ciascuna lente
 era alta circa 85~cm, larga 90~cm e spessa 21~cm, e pesava oltre 150~kg; una delle due, a causa della fluidità della
 pece, si deformò e finì per crollare \cite[pp.~147--148, 156]{lodge1889lenses}. L'oscillatore emetteva onde lunghe
 circa 1~m, valore confermato da Howard con un'esperienza di onde stazionarie, che diede 101~cm
@@ -66,17 +97,72 @@ posizione migliore per l'oscillatore risultò a 51~cm, segno che l'indice era st
 
 Le due lenti, con le facce piane affacciate a 180~cm di distanza, producevano tra loro un fascio sensibilmente
 parallelo: alla superficie della seconda lente, a 250~cm dall'oscillatore, le scintille erano intense quanto quelle
-prodotte dall'onda diretta a 100~cm. Oltre la seconda lente Howard osservò un cono convergente dai bordi netti e un
+prodotte dall'onda diretta a 100~cm (Fig. \ref{fig:lenti_lodge_schema}). 
+
+\begin{figure}[htbp]
+    \centering
+    % unita' di disegno: 1 = 10 cm (dati di Lodge e Howard)
+    \begin{tikzpicture}[scale=0.42, >={Stealth[length=2mm]}]
+        \def\f{4.1}     % distanza tra il fuoco e il vertice della faccia curva (41 cm)
+        \def\n{1.7}     % indice di rifrazione della pece = eccentricita' dell'iperbole
+        \def\t{2.1}     % spessore massimo della lente, dal vertice alla faccia piana (21 cm)
+        \def\d{18}      % distanza tra le facce piane delle due lenti (180 cm)
+        \def\tm{35.8}   % angolo (visto dal fuoco) a cui la faccia curva incontra la faccia piana
+        % ascisse delle facce piane delle due lenti e del secondo fuoco (il primo fuoco e' nell'origine)
+        \pgfmathsetmacro{\xpa}{\f+\t}
+        \pgfmathsetmacro{\xpb}{\f+\t+\d}
+        \pgfmathsetmacro{\xF}{2*\f+2*\t+\d}
+        % semiapertura delle lenti (circa 45 cm)
+        \pgfmathsetmacro{\ym}{\f*(\n-1)/(\n*cos(\tm)-1)*sin(\tm)}
+        % lente 1: faccia curva (ramo d'iperbole con fuoco in F1) e faccia piana
+        \draw[thick, domain=-\tm:\tm, samples=80, variable=\a]
+            plot ({\f*(\n-1)/(\n*cos(\a)-1)*cos(\a)}, {\f*(\n-1)/(\n*cos(\a)-1)*sin(\a)})
+            -- (\xpa,\ym) -- (\xpa,-\ym) -- cycle;
+        % lente 2: simmetrica della lente 1, con fuoco in F2
+        \draw[thick, domain=-\tm:\tm, samples=80, variable=\a]
+            plot ({\xF-\f*(\n-1)/(\n*cos(\a)-1)*cos(\a)}, {\f*(\n-1)/(\n*cos(\a)-1)*sin(\a)})
+            -- (\xpb,\ym) -- (\xpb,-\ym) -- cycle;
+        % raggi: da F1 alla faccia curva; dentro le lenti e tra le lenti paralleli all'asse; convergenti in F2
+        \foreach \a in {-30,-12,12,30} {
+            \pgfmathsetmacro{\r}{\f*(\n-1)/(\n*cos(\a)-1)}
+            \pgfmathsetmacro{\px}{\r*cos(\a)}
+            \pgfmathsetmacro{\py}{\r*sin(\a)}
+            \draw (0,0) -- (\px,\py);
+            \draw[->] (\px,\py) -- ({\xpa+\d/2},\py);
+            \draw ({\xpa+\d/2},\py) -- (\xF-\px,\py) -- (\xF,0);
+        }
+        % fuochi: oscillatore in F1, risonatore in F2
+        \fill (0,0) circle (4pt) node[left=2pt] {$F_1$};
+        \node[anchor=south east] at (-0.2,0.5) {oscillatore};
+        \fill (\xF,0) circle (4pt) node[right=2pt] {$F_2$};
+        \node[anchor=south west] at (\xF+0.2,0.5) {risonatore};
+        % quote: distanza focale (41 cm) e distanza tra le facce piane (180 cm)
+        \draw[<->] (0,-6) -- (\f,-6) node[midway, below] {41~cm};
+        \draw[densely dotted] (0,-0.4) -- (0,-6.3);
+        \draw[densely dotted] (\f,-0.2) -- (\f,-6.3);
+        \draw[<->] (\xpa,-6) -- (\xpb,-6) node[midway, below] {180~cm};
+        \draw[densely dotted] (\xpa,-\ym) -- (\xpa,-6.3);
+        \draw[densely dotted] (\xpb,-\ym) -- (\xpb,-6.3);
+        \draw[<->] (\xF-\f,-6) -- (\xF,-6) node[midway, below] {41~cm};
+        \draw[densely dotted] (\xF-\f,-0.2) -- (\xF-\f,-6.3);
+        \draw[densely dotted] (\xF,-0.4) -- (\xF,-6.3);
+    \end{tikzpicture}
+    \caption{Schema delle due lenti piano-iperboliche di Lodge e Howard: le onde emesse dall'oscillatore nel fuoco
+    $F_1$ escono dalla prima lente parallele all'asse e la seconda lente le fa convergere nel fuoco $F_2$, dove si trova il risonatore
+    \cite[pp.~145--148, 155--156]{lodge1889lenses}.}
+    \label{fig:lenti_lodge_schema}
+\end{figure}
+
+Oltre la seconda lente Howard osservò un cono convergente dai bordi netti e un
 fuoco abbastanza ben definito, nel quale però l'intensità non era sensibilmente maggiore che sulla superficie
 della lente; la distanza massima alla quale si vedevano scintille passò da 120~cm senza lenti a 450~cm con le lenti
 \cite[pp.~157--159]{lodge1889lenses}. Gli autori concludono che i loro risultati confermano l'identità della
 radiazione elettrica e della luce, e li presentano come una lieve estensione delle ricerche di Hertz
 \cite[p.~160]{lodge1889lenses}.
 
-La sintesi di Righi, «\textit{qualche indizio di convergenza}», è dunque riduttiva rispetto all'articolo, nel quale la
-convergenza è data per certa; coglie però un limite reale dell'esperienza, cioè l'assenza di un vero aumento
-d'intensità nel fuoco. Su questo limite si tornerà più avanti, confrontando la lente di Lodge e Howard con quella di
-Righi.
+La sintesi di Righi, «\textit{qualche indizio di convergenza}», sembra dunque riduttiva rispetto all'articolo, nel quale la
+convergenza è data per certa; però coglie un limite reale dell'esperienza, cioè l'assenza di un vero aumento
+d'intensità nel fuoco (su questo limite specifico si tornerà più avanti). 
 
 % ---------------------------------------------------------------------
 \paragraph{Set up sperimentale 1: il prisma}
@@ -97,22 +183,22 @@ di incidenza e non richiede di cercare la deviazione minima \cite[pp.~153--154]{
 I risultati sono tre \cite[p.~154]{righi1897ottica}:
 \begin{itemize}
     \item con prismi di zolfo e di paraffina gli indici risultano poco diversi da quelli misurati con il metodo
-    d'interferenza del \S~24, cioè 1,43 per la paraffina e 1,87 per lo zolfo \cite[p.~90]{righi1897ottica};
-    \item un prisma di pece greca dà $n = 1{,}6$;
-    \item con uno stesso prisma, usando successivamente gli apparecchi~I, II e III, cioè onde lunghe da 2,6 a
+    d'interferenza del \S~24, cioè 1.43 per la paraffina e 1.87 per lo zolfo \cite[p.~90]{righi1897ottica};
+    \item un prisma di pece greca dà $n = 1.6$;
+    \item con uno stesso prisma, usando successivamente gli apparecchi~I, II e III, cioè onde lunghe da 2.6 a
     20~cm, Righi non trova alcun indizio di dispersione: le piccole differenze osservate sono minori degli errori
     di misura.
 \end{itemize}
 
 Il confronto tra il prisma di Hertz e quelli di Righi mostra di nuovo il guadagno ottenuto riducendo la lunghezza
-d'onda: la faccia del prisma di Hertz, larga 1,2~m, valeva meno di due lunghezze d'onda, mentre un prisma da ottica,
-largo pochi centimetri, vale già qualche lunghezza d'onda degli apparecchi~I ($\lambda = 2{,}6$~cm).
+d'onda: la faccia del prisma di Hertz, larga 1.2~m, valeva meno di due lunghezze d'onda, mentre un prisma da ottica,
+largo pochi centimetri, vale già qualche lunghezza d'onda degli apparecchi~I ($\lambda = 2.6$~cm).
 
-L'assenza di dispersione merita un commento. Secondo la~\eqref{eq:relazione_maxwell}, l'indice di rifrazione per le
+Un piccolo appunto riguardo l'assenza di dispersione. Secondo la~\eqref{eq:relazione_maxwell}, l'indice di rifrazione per le
 onde elettriche è legato alla costante dielettrica, e in generale dipende dalla frequenza. Nell'intervallo di
 lunghezze d'onda esplorato da Righi la paraffina e lo zolfo non mostrano variazioni apprezzabili; la differenza
-compare invece confrontando le onde elettriche con la luce. Per lo zolfo, Righi nota che il suo valore 1,87 è minore
-della media degli indici ottici misurati da Schrauf, 2,06, «\textit{come era a prevedersi}»
+compare invece confrontando le onde elettriche con la luce. Per lo zolfo, Righi nota che il suo valore 1.87 è minore
+della media degli indici ottici misurati da Schrauf, 2.06, «\textit{come era a prevedersi}»
 \cite[p.~90]{righi1897ottica}: per le onde molto più lunghe della luce l'indice è minore.
 
 % ---------------------------------------------------------------------
@@ -121,10 +207,10 @@ della media degli indici ottici misurati da Schrauf, 2,06, «\textit{come era a 
 
 Un blocco di paraffina a facce parallele, spesso circa 20~cm e attraversato dalle onde con un'incidenza di
 $45^\circ$, deve spostare il fascio parallelamente a sé stesso \cite[p.~154]{righi1897ottica}. Con
-la~\eqref{eq:spostamento_lastra}, assumendo $n = 1{,}43$, si ha $\sin r = \sin 45^\circ / 1{,}43$, cioè
-$r \approx 29{,}6^\circ$, e
+la~\eqref{eq:spostamento_lastra}, assumendo $n = 1.43$, si ha $\sin r = \sin 45^\circ / 1.43$, cioè
+$r \approx 29.6^\circ$, e
 \begin{equation}
-    s = 20~\text{cm} \cdot \frac{\sin(45^\circ - 29{,}6^\circ)}{\cos 29{,}6^\circ} \approx 6~\text{cm} ,
+    s = 20~\text{cm} \cdot \frac{\sin(45^\circ - 29.6^\circ)}{\cos 29.6^\circ} \approx 6~\text{cm} ,
 \end{equation}
 il valore indicato da Righi. L'esperienza lo conferma: con il risonatore posto esattamente di fronte all'oscillatore,
 l'interposizione della paraffina affievolisce le scintille, che riprendono la vivacità iniziale spostando
@@ -142,14 +228,61 @@ arco di iperbole con eccentricità uguale all'indice di rifrazione (Appendice~\r
 
 Passa poi a lenti piano-convesse di paraffina e di zolfo di rivoluzione, e osserva che in pratica una lente con la
 faccia convessa sferica si comporta come una con il profilo iperbolico; con le lenti sferiche, scrive,
-«\textit{l'esperienza rassomiglia di piú alla corrispondente esperienza ottica}» \cite[p.~155]{righi1897ottica}. La
-lente descritta ha 32~cm di diametro, è spessa circa 7~cm al centro e ha 50~cm di distanza focale. I dati sono
-coerenti con le relazioni dell'Appendice~\ref{app:rifrazione}: dalla~\eqref{eq:raggio_calotta} il raggio di curvatura è
+«\textit{l'esperienza rassomiglia di piú alla corrispondente esperienza ottica}» \cite[p.~155]{righi1897ottica}. 
+
+La lente descritta ha 32~cm di diametro, è spessa circa 7~cm al centro e 
+ha 50~cm di distanza focale (per questioni di scala non è stato riportato nello schema di Fig. \ref{fig:lente_sferica_righi}).
+
+\begin{figure}[htbp]
+    \centering
+    % unita' di disegno: 1 = 1 cm (lente di paraffina di Righi, in scala)
+    \begin{tikzpicture}[x=0.22cm, y=0.22cm, >={Stealth[length=2mm]}]
+        \def\R{21.8}    % raggio di curvatura della faccia convessa
+        \def\h{7}       % spessore al centro
+        \def\a{16}      % semiapertura (D/2)
+        % semiangolo della calotta, visto dal centro di curvatura C
+        \pgfmathsetmacro{\al}{asin(\a/\R)}
+        % asse ottico
+        \draw[dashed] (-2.5,0) -- (26,0);
+        % sezione della lente: faccia sferica (centro C = (R,0)) e faccia piana (x = h)
+        \draw[thick] (\h,\a) arc (180-\al:180+\al:\R) -- cycle;
+        % centro di curvatura e raggio R verso il bordo della lente
+        \fill (\R,0) circle (3pt) node[below right] {$C$};
+        \draw (\R,0) -- (\h,\a) node[midway, above right] {$R$};
+        % segmento R - h, dalla faccia piana al centro di curvatura
+        \draw[<->] (\h,-1.5) -- (\R,-1.5) node[midway, below] {$R-h$};
+        % quota del diametro D
+        \draw[<->] (-4,-\a) -- (-4,\a) node[pos=0.75, left] {$D$};
+        \draw[densely dotted] (-4.3,\a) -- (\h,\a);
+        \draw[densely dotted] (-4.3,-\a) -- (\h,-\a);
+        % quota dello spessore h
+        \draw[<->] (0,-19) -- (\h,-19) node[midway, below] {$h$};
+        \draw[densely dotted] (0,-0.3) -- (0,-19.3);
+        \draw[densely dotted] (\h,-\a) -- (\h,-19.3);
+        % vertice della faccia convessa
+        \node[above left] at (0,0) {$V$};
+    \end{tikzpicture}
+    \caption{Schema della Sezione della lente sferica di Righi, in scala: diametro $D = 32$~cm, spessore al centro
+    $h \approx 7$~cm, raggio di curvatura $R \approx 21.8$~cm, centro di curvatura $C$
+    \cite[p.~155]{righi1897ottica}.}
+    \label{fig:lente_sferica_righi}
+\end{figure}
+
+Per ricavare il raggio di curvatura ($R$) basta applicare il teorema di Pitagora, impostando
+l'equazione: $R^2 = (D/2)^2 + (R-h)^2$ (fare riferimento alla Fig.~\ref{fig:lente_sferica_righi}): 
 \begin{equation}
-    R = \frac{(16~\text{cm})^2 + (7~\text{cm})^2}{2 \cdot 7~\text{cm}} \approx 21{,}8~\text{cm} ,
+    \begin{aligned}
+        R^2 &= \left(\frac{D}{2}\right)^2 + (R-h)^2 \\
+            &= \left(\frac{D}{2}\right)^2 + R^2 - 2Rh + h^2 , \\
+        2Rh &= \left(\frac{D}{2}\right)^2 + h^2 , \\
+        R   &= \frac{(D/2)^2 + h^2}{2h}
+             = \frac{(16~\text{cm})^2 + (7~\text{cm})^2}{2 \cdot 7~\text{cm}}
+             \approx 21.8~\text{cm} .
+    \end{aligned}
+    \label{eq:raggio_lente_righi}
 \end{equation}
-e con la~\eqref{eq:lente_pianoconvessa} e l'indice della paraffina, $n = 1{,}43$, si ottiene
-$f = R/(n-1) \approx 51$~cm. Con lo zolfo ($n = 1{,}87$) la stessa lente avrebbe una distanza focale di circa 25~cm:
+Con la~\eqref{eq:lente_pianoconvessa} e l'indice della paraffina, $n = 1.43$, si ottiene
+$f = R/(n-1) \approx 51$~cm. Con lo zolfo ($n = 1.87$) la stessa lente avrebbe una distanza focale di circa 25~cm:
 la lente da 50~cm è dunque, con ogni probabilità, quella di paraffina.
 
 Un risonatore senza riflettore, tenuto in mano e mosso al di là della lente, dà scintille vivaci quando si trova
@@ -157,15 +290,15 @@ dentro il cono delle radiazioni rifratte, che ha per base la lente e per vertice
 divergente che prosegue oltre il fuoco, e le scintille sono più vive vicino al fuoco che vicino alla lente. Le
 scintille, però, non cessano subito quando il risonatore esce dal cono, e Righi attribuisce questo fatto alla
 diffrazione \cite[p.~155]{righi1897ottica}. Una stima lo conferma: una lente di diametro $D$ non può concentrare le
-onde in una regione più piccola di circa $1{,}22\,\lambda f/D$; con gli apparecchi~II ($\lambda = 10{,}6$~cm) si ha
+onde in una regione più piccola di circa $1.22\,\lambda f/D$; con gli apparecchi~II ($\lambda = 10.6$~cm) si ha
 \begin{equation}
-    1{,}22 \cdot \frac{10{,}6~\text{cm} \cdot 50~\text{cm}}{32~\text{cm}} \approx 20~\text{cm} ,
+    1.22 \cdot \frac{10.6~\text{cm} \cdot 50~\text{cm}}{32~\text{cm}} \approx 20~\text{cm} ,
 \end{equation}
 cioè una macchia focale paragonabile alle dimensioni della lente stessa.
 
 Lo stesso ragionamento spiega il limite dell'esperienza di Lodge e Howard. La loro lente era larga circa 90~cm, con
 onde lunghe circa 100~cm: meno di una lunghezza d'onda, contro le circa tre lunghezze d'onda della lente di Righi
-($32/10{,}6 \approx 3$). Con un rapporto $D/\lambda$ così piccolo la diffrazione domina, e la lente non può
+($32/10.6 \approx 3$). Con un rapporto $D/\lambda$ così piccolo la diffrazione domina, e la lente non può
 concentrare le onde in una regione più piccola di sé stessa: è ciò che Howard osservò, trovando nel fuoco
 un'intensità non maggiore che sulla superficie della lente \cite[p.~158]{lodge1889lenses}. Ridurre la lunghezza
 d'onda, anche qui, significa rendere l'esperienza davvero simile a quella ottica.

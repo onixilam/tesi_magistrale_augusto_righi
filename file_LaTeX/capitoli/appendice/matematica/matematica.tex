@@ -2,12 +2,48 @@
 \label{app:arco_parabola}
 % =====================================================================
 
-Si considera la parabola con vertice nell'origine, asse coincidente con l'asse $x$ e distanza focale $f$:
+Si considera la parabola con vertice nell'origine (Fig. \ref{fig:app_arco_parabola}), asse coincidente con l'asse $x$ e distanza focale $f$:
 \begin{equation}
     x = \frac{y^2}{4f} .
 \end{equation}
 Si vuole ricavare la lunghezza $s$ dell'arco compreso tra i punti di ordinata $y = -D/2$ e $y = D/2$, simmetrici
 rispetto all'asse, dove $D$ è l'apertura dell'arco.
+
+\begin{figure}[htbp]
+    \centering
+    % parabola x = y^2/(4f) con f = 12.5 e apertura D = 120 (unita' di disegno: 1 = 0.065 cm)
+    \begin{tikzpicture}[x=0.065cm, y=0.065cm, >={Stealth[length=2mm]}]
+        \def\f{12.5}    % distanza focale
+        \def\ya{15}     % ordinata dell'estremo inferiore del tratto evidenziato
+        \def\yb{45}     % ordinata dell'estremo superiore del tratto evidenziato
+        % coordinate x degli estremi del tratto, dall'equazione della parabola
+        \pgfmathsetmacro{\xa}{\ya*\ya/(4*\f)}
+        \pgfmathsetmacro{\xb}{\yb*\yb/(4*\f)}
+        % assi cartesiani
+        \draw[->] (-8,0) -- (110,0) node[below left] {$x$};
+        \draw[->] (0,-70) -- (0,72) node[below left] {$y$};
+        % arco di parabola tra y = -D/2 e y = D/2
+        \draw[thick, domain=-60:60, samples=100, variable=\y] plot ({\y*\y/(4*\f)}, \y);
+        % estremi dell'arco e quota dell'apertura D
+        \draw[densely dotted] (72,60) -- (88,60);
+        \draw[densely dotted] (72,-60) -- (88,-60);
+        \draw[<->] (85,-60) -- (85,60) node[pos=0.75, right] {$D$};
+        % triangolo rettangolo sul tratto evidenziato: cateti Delta x e Delta y, ipotenusa Delta s
+        \draw[dashed] (\xa,\ya) -- (\xb,\ya) node[midway, below] {$\Delta x$};
+        \draw[dashed] (\xb,\ya) -- (\xb,\yb) node[midway, right] {$\Delta y$};
+        \draw[very thick] (\xa,\ya) -- (\xb,\yb);
+        \node[below right] at ({(\xa+\xb)/2},{(\ya+\yb)/2}) {$\Delta s$};
+        % estremi del tratto
+        \fill (\xa,\ya) circle (1.5pt);
+        \fill (\xb,\yb) circle (1.5pt);
+        % vertice della parabola
+        \node[below left] at (0,0) {$O$};
+    \end{tikzpicture}
+    \caption{Arco di parabola $x = y^2/(4f)$ compreso tra $y = -D/2$ e $y = D/2$. Un tratto dell'arco è approssimato
+    dal segmento $\Delta s$, ipotenusa del triangolo rettangolo di cateti $\Delta x$ e $\Delta y$; il tratto è
+    ingrandito per chiarezza.}
+    \label{fig:app_arco_parabola}
+\end{figure}
 
 \paragraph{Dalla curva all'integrale}\mbox{}\par
 
@@ -61,53 +97,308 @@ rispetto all'asse, dove $D$ è l'apertura dell'arco.
         s = 2\int_{0}^{D/2} \sqrt{1 + \left(\frac{y}{2f}\right)^2}\;\mathrm{d}y .
     \end{equation}
 
-    \item \textbf{Funzioni iperboliche.} Per eliminare la radice si usano il seno e il coseno iperbolici,
+    \item \textbf{Cambio di variabile lineare.} Si pone $a = y/(2f)$, da cui $\mathrm{d}y = 2f\,\mathrm{d}a$. Per
+    $y = 0$ si ha $a = 0$; per $y = D/2$ si ha $a = A$, con
     \begin{equation}
-        \sinh t = \frac{e^{t} - e^{-t}}{2} , \qquad \cosh t = \frac{e^{t} + e^{-t}}{2} ,
+        A = \frac{D}{4f} .
     \end{equation}
-    che soddisfano le relazioni
+    L'integrale diventa
     \begin{equation}
-        \begin{gathered}
-            \cosh^2 t - \sinh^2 t = 1 , \qquad
-            \frac{\mathrm{d}}{\mathrm{d}t}\sinh t = \cosh t , \\
-            \cosh^2 t = \frac{1 + \cosh 2t}{2} , \qquad
-            \sinh 2t = 2\sinh t\cosh t .
-        \end{gathered}
-        \label{eq:app_iperboliche}
+        s = 4f\int_{0}^{A} \sqrt{1 + a^2}\;\mathrm{d}a .
+        \label{eq:app_arco_ridotto}
     \end{equation}
 
-    \item \textbf{Cambio di variabile.} Si pone
+    \item \textbf{Integrazione per parti.} Si indica con $I$ la primitiva $\int \sqrt{1 + a^2}\,\mathrm{d}a$ e si
+    integra per parti, scegliendo $\sqrt{1 + a^2}$ come fattore da derivare e $1$ come fattore da integrare. Poiché
     \begin{equation}
-        \frac{y}{2f} = \sinh t , \qquad\text{cioè}\qquad y = 2f\sinh t , \qquad \mathrm{d}y = 2f\cosh t\;\mathrm{d}t .
+        \frac{\mathrm{d}}{\mathrm{d}a}\sqrt{1 + a^2} = \frac{a}{\sqrt{1 + a^2}} ,
     \end{equation}
-    Per la prima delle~\eqref{eq:app_iperboliche} la radice diventa $\sqrt{1 + \sinh^2 t} = \cosh t$.
-
-    \item \textbf{Nuovi estremi.} Per $y = 0$ si ha $t = 0$; per $y = D/2$ si ha $\sinh t = D/(4f)$. Indicando questo
-    valore con $T$,
+    si ottiene
     \begin{equation}
-        \sinh T = \frac{D}{4f} , \qquad \cosh T = \sqrt{1 + \left(\frac{D}{4f}\right)^2} .
+        I = a\sqrt{1 + a^2} - \int \frac{a^2}{\sqrt{1 + a^2}}\;\mathrm{d}a .
     \end{equation}
 
-    \item \textbf{Integrale nella nuova variabile.} Sostituendo:
+    \item \textbf{Ricomparsa di $I$.} Scrivendo $a^2 = (1 + a^2) - 1$, l'integrale rimasto si spezza in due:
     \begin{equation}
-        s = 2\int_{0}^{T} \cosh t \cdot 2f\cosh t\;\mathrm{d}t = 4f\int_{0}^{T} \cosh^2 t\;\mathrm{d}t .
+        \int \frac{a^2}{\sqrt{1 + a^2}}\;\mathrm{d}a
+        = \int \sqrt{1 + a^2}\;\mathrm{d}a - \int \frac{\mathrm{d}a}{\sqrt{1 + a^2}}
+        = I - \int \frac{\mathrm{d}a}{\sqrt{1 + a^2}} .
+    \end{equation}
+    Sostituendo, $I$ compare in entrambi i membri:
+    \begin{equation}
+        I = a\sqrt{1 + a^2} - I + \int \frac{\mathrm{d}a}{\sqrt{1 + a^2}} ,
+    \end{equation}
+    da cui, portando $I$ a primo membro e dividendo per $2$,
+    \begin{equation}
+        I = \frac{1}{2}\left[a\sqrt{1 + a^2} + \int \frac{\mathrm{d}a}{\sqrt{1 + a^2}}\right] .
+        \label{eq:app_arco_parti}
     \end{equation}
 
-    \item \textbf{Integrazione.} Con la terza delle~\eqref{eq:app_iperboliche}:
+    \item \textbf{Integrale di tabella.} L'integrale rimasto è
     \begin{equation}
-        \int_{0}^{T} \cosh^2 t\;\mathrm{d}t
-        = \int_{0}^{T} \frac{1 + \cosh 2t}{2}\;\mathrm{d}t
-        = \left[\frac{t}{2} + \frac{\sinh 2t}{4}\right]_{0}^{T}
-        = \frac{T}{2} + \frac{\sinh T\cosh T}{2} ,
+        \int \frac{\mathrm{d}a}{\sqrt{1 + a^2}} = \ln\!\left(a + \sqrt{1 + a^2}\right) + c ,
+        \label{eq:app_arco_tabella}
     \end{equation}
-    dove nell'ultimo passaggio si è usata la quarta delle~\eqref{eq:app_iperboliche}.
-
-    \item \textbf{Formula finale.} Moltiplicando per $4f$ si ha $s = 2f\,T + 2f\sinh T\cosh T$. Poiché
-    $2f\sinh T = D/2$ e $T = \operatorname{arsinh}\!\left(D/(4f)\right)$, la lunghezza dell'arco è
+    come si verifica derivando il secondo membro:
     \begin{equation}
-        s = \frac{D}{2}\sqrt{1 + \left(\frac{D}{4f}\right)^2} + 2f\,\operatorname{arsinh}\!\left(\frac{D}{4f}\right) ,
+        \frac{\mathrm{d}}{\mathrm{d}a}\ln\!\left(a + \sqrt{1 + a^2}\right)
+        = \frac{1 + \dfrac{a}{\sqrt{1 + a^2}}}{a + \sqrt{1 + a^2}}
+        = \frac{\dfrac{\sqrt{1 + a^2} + a}{\sqrt{1 + a^2}}}{a + \sqrt{1 + a^2}}
+        = \frac{1}{\sqrt{1 + a^2}} .
+    \end{equation}
+
+    \item \textbf{Primitiva.} Sostituendo la~\eqref{eq:app_arco_tabella} nella~\eqref{eq:app_arco_parti}:
+    \begin{equation}
+        \int \sqrt{1 + a^2}\;\mathrm{d}a
+        = \frac{1}{2}\left[a\sqrt{1 + a^2} + \ln\!\left(a + \sqrt{1 + a^2}\right)\right] + c .
+    \end{equation}
+
+    \item \textbf{Integrale definito.} Per $a = 0$ la primitiva vale $\tfrac{1}{2}\left[0 + \ln 1\right] = 0$; dalla
+    \eqref{eq:app_arco_ridotto} si ha quindi
+    \begin{equation}
+        \begin{aligned}
+            s &= 4f \cdot \frac{1}{2}\left[A\sqrt{1 + A^2} + \ln\!\left(A + \sqrt{1 + A^2}\right)\right] \\
+              &= 2fA\sqrt{1 + A^2} + 2f\ln\!\left(A + \sqrt{1 + A^2}\right) .
+        \end{aligned}
+    \end{equation}
+
+    \item \textbf{Formula finale.} Poiché $2fA = D/2$, la lunghezza dell'arco è
+    \begin{equation}
+        s = \frac{D}{2}\sqrt{1 + \left(\frac{D}{4f}\right)^2}
+          + 2f\,\ln\!\left(\frac{D}{4f} + \sqrt{1 + \left(\frac{D}{4f}\right)^2}\right) .
         \label{eq:app_arco_finale}
     \end{equation}
-    dove la funzione inversa del seno iperbolico si calcola con i logaritmi:
-    $\operatorname{arsinh} u = \ln\!\left(u + \sqrt{1 + u^2}\right)$.
+\end{enumerate}
+\clearpage
+% =====================================================================
+\section{Profilo di una lente senza aberrazione}
+\label{app:lente_iperbolica}
+% =====================================================================
+
+Una sorgente puntiforme \textbf{S} si trova in aria davanti a una lente di indice di rifrazione relativo $\mu$, con
+$\mu > 1$. Si cerca la forma della faccia rivolta verso \textbf{S} per cui ogni raggio emesso da \textbf{S}, dopo la
+rifrazione, prosegue parallelo all'asse.
+
+Le seguenti notazioni verranno utilizzate nella Fig.~\ref{fig:lodge_costruzione_iperbole_schema_matematica},
+che è una schematizzazione di quella presente nell'articolo \textit{«On Electric Radiation and
+its Concentration by Lenses»} \cite[p.~146]{lodge1889lenses}:
+\begin{itemize}
+    \item l'asse passa per \textcolor{red}{\textbf{S}} e taglia la faccia curva nel vertice, a distanza
+    \textcolor{orange}{\textbf{f}} da \textcolor{red}{\textbf{S}};
+    \item un punto \textcolor{blue}{\textbf{P}} della curva ha coordinate \textcolor{teal}{\textbf{x}}, misurata lungo l'asse a
+    partire dal vertice, e \textcolor{violet}{\textbf{y}}, misurata perpendicolarmente all'asse;
+    \item il raggio da \textcolor{red}{\textbf{S}} a \textcolor{blue}{\textbf{P}} ha lunghezza \textcolor{brown}{\textbf{r}} e forma
+    l'angolo $\textcolor{magenta}{\theta}$ con l'asse;
+    \item $\textcolor{PineGreen}{\phi}$ è l'angolo tra il raggio rifratto, parallelo all'asse, e la normale alla curva
+    in \textcolor{blue}{\textbf{P}}, cioè l'angolo di rifrazione.
+\end{itemize}
+
+\noindent Le lettere di punti e angoli di interesse sono state colorate per renderle più immediatamente riconoscibili.
+
+\begin{figure}[htbp]
+    \centering
+    % colori delle lettere (gli stessi usati nel testo): S rosso, P blu, r marrone, x verde acqua,
+    % y viola, f arancione, theta magenta, phi verde oliva
+    % unita' di disegno: 1 = 0.025 cm; la sorgente S e' nell'origine e l'asse coincide con l'asse x
+    \begin{tikzpicture}[x=0.025cm, y=0.025cm]
+        % dati della costruzione
+        \def\mu{1.7}       % indice di rifrazione relativo
+        \def\f{184.77}     % distanza tra S e il vertice della curva
+        \def\th{22.80}     % inclinazione del raggio SP
+        \def\ph{26.47}     % angolo di rifrazione, dato dalla legge di Snell con mu = 1.7
+        % punto P della curva, nella direzione theta da S
+        \coordinate (S) at (0,0);
+        \coordinate (P) at (210.21,88.35);
+        % assi cartesiani con origine in S
+        \draw[-{Stealth}] (-60,0) -- (537,0);
+        \draw[-{Stealth}] (0,-22) -- (0,196);
+        \node[above right] at (279,2) {\Large asse};
+        % faccia curva della lente: ramo d'iperbole con fuoco in S, r = f(mu-1)/(mu cos t - 1)
+        \draw[thick, domain=-20.5:35.2, samples=100, variable=\t]
+            plot ({\f*(\mu-1)/(\mu*cos(\t)-1)*cos(\t)}, {\f*(\mu-1)/(\mu*cos(\t)-1)*sin(\t)});
+        % raggio incidente da S a P e raggio rifratto, parallelo all'asse
+        \draw (S) -- (P) node[midway, above, sloped] {\large\textcolor{brown}{\textbf{r}}};
+        \draw[-{Stealth}] (P) -- (458.3,88.35);
+        % segmento y, dal punto P all'asse
+        \draw[dashed] (P) -- (210.21,0);
+        \node[right] at (210.21,44) {\large\textcolor{violet}{\textbf{y}}};
+        % segmento x, dal vertice della curva al piede di y
+        \node[below] at ({(\f+210.21)/2},-1) {\large\textcolor{teal}{\textbf{x}}};
+        % distanza f tra la sorgente S e il vertice della curva
+        \draw[|-|] (0,-48) -- (\f,-48) node[midway, below] {\large\textcolor{orange}{\textbf{f}}};
+        % normale alla curva in P (inclinata di phi sotto l'orizzontale verso destra)
+        \draw ($(P)+(180-\ph:90)$) -- ($(P)+(-\ph:90)$);
+        % tangente alla curva in P (perpendicolare alla normale)
+        \draw ($(P)+(90-\ph:130)$) -- ($(P)+(270-\ph:130)$);
+        % angolo theta in S, tra l'asse e il raggio SP
+        \draw[dotted, thick] (60,0) arc (0:\th:60);
+        \node at (\th/2:80) {\Large\textcolor{magenta}{$\bm{\theta}$}};
+        % angolo di rifrazione phi in P, tra il raggio rifratto e la normale
+        \draw[dotted, thick] ($(P)+(0:50)$) arc (0:-\ph:50);
+        \node at ($(P)+(-\ph/2:70)$) {\textcolor{PineGreen}{$\bm{\phi}$}};
+        % angolo di incidenza theta + phi in P, tra il raggio PS e la normale (dalla parte dell'aria)
+        \draw[dotted, thick] ($(P)+(180-\ph:45)$) arc (180-\ph:180+\th:45);
+        \node[left] at ($(P)+(180+\th/2-\ph/2:52)$) {$\bm{\textcolor{magenta}{\theta} + \textcolor{PineGreen}{\phi}}$};
+        % punti S e P
+        \fill (S) circle (2.5pt);
+        \node[above left] at (S) {\large\textcolor{red}{\textbf{S}}};
+        \fill (P) circle (2pt);
+        \node at ($(P)+(108:26)$) {\large\textcolor{blue}{\textbf{P}}};
+    \end{tikzpicture}
+    \caption{Schema della costruzione di Lodge per la faccia curva della lente piano-iperbolica
+    \cite[p.~146]{lodge1889lenses}.}
+    \label{fig:lodge_costruzione_iperbole_schema_matematica}
+\end{figure}
+
+\paragraph{Considerazione sugli angoli $\textcolor{magenta}{\theta}$ e $\textcolor{PineGreen}{\phi}$} Se si traccia per
+\textcolor{blue}{\textbf{P}} la parallela all'asse (Fig.~\ref{fig:lodge_angoli}), questa forma con il raggio proveniente da
+\textcolor{red}{\textbf{S}} un angolo uguale a $\textcolor{magenta}{\theta}$, perché alterno interno con l'angolo in
+\textcolor{red}{\textbf{S}}, e con la normale un angolo uguale a $\textcolor{PineGreen}{\phi}$, perché opposto al vertice
+all'angolo di rifrazione. I due angoli si trovano da parti opposte rispetto alla parallela, quindi si sommano:
+l'angolo di incidenza, compreso tra il raggio incidente e la normale, vale
+$\textcolor{magenta}{\theta} + \textcolor{PineGreen}{\phi}$.
+
+\begin{figure}[htbp]
+    \centering
+    % colori delle lettere (gli stessi della figura della costruzione di Lodge):
+    % S rosso, P blu, theta magenta, phi verde oliva
+    % unita' di disegno: 1 = 0.025 cm; la sorgente S e' nell'origine e l'asse coincide con l'asse x
+    \begin{tikzpicture}[x=0.025cm, y=0.025cm]
+        % dati della costruzione (gli stessi della figura della lente)
+        \def\th{22.80}     % inclinazione del raggio SP
+        \def\ph{26.47}     % angolo di rifrazione, dato dalla legge di Snell con mu = 1.7
+        \coordinate (S) at (0,0);
+        \coordinate (P) at (210.21,88.35);
+        % asse
+        \draw (S) -- (436,0);
+        % raggio incidente da S a P
+        \draw (S) -- (P);
+        % parallela all'asse condotta per P; a destra di P e' il raggio rifratto
+        \draw[-{Stealth}] (0,88.35) -- (458.3,88.35);
+        % normale alla curva in P (inclinata di phi sotto l'orizzontale verso destra)
+        \draw ($(P)+(180-\ph:90)$) -- ($(P)+(-\ph:90)$);
+        % tangente alla curva in P (perpendicolare alla normale)
+        \draw ($(P)+(90-\ph:130)$) -- ($(P)+(270-\ph:130)$);
+        % angolo theta in S, tra l'asse e il raggio SP
+        \draw[dotted, thick] (60,0) arc (0:\th:60);
+        \node at (\th/2:80) {\Large\textcolor{magenta}{$\bm{\theta}$}};
+        % angolo theta in P, tra la parallela all'asse e il raggio PS (alterno interno con quello in S)
+        \draw[dotted, thick] ($(P)+(180:60)$) arc (180:180+\th:60);
+        \node at ($(P)+(180+\th/2:82)$) {\Large\textcolor{magenta}{$\bm{\theta}$}};
+        % angolo phi in P, a sinistra, tra la parallela all'asse e la normale (opposto al vertice a quello di destra)
+        \draw ($(P)+(180-\ph:45)$) arc (180-\ph:180:45);
+        \node at ($(P)+(180-\ph/2:66)$) {\textcolor{PineGreen}{$\bm{\phi}$}};
+        % angolo di rifrazione phi in P, a destra, tra il raggio rifratto e la normale
+        \draw ($(P)+(0:50)$) arc (0:-\ph:50);
+        \node at ($(P)+(-\ph/2:70)$) {\textcolor{PineGreen}{$\bm{\phi}$}};
+        % punti S e P
+        \fill (S) circle (2.5pt);
+        \node[above left] at (S) {\large\textcolor{red}{\textbf{S}}};
+        \fill (P) circle (2pt);
+        \node at ($(P)+(108:26)$) {\large\textcolor{blue}{\textbf{P}}};
+    \end{tikzpicture}
+    \caption{Schema precedente a cui sono stati rimossi gli assi cartesiani e la curva rappresentativa della lente.}
+    \label{fig:lodge_angoli}
+\end{figure}
+
+\paragraph{Le tre equazioni}\mbox{}\par
+
+\begin{enumerate}
+    \item \textbf{Angolo di incidenza.} Come si è visto (Fig.~\ref{fig:lodge_angoli}), l'angolo di incidenza è
+    $\theta + \phi$.
+
+    \item \textbf{Pendenza della curva.} La tangente è perpendicolare alla normale e la direzione perpendicolare
+    all'asse è perpendicolare al raggio rifratto: la tangente forma dunque l'angolo $\phi$ con la perpendicolare
+    all'asse, e l'angolo $90^\circ - \phi$ con l'asse.
+
+    \item \textbf{Sistema.} La legge di Snell, il triangolo rettangolo di vertice $S$ e la pendenza della tangente
+    danno
+    \begin{subequations}
+        \label{eq:app_lente_sistema}
+        \begin{align}
+            \mu &= \frac{\sin(\theta + \phi)}{\sin\phi} ,
+            \label{eq:app_lente_snell} \\
+            y &= (x + f)\tan\theta ,
+            \label{eq:app_lente_raggio} \\
+            \frac{\mathrm{d}y}{\mathrm{d}x} &= \tan\left(90^\circ - \phi\right) = \cot\phi .
+            \label{eq:app_lente_pendenza}
+        \end{align}
+    \end{subequations}
+\end{enumerate}
+
+\paragraph{Soluzione}\mbox{}\par
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item \textbf{Eliminazione di $\phi$.} Sviluppando il seno della somma nella~\eqref{eq:app_lente_snell},
+    \begin{equation}
+        \sin\theta\cos\phi + \cos\theta\sin\phi = \mu\sin\phi ,
+    \end{equation}
+    e dividendo per $\sin\phi$:
+    \begin{equation}
+        \cot\phi = \frac{\mu - \cos\theta}{\sin\theta} .
+    \end{equation}
+    Per la~\eqref{eq:app_lente_pendenza} questa è la pendenza della curva:
+    \begin{equation}
+        \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mu - \cos\theta}{\sin\theta} .
+        \label{eq:app_lente_pendenza2}
+    \end{equation}
+
+    \item \textbf{Coordinate polari.} La~\eqref{eq:app_lente_raggio} esprime il fatto che $P$ si trova a distanza $r$
+    da $S$ nella direzione $\theta$:
+    \begin{equation}
+        x + f = r\cos\theta , \qquad y = r\sin\theta .
+    \end{equation}
+    Lungo la curva variano sia $r$ sia $\theta$; differenziando:
+    \begin{equation}
+        \mathrm{d}x = \cos\theta\,\mathrm{d}r - r\sin\theta\,\mathrm{d}\theta , \qquad
+        \mathrm{d}y = \sin\theta\,\mathrm{d}r + r\cos\theta\,\mathrm{d}\theta .
+    \end{equation}
+
+    \item \textbf{Uguaglianza delle pendenze.} Imponendo che il rapporto $\mathrm{d}y/\mathrm{d}x$ coincida con
+    la~\eqref{eq:app_lente_pendenza2} e moltiplicando in croce:
+    \begin{equation}
+        \sin\theta\left(\sin\theta\,\mathrm{d}r + r\cos\theta\,\mathrm{d}\theta\right)
+        = \left(\mu - \cos\theta\right)\left(\cos\theta\,\mathrm{d}r - r\sin\theta\,\mathrm{d}\theta\right) .
+    \end{equation}
+
+    \item \textbf{Semplificazione.} Sviluppando i prodotti, il termine $r\sin\theta\cos\theta\,\mathrm{d}\theta$
+    compare in entrambi i membri e si cancella; raccogliendo $\mathrm{d}r$ e usando
+    $\sin^2\theta + \cos^2\theta = 1$:
+    \begin{equation}
+        \left(1 - \mu\cos\theta\right)\mathrm{d}r = -\mu\, r\sin\theta\,\mathrm{d}\theta .
+    \end{equation}
+
+    \item \textbf{Separazione delle variabili.} Dividendo per $r\left(\mu\cos\theta - 1\right)$:
+    \begin{equation}
+        \frac{\mathrm{d}r}{r} = \frac{\mu\sin\theta}{\mu\cos\theta - 1}\,\mathrm{d}\theta .
+    \end{equation}
+    I raggi che raggiungono la lente sono quelli con $\mu\cos\theta - 1 > 0$, per i quali la divisione è lecita.
+
+    \item \textbf{Integrazione.} A secondo membro il numeratore è, cambiato di segno, la derivata del denominatore:
+    $\frac{\mathrm{d}}{\mathrm{d}\theta}\left(\mu\cos\theta - 1\right) = -\mu\sin\theta$. Integrando:
+    \begin{equation}
+        \ln r = -\ln\left(\mu\cos\theta - 1\right) + c
+        \qquad\Longrightarrow\qquad
+        r = \frac{K}{\mu\cos\theta - 1} ,
+    \end{equation}
+    con $K = e^{c}$ costante positiva.
+
+    \item \textbf{Condizione nel vertice.} Nel vertice $x$ e $\theta$ si annullano insieme e $r = f$. Sostituendo,
+    $f = K/(\mu - 1)$, cioè $K = f(\mu - 1)$. Il profilo della faccia curva è quindi
+    \begin{equation}
+        r = \frac{f\,(\mu - 1)}{\mu\cos\theta - 1} .
+        \label{eq:app_lente_profilo}
+    \end{equation}
+
+    \item \textbf{Riconoscimento della curva.} Moltiplicando la~\eqref{eq:app_lente_profilo} per il denominatore e
+    riordinando:
+    \begin{equation}
+        r = \mu\left(r\cos\theta - \frac{f(\mu - 1)}{\mu}\right) .
+    \end{equation}
+    Il termine tra parentesi è la distanza di $P$ dalla retta perpendicolare all'asse posta a distanza
+    $f(\mu-1)/\mu$ da $S$. Il rapporto tra la distanza di $P$ da $S$ e la distanza di $P$ da questa retta è dunque
+    costante e uguale a $\mu$: la curva è una conica con fuoco in $S$, quella retta come direttrice ed eccentricità $\mu$. Poiché
+    $\mu > 1$, la conica è un'iperbole.
+
 \end{enumerate}

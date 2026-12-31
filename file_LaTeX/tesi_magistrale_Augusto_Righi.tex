@@ -73,7 +73,7 @@
 % ===============================
 % Gestione dei colori: caricato per primo perché serve alla didascalia grigia (caption),
 % a TikZ e ai link colorati (hyperref)
-\usepackage{xcolor}
+\usepackage[dvipsnames]{xcolor}
 % Inclusione di immagini con \includegraphics
 \usepackage{graphicx}
 % Opzione [H] per forzare una figura esattamente dove è scritta nel testo
@@ -549,7 +549,8 @@ Anno Accademico 2025/2026}
 % \ref{...} stampa la lettera corretta, e \chaptertitlename (usato nel formato dei titoli
 % e nelle intestazioni) scrive "Appendice" al posto di "Capitolo"
 \appendix
-
+% Da qui in poi l'indice mostra solo i titoli delle appendici, senza le loro sezioni
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
 % ==============================
 % Appendice A: Teoria delle onde elettromagnetiche
 % ==============================
